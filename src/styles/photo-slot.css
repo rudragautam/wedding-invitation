@@ -13,13 +13,16 @@
   position: relative; aspect-ratio: var(--ps-ar); overflow: hidden; border-radius: 10px;
   background: var(--ps-bg); box-shadow: inset 0 0 0 2px rgba(90, 26, 44, .35);
 }
-.ps-blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) saturate(1.15); transform: scale(1.15); opacity: .7; }
+/* Soft backdrop behind the (contained) photo: a tiny 32px copy of the photo
+   stretched up — the browser's upscaling blurs it, so no CSS blur filter. */
+.ps-window { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--ps-bg) 70%, #e7c46a), var(--ps-bg) 75%); }
+.ps-blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); opacity: .7; image-rendering: auto; }
 .ps-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .8s ease; }
 .ps[data-state="ok"] .ps-img { opacity: 1; }
 .ps-glint {
   position: absolute; inset: -20% auto -20% -60%; width: 40%; pointer-events: none;
   background: linear-gradient(100deg, transparent, rgba(255, 250, 225, .45), transparent);
-  transform: skewX(-18deg); animation: ps-glint 7s ease-in-out 1.5s infinite;
+  transform: translateX(0) skewX(-18deg); animation: ps-glint 7s ease-in-out 1.5s infinite; will-change: transform;
 }
 
 .ps-empty {
@@ -42,7 +45,8 @@
 .ps-tl { left: -5px; top: -5px; } .ps-tr { right: -5px; top: -5px; } .ps-bl { left: -5px; bottom: -5px; } .ps-br { right: -5px; bottom: -5px; }
 
 @keyframes ps-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
-@keyframes ps-glint { 0%, 70% { left: -60% } 100% { left: 130% } }
+/* sweeps from left:-60% to left:130% of the window = 475% of its own width (transform only) */
+@keyframes ps-glint { 0%, 70% { transform: translateX(0) skewX(-18deg) } 100% { transform: translateX(475%) skewX(-18deg) } }
 @keyframes ps-pulse { 0%, 100% { transform: scale(1); opacity: .85 } 50% { transform: scale(1.08); opacity: 1 } }
 
 @media (prefers-reduced-motion: reduce) {

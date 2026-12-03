@@ -33,14 +33,19 @@
   color: #062b16; background: linear-gradient(180deg, #3be37a, #25d366 55%, #1fb257);
   box-shadow: 0 0 0 2px #0f7a3a, 0 12px 26px -10px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .5);
   transition: transform .2s ease, box-shadow .2s ease;
+}
+/* pulse: a pre-drawn ring that grows + fades (transform/opacity only — was an animated box-shadow) */
+.fc-wa-big::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 4px rgb(37 211 102 / .55); opacity: 0;
   animation: fcPulse 2.6s ease-out infinite;
 }
 .fc-wa-big svg { width: 26px; height: 26px; flex-shrink: 0; }
 .fc-wa-big:hover { transform: translateY(-2px); }
 .fc-wa-big:focus-visible { outline: 3px solid var(--color-card-maroon); outline-offset: 4px; }
 @keyframes fcPulse {
-  0% { box-shadow: 0 0 0 2px #0f7a3a, 0 0 0 0 rgb(37 211 102 / .55), 0 12px 26px -10px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .5); }
-  70%, 100% { box-shadow: 0 0 0 2px #0f7a3a, 0 0 0 16px rgb(37 211 102 / 0), 0 12px 26px -10px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .5); }
+  0% { opacity: 1; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.08, 1.5); }
 }
 .fc-note { margin-top: 14px; font-size: .9rem; color: #7a4a3a; }
 .fc-note b { color: var(--color-card-maroon); font-weight: 600; white-space: nowrap; }
@@ -75,6 +80,6 @@
 .cc-wa { color: #062b16; background: linear-gradient(180deg, #3be37a, #25d366); box-shadow: 0 0 0 2px #0f7a3a, 0 6px 14px -6px rgb(0 0 0 / .5); }
 
 @media (prefers-reduced-motion: reduce) {
-  .fc-wa-big { animation: none; }
+  .fc-wa-big::after { animation: none; }
   .fc-wa-big:hover, .cc-btn:hover { transform: none; }
 }

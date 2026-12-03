@@ -12,7 +12,10 @@
   height: var(--nav-h);
   padding-bottom: env(safe-area-inset-bottom);
   background: #2c150a; /* fills the home-indicator area under the plank */
-  filter: drop-shadow(0 -4px 12px rgb(0 0 0 / .45));
+  /* A plain box-shadow (the bar is a rectangle): a drop-shadow filter on this
+     fixed, always-composited bar was re-applied over the whole width every frame. */
+  box-shadow: 0 -4px 12px rgb(0 0 0 / .45);
+  contain: layout style;
   animation: nbRise .8s cubic-bezier(.2, .9, .25, 1) .25s both;
 }
 @keyframes nbRise { from { transform: translateY(110%); } to { transform: none; } }
@@ -116,7 +119,13 @@
     width: min(1100px, 100vw);
     translate: -50% 0;
     background: none;
-    filter: drop-shadow(0 -2px 12px rgb(0 0 0 / .5));
+    box-shadow: none;
+  }
+  .nb-frame { box-shadow:
+    inset 0 1px 0 rgb(255 214 170 / .38),
+    inset 1px 0 0 rgb(255 214 170 / .18), inset -1px 0 0 rgb(0 0 0 / .5),
+    inset 0 -1px 0 rgb(0 0 0 / .6),
+    0 -2px 12px rgb(0 0 0 / .5);
   }
   .nb-frame { padding: 10px 8px 9px; border-radius: 4px 4px 0 0; }
   .nb-link { gap: 3px; padding: 3px 4px 2px; }

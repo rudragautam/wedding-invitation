@@ -357,7 +357,7 @@
       "src": "/assets/media/mehndi-invite.mp4",
       "width": 576,
       "height": 1024,
-      "poster": "",
+      "poster": "/assets/media/mehndi-poster.jpg",
       "label": "Boo Boo's Mehndi invitation video"
     },
     "haldiVideo": {
@@ -373,7 +373,7 @@
       "src": "/assets/media/haldi-invite.mp4",
       "width": 576,
       "height": 1024,
-      "poster": "",
+      "poster": "/assets/media/haldi-poster.jpg",
       "label": "Boo Boo's Haldi invitation video"
     }
   }

@@ -94,8 +94,9 @@ const DIYAS: { left: string; bottom: string; size: string; del: number }[] = [
 /** The row of lamps lit before the picture. */
 const DIYA_ROW = Array.from({ length: 9 }, (_, i) => ({ s: i % 2 ? 0.9 : 1.1, del: (i * 0.37) % 1.6 }));
 
-/** Lotus and marigold petals drifting up through the light around the picture. */
-const PETALS = Array.from({ length: 16 }, (_, i) => ({
+/** Lotus and marigold petals drifting up through the light around the picture.
+ *  Performance: 12 on desktop, phones show the first 6 (blessings-family.css). */
+const PETALS = Array.from({ length: 12 }, (_, i) => ({
   x: `${(i * 37 + 9) % 96 + 2}%`,
   s: 10 + ((i * 7) % 4) * 4,
   dur: 9 + (i % 5) * 1.6,
@@ -137,7 +138,8 @@ export function BlessingsSection() {
       .fromTo(".deity .g-halo", { scale: 0.6, transformOrigin: "50% 41%" }, { scale: 1, duration: 3 }, 0.3)
       .fromTo(".bl-diya", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.3 }, 1.4)
       .fromTo(".b-eyebrow", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.8)
-      .fromTo(".b-shloka span", { autoAlpha: 0, y: 14, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.4, stagger: 0.6 }, 1.2)
+      // (opacity + transform only: a scrubbed blur filter repainted the text every frame)
+      .fromTo(".b-shloka span", { autoAlpha: 0, y: 14, scale: 1.04 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.4, stagger: 0.6 }, 1.2)
       .fromTo(".b-trans", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4 }, 2.6);
 
     // Act 2 · the temple blazes saffron and the picture turns in to fill the stage
@@ -164,7 +166,8 @@ export function BlessingsSection() {
       .fromTo(".bl-frame",
         { autoAlpha: 0, scale: 0.34, y: () => window.innerHeight * 0.16, rotationX: 64, rotationY: -26, rotationZ: -9, transformPerspective: 1200 },
         { autoAlpha: 1, scale: 1, y: 0, rotationX: 0, rotationY: 0, rotationZ: 0, duration: 2.6, ease: "power3.out" }, 4.9)
-      .fromTo(".bl-head", { autoAlpha: 0, y: 18, letterSpacing: "0.6em" }, { autoAlpha: 1, y: 0, letterSpacing: "0.34em", duration: 1.2 }, 6.2)
+      // (scale instead of a letter-spacing tween, which re-laid-out the text every frame)
+      .fromTo(".bl-head", { autoAlpha: 0, y: 18, scale: 1.12 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.2 }, 6.2)
       .fromTo(".bl-crest", { autoAlpha: 0, y: -26, scale: 0.6 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, ease: "back.out(1.6)" }, 6.6)
       .fromTo($$(".bl-corner"), { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.6, stagger: 0.08, ease: "back.out(2)" }, 6.7)
       .fromTo(".bl-shimmer", { xPercent: -160 }, { xPercent: 420, duration: 1.4, ease: "power1.inOut" }, 7.1)

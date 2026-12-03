@@ -5,17 +5,19 @@
 .hero { --ar: calc(1600 / 716); } /* keep in step with media.heroDesktop */
 .hero .stage { background: #1c0c10; }
 
-/* Soft, darkened copy of the picture filling the margins (decorative). */
+/* Soft, darkened copy of the picture filling the margins (decorative).
+   Performance: no CSS filter — the source is a 48/96 px thumbnail, so the
+   browser's upscaling already makes it soft; the 50% darkening is a plain
+   black layer in ::after (same result as brightness(.5)). */
 .hero-blur { position: absolute; inset: -6%; z-index: 0; }
-.hero-blur img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  filter: blur(22px) brightness(.5) saturate(1.15);
-}
-.hero-blur::after { /* vignette + warm wash so the edges read as candle-lit dusk */
+.hero-blur img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 761px) and (hover: hover) { .hero-blur img { filter: blur(16px); } } /* desktops only: static, painted once */
+.hero-blur::after { /* darken + vignette + warm wash so the edges read as candle-lit dusk */
   content: ""; position: absolute; inset: 0;
   background:
     radial-gradient(ellipse at 50% 45%, transparent 35%, rgb(28 8 14 / .65) 100%),
-    linear-gradient(180deg, rgb(74 20 37 / .25), rgb(224 118 26 / .08) 60%, rgb(28 8 14 / .5));
+    linear-gradient(180deg, rgb(74 20 37 / .25), rgb(224 118 26 / .08) 60%, rgb(28 8 14 / .5)),
+    rgb(0 0 0 / .5);
 }
 
 .hero-cam { position: absolute; inset: 0; z-index: 1; transform-origin: 50% 48%; will-change: transform; }
@@ -30,6 +32,7 @@
   transform: translate(-50%, -50%);
   transform-origin: 50% 50%;
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / .75), 0 0 0 1px rgb(197 164 109 / .28);
+  will-change: transform; /* own layer: the breathing never re-rasterises the picture/son */
   /* Gentle Ken-Burns "breathing": the whole frame (overlays included) shrinks
      a touch and returns — never larger than its fitted size, so nothing clips. */
   animation: heroBreathe 14s ease-in-out 4s infinite;
@@ -131,7 +134,6 @@
   content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%;
   background: linear-gradient(100deg, transparent, rgb(255 226 170 / .55) 50%, transparent);
   transform: translateX(var(--sx, -120%)) skewX(-12deg);
-  mix-blend-mode: screen;
 }
 
 /* Scroll exit: fade to warm light */
@@ -141,8 +143,7 @@
 }
 
 .hero-skip { position: absolute; right: 14px; top: max(14px, env(safe-area-inset-top)); z-index: 35;
-  color: #f8e6a8; background: rgb(42 10 18 / .55); border-color: rgb(248 230 168 / .6);
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  color: #f8e6a8; background: rgb(42 10 18 / .72); border-color: rgb(248 230 168 / .6); } /* no backdrop-filter: it re-blurred the moving curtains every frame */
 
 .hero-cue {
   position: absolute; left: 50%; bottom: calc(var(--nav-h) + 6px); z-index: 5;
@@ -160,8 +161,7 @@
 }
 .hero-glint::before {
   content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%;
-  background: linear-gradient(100deg, transparent, rgb(255 222 160 / .28) 50%, transparent);
-  mix-blend-mode: screen;
+  background: linear-gradient(100deg, transparent, rgb(255 222 160 / .26) 50%, transparent); /* plain alpha: no blend-mode */
   transform: translateX(-140%) skewX(-12deg);
   animation: heroGlint 12s ease-in-out 7s infinite;
 }
@@ -170,7 +170,7 @@
   28%, 100% { transform: translateX(300%) skewX(-12deg); }
 }
 
-.hero-decor { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.hero-decor { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; contain: layout paint; }
 
 .hero-petals { position: absolute; inset: 0 0 var(--nav-h); overflow: hidden; }
 .hero-petal {
@@ -228,19 +228,26 @@
   background: radial-gradient(circle, rgb(255 200 110 / .45), rgb(255 150 60 / .14) 45%, transparent 70%);
   animation: heroFlicker 3.1s ease-in-out infinite;
 }
-.hero-lantern-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: heroFlame 1.4s ease-in-out infinite alternate; }
+.hero-lantern-glow { /* flame flicker: an HTML glow over the static SVG flame (composited) */
+  position: absolute; left: 50%; top: 58%; width: 46%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 251 224 / .95) 0 16%, rgb(255 214 120 / .5) 38%, transparent 70%);
+  transform-origin: 50% 70%; animation: heroFlame 1.4s ease-in-out infinite alternate;
+}
 @keyframes heroSwing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
 @keyframes heroFlicker { 0%, 100% { opacity: .75; } 30% { opacity: 1; } 55% { opacity: .82; } 75% { opacity: .95; } }
 @keyframes heroFlame { from { transform: scale(.9, .94); } to { transform: scale(1.06, 1.08); } }
 @media (max-aspect-ratio: 1/1) {
   .hero-lantern { height: clamp(64px, 12svh, 120px); }
-  .hero-petal:nth-child(n + 11) { display: none; }
+}
+/* Phones: fewer, cheaper particles (6 petals + 4 sparks). */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hero-petal:nth-child(n + 7), .hero-spark:nth-child(n + 5) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-intro, .hero-skip, .hero-sweep, .hero-glint, .hero-petals, .hero-sparks { display: none; }
   .hero .stage { height: 100svh; }
-  .hero-box, .hero-lantern-sway, .hero-lantern-halo, .hero-lantern-flame { animation: none; }
+  .hero-box, .hero-lantern-sway, .hero-lantern-halo, .hero-lantern-glow, .hero-cue svg { animation: none; }
 }
 
 /* Soft maroon pool behind the curtain title so the seam does not cut through it */

@@ -17,13 +17,17 @@ const SOUND_EVENT = "invite-video-sound";
  * - Sound is only ever switched on by the guest ("Tap for sound"). Turning one
  *   video's sound on mutes any other invitation video.
  * - The picture is never cropped (object-fit: contain, own aspect ratio).
+ * - The video only gets its `src` once it comes near the viewport (the poster
+ *   shows until then), and it is paused whenever it is off screen.
  */
 export function InviteVideo({ video, className = "", tone = "gold" }: { video: Video; className?: string; tone?: "gold" | "emerald" | "turmeric" }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [near, setNear] = useState(false);
   const userPaused = useRef(false);
   const inView = useRef(false);
+  const wantPlay = useRef(false);
 
   useEffect(() => {
     const v = ref.current;
@@ -31,11 +35,24 @@ export function InviteVideo({ video, className = "", tone = "gold" }: { video: V
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // reduced motion: never start on our own (the guest presses play)
     if (reduced) userPaused.current = true;
+    // attach the source only when the frame is within about a screen of the viewport
+    const nearIo = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) { setNear(true); nearIo.disconnect(); }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    nearIo.observe(v);
     const io = new IntersectionObserver(
       ([e]) => {
         inView.current = e.isIntersecting;
-        if (e.isIntersecting && !userPaused.current) v.play().catch(() => {});
-        else if (!e.isIntersecting) v.pause();
+        if (e.isIntersecting && !userPaused.current) {
+          if (v.getAttribute("src")) v.play().catch(() => {});
+          else { wantPlay.current = true; setNear(true); }
+        } else if (!e.isIntersecting) {
+          wantPlay.current = false;
+          v.pause();
+        }
       },
       { threshold: 0.45 },
     );
@@ -44,13 +61,24 @@ export function InviteVideo({ video, className = "", tone = "gold" }: { video: V
       if ((e as CustomEvent).detail !== v) { v.muted = true; setMuted(true); }
     };
     window.addEventListener(SOUND_EVENT, onOther);
-    return () => { io.disconnect(); window.removeEventListener(SOUND_EVENT, onOther); };
+    return () => { nearIo.disconnect(); io.disconnect(); window.removeEventListener(SOUND_EVENT, onOther); };
   }, []);
+
+  // once the source is attached, start if the video is on screen (or the guest pressed play)
+  useEffect(() => {
+    const v = ref.current;
+    if (!near || !v) return;
+    if (wantPlay.current || (inView.current && !userPaused.current)) {
+      wantPlay.current = false;
+      v.play().catch(() => {});
+    }
+  }, [near]);
 
   const play = () => {
     const v = ref.current;
     if (!v) return;
     userPaused.current = false;
+    if (!v.getAttribute("src")) { wantPlay.current = true; setNear(true); return; }
     v.play().catch(() => {});
   };
   const togglePlay = () => {
@@ -82,14 +110,14 @@ export function InviteVideo({ video, className = "", tone = "gold" }: { video: V
         <div className="iv-screen">
           <video
             ref={ref}
-            src={`${video.src}#t=0.1`}
+            src={near ? `${video.src}#t=0.1` : undefined}
             poster={video.poster || undefined}
             width={video.width}
             height={video.height}
             muted
             playsInline
             loop
-            preload="metadata"
+            preload="none"
             aria-label={video.label}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}

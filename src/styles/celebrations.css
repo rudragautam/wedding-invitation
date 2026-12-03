@@ -20,10 +20,12 @@
   --pil: clamp(9px, 1.4vw, 14px);
   position: relative; margin: 0; display: flex; flex-direction: column; align-items: center;
   width: calc(var(--vh) * var(--var, 9 / 16) + var(--pil) * 2);
-  filter: drop-shadow(0 22px 34px rgb(0 0 0 / .45));
 }
+/* soft drop shadow under the frame: a plain box-shadow on the (static) body
+   instead of a drop-shadow filter over the playing video */
+.iv-body { box-shadow: 0 26px 34px -10px rgb(0 0 0 / .45); }
 .iv-top { width: 112%; max-width: none; height: auto; margin-bottom: -2px; position: relative; z-index: 2; }
-.iv-body { display: flex; align-items: stretch; width: 100%; }
+.iv-body { display: flex; align-items: stretch; width: 100%; position: relative; }
 .iv-pillar {
   width: var(--pil); flex: none; border-radius: 3px;
   background:
@@ -52,14 +54,20 @@
 .iv-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px; min-width: 36px; justify-content: center;
   padding: 0 10px; border-radius: 999px; font-size: .74rem; font-weight: 600; letter-spacing: .04em;
-  color: #fff6dc; background: rgb(42 10 20 / .72); border: 1px solid rgb(243 217 140 / .75);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  position: relative;
+  color: #fff6dc; background: rgb(42 10 20 / .84); border: 1px solid rgb(243 217 140 / .75);
   transition: background .2s;
 }
 .iv-btn svg { width: 16px; height: 16px; }
 .iv-btn:hover { background: rgb(90 26 44 / .9); }
-.iv-sound[aria-pressed="false"] { animation: ivPulse 2.4s ease-in-out infinite; }
-@keyframes ivPulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(243 217 140 / .55) } 50% { box-shadow: 0 0 0 6px rgb(243 217 140 / 0) } }
+.iv-btn span, .iv-btn svg { position: relative; }
+/* "tap for sound" pulse: a ring that grows and fades (transform + opacity only) */
+.iv-sound[aria-pressed="false"]::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px rgb(243 217 140 / .6); opacity: 0;
+  animation: ivPulse 2.4s ease-out infinite;
+}
+@keyframes ivPulse { 0% { transform: scale(1); opacity: .9 } 60%, 100% { transform: scale(1.18, 1.4); opacity: 0 } }
 .iv-btn:focus-visible, .iv-big:focus-visible { outline: 3px solid #f8e6a8; outline-offset: 3px; }
 
 /* ---------- Event brush card (after the family's events card) ---------- */
@@ -190,7 +198,8 @@
 .hn { overflow: visible; pointer-events: none; }
 .hn [pathLength] { stroke-dasharray: 1 1; }
 .hn-dot { transform-box: fill-box; transform-origin: center; }
-.hn-arch { position: absolute; z-index: 0; left: -8%; top: -16%; width: 116%; height: 121%; filter: drop-shadow(0 0 6px rgb(231 180 106 / .45)); }
+.hn-arch { position: absolute; z-index: 0; left: -8%; top: -16%; width: 116%; height: 121%; }
+@media (min-width: 761px) { .hn-arch { filter: drop-shadow(0 0 6px rgb(231 180 106 / .45)); } }
 .hn-band { display: block; width: min(240px, 62vw); height: auto; margin: .35em auto 0; }
 
 /* ---------- Ambient layers ---------- */
@@ -201,8 +210,9 @@
 .cel-strand {
   display: block; width: clamp(15px, 1.6vw, 24px); height: auto; transform-origin: 50% 0;
   animation: celSway var(--sd, 5s) ease-in-out var(--sdl, 0s) infinite alternate;
-  filter: drop-shadow(0 3px 3px rgb(0 0 0 / .22));
+  will-change: transform;
 }
+@media (min-width: 761px) { .cel-strand { filter: drop-shadow(0 3px 3px rgb(0 0 0 / .22)); } }
 .cel-strand--far { opacity: .85; width: clamp(12px, 1.3vw, 20px); }
 @keyframes celSway { from { transform: rotate(-3deg) } to { transform: rotate(3deg) } }
 
@@ -219,17 +229,24 @@
 }
 
 /* Mehndi: lanterns, fireflies, slowly turning henna mandalas */
-.mh-lantern { position: absolute; top: 0; width: clamp(22px, 2.6vw, 38px); transform-origin: 50% 0; animation: celSway var(--sd, 5s) ease-in-out var(--sdl, 0s) infinite alternate; }
+.mh-lantern { --lw: clamp(22px, 2.6vw, 38px); position: absolute; top: 0; width: var(--lw); transform-origin: 50% 0; animation: celSway var(--sd, 5s) ease-in-out var(--sdl, 0s) infinite alternate; will-change: transform; }
 .mh-lantern::before { content: ""; display: block; width: 1.5px; height: var(--ll); margin: 0 auto; background: #b8892e; }
-.mh-lantern svg { display: block; width: 100%; height: auto; margin-top: -2px; animation: celGlow 2.8s ease-in-out var(--sdl, 0s) infinite alternate; }
-@keyframes celGlow { from { filter: drop-shadow(0 0 4px var(--lc)) } to { filter: drop-shadow(0 0 16px var(--lc)) } }
+.mh-lantern svg { position: relative; display: block; width: 100%; height: auto; margin-top: -2px; }
+/* the lantern's glow: a pre-drawn soft halo whose opacity pulses (was an animated drop-shadow filter) */
+.mh-lantern::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(var(--lw) * -.125); width: calc(var(--lw) * 2.4); height: calc(var(--lw) * 2.4); translate: -50% 0;
+  border-radius: 50%; pointer-events: none; opacity: .6;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lc) 75%, transparent) 0 18%, color-mix(in srgb, var(--lc) 30%, transparent) 38%, transparent 66%);
+  animation: celGlow 2.8s ease-in-out var(--sdl, 0s) infinite alternate;
+}
+@keyframes celGlow { from { opacity: .35 } to { opacity: 1 } }
 .mh-firefly {
   position: absolute; left: var(--x); top: var(--y); width: 4px; height: 4px; border-radius: 50%;
   background: #fff3b0; box-shadow: 0 0 8px 2px rgb(255 230 140 / .75);
   animation: celFly 7s ease-in-out var(--d) infinite alternate;
 }
 @keyframes celFly { 0% { transform: translate(0, 0); opacity: .15 } 40% { opacity: 1 } 100% { transform: translate(26px, -34px); opacity: .3 } }
-.mh-mandala { position: absolute; width: min(78vw, 56svh); height: auto; aspect-ratio: 1; opacity: .26; animation: spn 140s linear infinite; }
+.mh-mandala { position: absolute; width: min(78vw, 56svh); height: auto; aspect-ratio: 1; opacity: .26; animation: spn 140s linear infinite; will-change: transform; }
 .mh-mandala--a { left: max(-30vw, -24svh); top: 22svh; }
 .mh-mandala--b { right: max(-32vw, -26svh); bottom: -8svh; animation-direction: reverse; }
 
@@ -270,6 +287,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cel-petals, .mh-firefly, .hal-dust, .hal-sparkle { display: none; }
+}
+
+/* ---------- Perf on phones: fewer moving particles, no motion off to the side ----------
+   Phones keep ~12 animated particles per scene (6 petals + 6 fireflies / dust). */
+@media (max-width: 760px) {
+  .cel-petal:nth-child(n+7), .mh-firefly:nth-of-type(n+7), .hal-dust:nth-of-type(n+7) { display: none; }
+  .mh-firefly { box-shadow: 0 0 6px 1px rgb(255 230 140 / .7); }
+}
+/* On tall, narrow screens the drawn backdrop is cropped to its centre; ambient
+   motion in the cropped-away sides (tagged "fx-side" in art.js) is switched off. */
+@media (max-aspect-ratio: 3 / 5) {
+  #mehndi .fx-side, #mehndi .fx-side *, #haldi .fx-side, #haldi .fx-side * { animation: none; }
 }
 
 /* ---------- Desktop: two rooms, each one screen tall ---------- */

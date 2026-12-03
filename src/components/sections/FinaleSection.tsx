@@ -54,8 +54,9 @@ const STRANDS_R = AX.strand(44, 0, 420, "mari", 10, "bell") + AX.strand(18, 0, 3
 /** Cusped (multifoil) palace arch: carved wood band with the opening cut out. Stretches to the stage width. */
 const ARCH_IN = "M960 170C960 118 900 72 842 64Q806 38 762 50Q706 18 644 34Q576 4 500 20Q424 4 356 34Q294 18 238 50Q194 38 158 64C100 72 40 118 40 170";
 
-/** Deterministic sparkles + petals (no Math.random, so server and client agree). */
-const SPARKS = Array.from({ length: 16 }, (_, i) => ({
+/** Deterministic sparkles + petals (no Math.random, so server and client agree).
+ *  Desktop: 12 sparkles + 8 petals; phones: 6 + 5 (the rest are display:none). */
+const SPARKS = Array.from({ length: 12 }, (_, i) => ({
   left: `${6 + ((i * 53) % 88)}%`,
   top: `${10 + ((i * 29) % 62)}%`,
   s: 6 + ((i * 7) % 10),
@@ -63,12 +64,13 @@ const SPARKS = Array.from({ length: 16 }, (_, i) => ({
   del: `${-((i * 0.37) % 2.4).toFixed(2)}s`,
   cls: i % 2 ? "hidden md:block" : "",
 }));
-const PETALS = Array.from({ length: 10 }, (_, i) => ({
+const PETALS = Array.from({ length: 8 }, (_, i) => ({
   left: `${(i * 41 + 9) % 100}%`,
   dur: `${9 + ((i * 5) % 7)}s`,
   del: `${-((i * 11) % 13)}s`,
   s: 0.7 + ((i * 3) % 5) / 10,
   c: ["#ffb31a", "#ff8f1f", "#f6c445", "#e0761a"][i % 4],
+  cls: i >= 5 ? "hidden md:block" : "",
 }));
 
 /** Small heap of marigolds for the diya ledge. */
@@ -200,7 +202,7 @@ export function FinaleSection() {
           <span key={i} className={`fi-spark ${p.cls}`} style={{ left: p.left, top: p.top, width: p.s, height: p.s, "--dur": p.dur, "--del": p.del } as CSSProperties} />
         ))}
         {PETALS.map((p, i) => (
-          <span key={`p${i}`} className="fi-petal" style={{ left: p.left, "--dur": p.dur, "--del": p.del, "--s": p.s, "--c": p.c } as CSSProperties} />
+          <span key={`p${i}`} className={`fi-petal ${p.cls}`} style={{ left: p.left, "--dur": p.dur, "--del": p.del, "--s": p.s, "--c": p.c } as CSSProperties} />
         ))}
       </div>
       <div className="orn-garland-wrap" aria-hidden="true">
@@ -215,7 +217,7 @@ export function FinaleSection() {
             <svg
               className="fi-lantern"
               viewBox={`-40 0 80 ${h}`}
-              style={{ left: `calc(${l.x} - ${px} * ${40 / h})`, "--lh": px, aspectRatio: `80 / ${h}` } as CSSProperties}
+              style={{ left: `calc(${l.x} - ${px} * ${40 / h})`, "--lh": px, "--sdel": `${-l.d}s`, aspectRatio: `80 / ${h}` } as CSSProperties}
               dangerouslySetInnerHTML={{ __html: lampSvg(l) }}
             />
           </div>

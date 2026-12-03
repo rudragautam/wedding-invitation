@@ -106,7 +106,7 @@ export const BANANA = (() => {
   return leaf(-14, 300, 22, "#3d7a2a") + leaf(16, 250, 20, "#4f8f34") + leaf(2, 200, 18, "#5fa03c");
 })();
 
-/** Floor rangoli, already squashed for perspective. viewBox -100 -36 200 72. */
+/** Floor rangoli (flat, viewBox -100 -100 200 200); squashed for perspective in CSS (.wm-rg-squash). */
 export const RANGOLI = (() => {
   const ring = (n: number, R: number, rx: number, ry: number, c: string[]) =>
     Array.from({ length: n }, (_, i) => {
@@ -118,7 +118,8 @@ export const RANGOLI = (() => {
   s += ring(12, 44, 9, 14, ["#ffd23f", "#e0435a", "#4f8a32"]) + `<circle r="30" fill="#c8202e"/>`;
   s += ring(8, 18, 6, 10, ["#fff3b0", "#ffb31a"]) + `<circle r="7" fill="#ffd23f"/>`;
   s += Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2; return `<circle cx="${r2(Math.cos(a) * 86)}" cy="${r2(Math.sin(a) * 86)}" r="2.6" fill="#fffaf0"/>`; }).join("");
-  return `<g transform="scale(1 .36)"><g class="wm-spin">${s}</g></g>`;
+  // Spun as one composited HTML layer (see .wm-rg-spin), squashed by its HTML parent.
+  return s;
 })();
 
 const DIYA = ART.diya(0, 0, 1);
@@ -153,7 +154,8 @@ export function MandapBackdrop({ photos, className = "" }: { photos: ("mandap-1"
       {photos.map((p, i) => (
         <div key={p} className={`mb-photo mb-p${i + 1}`}>
           <div className="mb-kb">
-            <Image src={`/assets/media/${p}.jpg`} alt="" fill sizes="70vw" style={{ objectFit: "cover" }} />
+            {/* Pre-blurred copies (sharp, from the originals) — no runtime CSS blur. */}
+            <Image src={`/assets/media/${p}-blur.jpg`} alt="" fill unoptimized style={{ objectFit: "cover" }} />
           </div>
         </div>
       ))}
@@ -178,7 +180,13 @@ export function MandapDecor({ toran = true, rangoli = true }: { toran?: boolean;
       <svg className="wm-banana r" viewBox="0 0 120 320" dangerouslySetInnerHTML={{ __html: BANANA }} />
       <svg className="wm-kalash l" viewBox="-40 -64 80 112" dangerouslySetInnerHTML={{ __html: KALASH }} />
       <svg className="wm-kalash r" viewBox="-40 -64 80 112" dangerouslySetInnerHTML={{ __html: KALASH }} />
-      {rangoli && <svg className="wm-rangoli" viewBox="-100 -36 200 72" dangerouslySetInnerHTML={{ __html: RANGOLI }} />}
+      {rangoli && (
+        <div className="wm-rangoli">
+          <div className="wm-rg-squash">
+            <svg className="wm-rg-spin" viewBox="-100 -100 200 200" dangerouslySetInnerHTML={{ __html: RANGOLI }} />
+          </div>
+        </div>
+      )}
       {(["l", "r"] as const).map((side) => (
         <div key={side} className={`wm-diyas ${side}`}>
           {[0, 1, 2].map((i) => <svg key={i} viewBox="-42 -48 84 70" dangerouslySetInnerHTML={{ __html: DIYA }} />)}
@@ -329,14 +337,16 @@ const FlapArt = () => (
   </svg>
 );
 
-/** Ring of marigold blooms around the kalash seal. */
+/** Ring of marigold blooms around the kalash seal. The HTML wrapper takes the GSAP
+ *  open tween; the inner svg spins as one composited layer. */
 const SealGarland = () => (
-  <svg className="garland" viewBox="-50 -50 100 100" aria-hidden="true">
+  <span className="garland" aria-hidden="true">
+  <svg className="wc-spin" viewBox="-50 -50 100 100">
     <defs>
       <radialGradient id="wc-sg1"><stop offset="0" stopColor="#ffd45e" /><stop offset=".65" stopColor="#f5a623" /><stop offset="1" stopColor="#d9680f" /></radialGradient>
       <radialGradient id="wc-sg2"><stop offset="0" stopColor="#ffb347" /><stop offset=".6" stopColor="#ef7d1a" /><stop offset="1" stopColor="#b84a0c" /></radialGradient>
     </defs>
-    <g className="wc-spin">
+    <g>
       {Array.from({ length: 18 }, (_, i) => {
         const a = (i / 18) * Math.PI * 2;
         const x = r2(Math.cos(a) * 41), y = r2(Math.sin(a) * 41);
@@ -347,6 +357,7 @@ const SealGarland = () => (
       ))}
     </g>
   </svg>
+  </span>
 );
 
 /* ------------------------------------------------------------------ *
@@ -513,8 +524,8 @@ export function InvitationSection() {
         .to(".wc-dim", { autoAlpha: 1, duration: 1.4 }, 2.9)
         .to(card, { x: L.dx, y: L.dy, yPercent: 0, scale: L.k, duration: 1.4, ease: "power3.inOut" }, 2.9)
         // The couple's photo: rises softly into focus.
-        .fromTo(photo, { autoAlpha: 0, y: row ? -30 : 50, scale: 0.86, filter: "blur(10px)" },
-          { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.5, ease: "power3.out" }, 3.2)
+        .fromTo(photo, { autoAlpha: 0, y: row ? -30 : 50, scale: 0.86 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: 1.5, ease: "power3.out" }, 3.2)
         .call(() => {
           const r = photo.getBoundingClientRect();
           fxBurst(r.left + r.width / 2, r.top + r.height * 0.2, 18, "wedding");
@@ -522,7 +533,7 @@ export function InvitationSection() {
         .fromTo(".inv-bot", { rotateX: -92, autoAlpha: 0, transformPerspective: 1200 }, { rotateX: 0, autoAlpha: 1, duration: 1.1, ease: "power2.out" }, 4.0)
         .fromTo(".inv-head", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4 }, 4.2)
         .fromTo(".inv-border path, .inv-border rect", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: "power1.inOut", stagger: 0.1 }, 4.4)
-        .fromTo(".inv-text > *", { autoAlpha: 0, y: 8, filter: "blur(4px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.6, stagger: 0.2, ease: "power2.out" }, 4.7)
+        .fromTo(".inv-text > *", { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.2, ease: "power2.out" }, 4.7)
         .call(() => {
           const r = card.getBoundingClientRect();
           fxBurst(r.left + r.width / 2, r.top + r.height * 0.12, 16, "finale");
@@ -642,9 +653,12 @@ export function InvitationSection() {
       <div className="wc-actions absolute left-0 right-0 z-10 flex flex-col items-center gap-2">
         {!open ? (
           <div className="env-cta flex flex-col items-center gap-2">
-            <button type="button" className="env-open btn-gold" onClick={play} aria-controls="inv-card-text">
-              {copy.invitation.open}
-            </button>
+            {/* .wc-call draws the pulsing ring (transform/opacity only) outside the button's overflow clip. */}
+            <span className="wc-call">
+              <button type="button" className="env-open btn-gold" onClick={play} aria-controls="inv-card-text">
+                {copy.invitation.open}
+              </button>
+            </span>
             <span className="text-xs tracking-wide text-champagne/85">{copy.invitation.hint}</span>
           </div>
         ) : (

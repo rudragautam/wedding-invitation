@@ -197,29 +197,53 @@ function IconDefs() {
 export function NavBar() {
   const [active, setActive] = useState<NavId | null>(null);
 
+  /* Scroll-spy. Performance: section start points are measured only when the
+     layout changes (load / resize / body size), never during scroll — reading
+     getBoundingClientRect per scroll frame forced a layout while GSAP was
+     writing styles. Scrolling just compares scrollY against the cached
+     numbers (rAF-throttled) and React state changes only when the section does. */
   useEffect(() => {
     let raf = 0;
-    const measure = () => {
+    let starts: { id: NavId; at: number }[] = [];
+    let cur: NavId | null = null;
+    const pick = () => {
       raf = 0;
+      const y = window.scrollY;
+      let next: NavId | null = null;
+      for (const s of starts) if (y >= s.at) next = s.id;
+      if (next !== cur) {
+        cur = next;
+        setActive(next);
+      }
+    };
+    const measure = () => {
       const reduced = reducedMotion();
       const vh = window.innerHeight;
-      const y = window.scrollY;
-      let cur: NavId | null = null;
+      starts = [];
       for (const { id } of navSections) {
         const el = document.getElementById(id);
-        if (!el) continue;
-        const start = docTop(el) + (!reduced && isScene(el) ? vh * 0.3 : -vh * 0.45);
-        if (y >= start) cur = id;
+        if (el) starts.push({ id, at: docTop(el) + (!reduced && isScene(el) ? vh * 0.3 : -vh * 0.45) });
       }
-      setActive(cur);
+      pick();
     };
-    const schedule = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    let remeasure = 0;
+    const scheduleMeasure = () => {
+      window.clearTimeout(remeasure);
+      remeasure = window.setTimeout(measure, 150);
+    };
     measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(scheduleMeasure) : null;
+    ro?.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", scheduleMeasure);
+    window.addEventListener("load", scheduleMeasure);
     return () => {
+      ro?.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", scheduleMeasure);
+      window.removeEventListener("load", scheduleMeasure);
+      window.clearTimeout(remeasure);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);

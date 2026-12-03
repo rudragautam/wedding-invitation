@@ -25,6 +25,7 @@ const ROUTES = [
   { d: "M30 40C64 34 84 92 132 86S180 30 226 44 270 92 292 84", start: [30, 40], end: [292, 84] },
 ] as const;
 const CAR_STOP = 0.9; // the car parks just short of the drop pin
+const WHEEL_R = 4.2; // wheel radius in the drawing's units (wheels roll with the distance driven)
 
 /** Little decorated vintage car (faces +x, centred on 0,0). */
 const CAR = (
@@ -85,7 +86,7 @@ function RouteArt({ i }: { i: number }) {
   );
 }
 
-/** Deterministic petal layout (no Math.random, so server and client agree). */
+/** Deterministic petal layout (no Math.random, so server and client agree). Phones show the first 6 (reach.css). */
 const PETALS = Array.from({ length: 12 }, (_, i) => ({
   left: `${(i * 37 + 7) % 100}%`,
   dur: `${11 + ((i * 7) % 9)}s`,
@@ -140,16 +141,28 @@ export function TravelSection() {
     const { gsap, ScrollTrigger } = registerGsap();
     ScrollTrigger.create({ trigger: root, start: "top 45%", end: "bottom 55%", onToggle: (s) => { if (s.isActive) fxSet("none"); } });
 
-    // Car + drawn route, driven by a 0..1 progress value.
+    // Car + drawn route, driven by a 0..1 progress value. Elements and path length are
+    // looked up once per route (not per scroll frame); the wheels turn with the distance driven.
+    const cache = new Map<SVGSVGElement, { line: SVGPathElement; car: SVGGElement; wheels: SVGGElement[]; len: number } | null>();
+    const parts = (svg: SVGSVGElement) => {
+      if (!cache.has(svg)) {
+        const line = svg.querySelector<SVGPathElement>(".rc-route-line");
+        const car = svg.querySelector<SVGGElement>(".rc-car");
+        cache.set(svg, line && car ? { line, car, wheels: Array.from(svg.querySelectorAll<SVGGElement>(".rc-wheel")), len: line.getTotalLength() } : null);
+      }
+      return cache.get(svg);
+    };
     const drive = (svg: SVGSVGElement, t: number) => {
-      const line = svg.querySelector<SVGPathElement>(".rc-route-line");
-      const car = svg.querySelector<SVGGElement>(".rc-car");
-      if (!line || !car) return;
-      const len = line.getTotalLength();
-      const p = line.getPointAtLength(len * t * CAR_STOP);
-      const q = line.getPointAtLength(Math.min(len, len * t * CAR_STOP + 1));
+      const c = parts(svg);
+      if (!c) return;
+      const { line, car, wheels, len } = c;
+      const dist = len * t * CAR_STOP;
+      const p = line.getPointAtLength(dist);
+      const q = line.getPointAtLength(Math.min(len, dist + 1));
       const a = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI;
       car.setAttribute("transform", `translate(${p.x.toFixed(1)} ${(p.y - 6).toFixed(1)}) rotate(${a.toFixed(1)} 0 6)`);
+      const spin = `rotate(${(((dist / WHEEL_R) * 180) / Math.PI).toFixed(1)})`;
+      wheels.forEach((w) => w.setAttribute("transform", spin));
       line.style.strokeDashoffset = String(1 - t * CAR_STOP);
     };
     const routes = gsap.utils.toArray<SVGSVGElement>(".rc-route", root);

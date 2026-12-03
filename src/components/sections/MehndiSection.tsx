@@ -53,23 +53,34 @@ export function flowScene(root: HTMLElement, reveals: Reveal[]) {
     }),
   );
   let armed = false;
+  // Which blocks are inside the reveal band (top 4% … 86% of the screen). An
+  // IntersectionObserver replaces a getBoundingClientRect() per block per
+  // scroll frame (which forced a style/layout flush on every frame).
+  const inBand = new Set<Element>();
   const check = () => {
     if (!armed) return;
-    const h = window.innerHeight;
     for (const it of items) {
-      if (it.done) continue;
-      const b = it.el.getBoundingClientRect();
-      if (b.top < h * 0.86 && b.bottom > h * 0.04) {
+      if (!it.done && inBand.has(it.el)) {
         it.done = true;
         it.tl.play();
       }
     }
   };
+  const band = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) inBand.add(e.target);
+        else inBand.delete(e.target);
+      }
+      check();
+    },
+    { rootMargin: "-4% 0px -14% 0px" },
+  );
+  items.forEach((it) => band.observe(it.el));
 
   const move = gsap.fromTo(flow, { y: 0 }, {
     y: () => -over(),
     ease: "none",
-    onUpdate: check,
     scrollTrigger: {
       trigger: root,
       start: () => `top+=${S() * 0.45} top`,
@@ -84,12 +95,12 @@ export function flowScene(root: HTMLElement, reveals: Reveal[]) {
     start: () => `top+=${S() * 0.22} top`,
     end: "bottom top",
     onToggle: (s) => { armed = s.isActive; check(); },
-    onUpdate: check,
     onLeaveBack: () => items.forEach((it) => { it.done = false; it.tl.pause(0); }),
   });
 
   return () => {
     ScrollTrigger.removeEventListener("refreshInit", size);
+    band.disconnect();
     gate.kill();
     move.scrollTrigger?.kill();
     move.kill();
@@ -129,8 +140,11 @@ export const mediaReveals: Reveal[] = [
 /* ---------- deterministic ambient bits (no Math.random → same on server and client) ---------- */
 const seq = (n: number, k: number, m: number) => (((n * k) % m) + m) % m;
 
-/** Petals drifting down the stage. Hidden (display: none) with reduced motion. */
-export function Petals({ tone, count = 16 }: { tone: "mehndi" | "haldi"; count?: number }) {
+/**
+ * Petals drifting down the stage. Hidden (display: none) with reduced motion;
+ * phones show only the first 6 (celebrations.css).
+ */
+export function Petals({ tone, count = 12 }: { tone: "mehndi" | "haldi"; count?: number }) {
   const pal = tone === "mehndi"
     ? ["#f4a3b4", "#ffb31a", "#ffffff", "#d42a45", "#ff8f1f", "#f8d3bd"]
     : ["#ffb31a", "#ffd23f", "#ff8f1f", "#ffc928", "#d42a45", "#ffe066"];
@@ -288,11 +302,12 @@ function MehndiFx() {
         <Lantern inner len="var(--l2)" color="#9fe0a8" style={{ left: "21%", "--sd": "5.3s", "--sdl": "-2s" } as CSSProperties} />
         <Lantern inner len="var(--l2)" color="#9fe0a8" style={{ right: "21%", "--sd": "5s", "--sdl": "-1s" } as CSSProperties} />
         <Lantern len="var(--l1)" color="#ffcf6b" style={{ right: "11%", "--sd": "4.7s", "--sdl": "-3s" } as CSSProperties} />
-        {Array.from({ length: 14 }, (_, i) => (
+        {/* 10 fireflies (phones show 6, see celebrations.css) */}
+        {Array.from({ length: 10 }, (_, i) => (
           <span key={i} className="mh-firefly" style={{ "--x": `${seq(i, 41, 94) + 3}%`, "--y": `${seq(i, 29, 80) + 8}%`, "--d": `${-seq(i, 7, 11)}s` } as CSSProperties} />
         ))}
       </div>
-      <Petals tone="mehndi" count={14} />
+      <Petals tone="mehndi" count={12} />
     </>
   );
 }

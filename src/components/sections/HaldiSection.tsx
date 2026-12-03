@@ -87,7 +87,8 @@ function HaldiFx() {
           <Garland kind="o" n={15} style={{ "--sd": "5.8s", "--sdl": "-.5s" } as CSSProperties} />
           <Garland kind="y" n={19} style={{ "--sd": "6.6s", "--sdl": "-4s" } as CSSProperties} />
         </div>
-        {Array.from({ length: 22 }, (_, i) => (
+        {/* 10 dust motes (phones show 6, see celebrations.css) */}
+        {Array.from({ length: 10 }, (_, i) => (
           <span
             key={i}
             className="hal-dust"
@@ -95,7 +96,7 @@ function HaldiFx() {
           />
         ))}
       </div>
-      <Petals tone="haldi" count={18} />
+      <Petals tone="haldi" count={12} />
     </>
   );
 }

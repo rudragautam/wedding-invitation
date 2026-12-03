@@ -253,3 +253,16 @@ body {
    only the visible (clip-path-revealed) stage is interactive. */
 .scene { pointer-events: none; }
 .scene > * { pointer-events: auto; }
+
+/* Performance: sections far off screen don't run their looping CSS animations (OffscreenPause.tsx) */
+[data-off] *,
+[data-off] *::before,
+[data-off] *::after { animation-play-state: paused !important; }
+
+/* Performance (phones): animations of elements INSIDE big inline SVG drawings are
+   not GPU-composited — every frame repaints the whole drawing. Keep the larger
+   swings/bells/drifts, drop the tiny high-frequency ones (twinkle, flame flicker,
+   glow pulse, shimmer, wing flap) which cost the most and are barely visible. */
+@media (max-width: 760px) {
+  svg .twinkle, svg .flick, svg .glowp, svg .shimmer, svg .flap { animation: none !important; }
+}

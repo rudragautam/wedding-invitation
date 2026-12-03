@@ -153,46 +153,70 @@ const GARLAND = (() => {
   return s;
 })();
 
+/* Fairy lights. Performance: the bulbs used to twinkle one by one inside the
+   SVG (54 + 132 animated SVG groups — every frame repainted the whole drawing).
+   Now each string is one static SVG (wire, sockets, dim bulbs) plus two
+   overlay SVGs holding the lit bulbs of alternate sets; only those two
+   overlays fade in and out (opacity — composited, no repaint). */
+type Twinkle = { base: string; a: string; b: string };
+
 /** Two strands of warm string lights sagging across the room. */
-const LIGHTS = (() => {
-  let s = "";
+const LIGHTS: Twinkle = (() => {
+  const out = { base: "", a: "", b: "" };
   const strand = (y0: number, sag: number, n: number, k: number) => {
     let d = "";
     for (let i = 0; i <= 60; i++) {
       const t = i / 60, x = t * 1200, y = y0 + Math.sin(t * Math.PI * 3) ** 2 * sag;
       d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
     }
-    s += `<path d="${d}" fill="none" stroke="#5a3a1a" stroke-width="1.4" opacity=".85"/>`;
+    out.base += `<path d="${d}" fill="none" stroke="#5a3a1a" stroke-width="1.4" opacity=".85"/>`;
     for (let i = 0; i < n; i++) {
-      const t = (i + 0.5) / n, x = t * 1200, y = y0 + Math.sin(t * Math.PI * 3) ** 2 * sag;
-      const dur = (1.1 + ((i * 7 + k) % 9) * 0.22).toFixed(2), del = (-((i * 3 + k) % 11) * 0.31).toFixed(2);
-      s += `<g class="twinkle" style="--dur:${dur}s;--del:${del}s"><circle cx="${x.toFixed(1)}" cy="${(y + 7).toFixed(1)}" r="13" fill="url(#fmBulbGlow)"/>` +
-        `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y + 3).toFixed(1)}" stroke="#5a3a1a" stroke-width="2"/>` +
-        `<ellipse cx="${x.toFixed(1)}" cy="${(y + 7).toFixed(1)}" rx="3.2" ry="4.4" fill="#fff1b8"/></g>`;
+      const t = (i + 0.5) / n, x = (t * 1200).toFixed(1), y = y0 + Math.sin(t * Math.PI * 3) ** 2 * sag;
+      const cy = (y + 7).toFixed(1);
+      out.base += `<line x1="${x}" y1="${y.toFixed(1)}" x2="${x}" y2="${(y + 3).toFixed(1)}" stroke="#5a3a1a" stroke-width="2" opacity=".3"/>` +
+        `<ellipse cx="${x}" cy="${cy}" rx="3.2" ry="4.4" fill="#fff1b8" opacity=".3"/>`;
+      const lit = `<circle cx="${x}" cy="${cy}" r="13" fill="url(#fmBulbGlow)"/>` +
+        `<line x1="${x}" y1="${y.toFixed(1)}" x2="${x}" y2="${(y + 3).toFixed(1)}" stroke="#5a3a1a" stroke-width="2"/>` +
+        `<ellipse cx="${x}" cy="${cy}" rx="3.2" ry="4.4" fill="#fff1b8"/>`;
+      if ((i + k) % 2) out.b += lit; else out.a += lit;
     }
   };
   strand(6, 34, 30, 0);
-  strand(2, 58, 24, 5);
-  return `<defs><radialGradient id="fmBulbGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>${s}`;
+  strand(2, 58, 24, 1);
+  out.base = `<defs><radialGradient id="fmBulbGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>${out.base}`;
+  return out;
 })();
 
 /** Vertical fairy-light curtains down the wall (desktop). */
-const DROPS = (() => {
-  let s = "";
+const DROPS: Twinkle = (() => {
+  const out = { base: "", a: "", b: "" };
   for (let c = 0; c < 6; c++) {
     const x = 6 + c * 9;
+    out.base += `<line x1="${x}" y1="0" x2="${x}" y2="${8 + 10 * 26 + (c % 2) * 12}" stroke="#5a3a1a" stroke-width=".6" opacity=".6"/>`;
     for (let i = 0; i < 11; i++) {
       const y = 8 + i * 26 + (c % 2) * 12;
-      s += `<g class="twinkle" style="--dur:${(1.3 + ((c * 5 + i * 3) % 7) * 0.25).toFixed(2)}s;--del:${(-((c + i * 2) % 9) * 0.37).toFixed(2)}s">` +
-        `<circle cx="${x}" cy="${y}" r="7" fill="url(#fmBulbGlow)"/><circle cx="${x}" cy="${y}" r="1.9" fill="#fff1b8"/></g>`;
+      out.base += `<circle cx="${x}" cy="${y}" r="1.9" fill="#fff1b8" opacity=".3"/>`;
+      const lit = `<circle cx="${x}" cy="${y}" r="7" fill="url(#fmBulbGlow)"/><circle cx="${x}" cy="${y}" r="1.9" fill="#fff1b8"/>`;
+      if ((c + i) % 2) out.b += lit; else out.a += lit;
     }
-    s += `<line x1="${x}" y1="0" x2="${x}" y2="${8 + 10 * 26 + (c % 2) * 12}" stroke="#5a3a1a" stroke-width=".6" opacity=".6"/>`;
   }
-  return s;
+  return out;
 })();
 
-/** Rose and marigold petals drifting down across the room. */
-const PETALS = Array.from({ length: 16 }, (_, i) => ({
+/** A static string of lights plus its two twinkling overlays. */
+function TwinkleSvg({ art, viewBox }: { art: Twinkle; viewBox: string }) {
+  return (
+    <>
+      <svg viewBox={viewBox} dangerouslySetInnerHTML={{ __html: art.base }} />
+      <svg className="fm-tw a" viewBox={viewBox} dangerouslySetInnerHTML={{ __html: art.a }} />
+      <svg className="fm-tw b" viewBox={viewBox} dangerouslySetInnerHTML={{ __html: art.b }} />
+    </>
+  );
+}
+
+/** Rose and marigold petals drifting down across the room.
+ *  Performance: 12 on desktop, phones show the first 6 (blessings-family.css). */
+const PETALS = Array.from({ length: 12 }, (_, i) => ({
   x: `${(i * 29 + 5) % 97}%`,
   s: 9 + ((i * 5) % 4) * 3,
   dur: 8 + (i % 6) * 1.3,
@@ -273,8 +297,11 @@ export function FamilySection() {
       .to(".fm-veil", { autoAlpha: 0, duration: 1 }, 4.8)
       .fromTo($(".fam .portrait"), { autoAlpha: 0, y: 90, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.4, stagger: 0.35, ease: "power3.out" }, 5.3)
       .fromTo($(".fam .pf-plate"), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.2 }, 6.3)
-      .fromTo(".fam-card", { autoAlpha: 0, y: 70, clipPath: "inset(100% 0% 0% 0% round 50% 50% 0% 0%)" },
-        { autoAlpha: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 0% 0% 0% 0%)", duration: 1.5, ease: "power2.inOut" }, 5.9)
+      // (transform/opacity rise instead of a scrubbed clip-path, which repainted the
+      // card and its shadows every frame; the end-state clip is kept, set once)
+      .set(".fam-card", { clipPath: "inset(0% 0% 0% 0% round 0% 0% 0% 0%)" }, 0)
+      .fromTo(".fam-card", { autoAlpha: 0, y: 70, scale: 0.94, transformOrigin: "50% 100%" },
+        { autoAlpha: 1, y: 0, scale: 1, duration: 1.5, ease: "power2.inOut" }, 5.9)
       .fromTo(".fam-eyebrow", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 6.8)
       .fromTo($(".fam-couple"), { autoAlpha: 0, x: (i: number) => (i ? 34 : -34) }, { autoAlpha: 1, x: 0, duration: 0.9, stagger: 0.18 }, 7.1)
       .fromTo(".fam-div", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.7 }, 7.3)
@@ -303,11 +330,13 @@ export function FamilySection() {
         </div>
       ))}
       {(["l", "r"] as const).map((s) => (
-        <svg key={s} className={`fr-drops ${s}`} viewBox="0 0 60 300" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DROPS }} />
+        <div key={s} className={`fr-drops ${s}`} aria-hidden="true">
+          <TwinkleSvg art={DROPS} viewBox="0 0 60 300" />
+        </div>
       ))}
       <div className="fr-pelmet" aria-hidden="true" />
       <div className="fm-lights" aria-hidden="true">
-        <svg viewBox="0 0 1200 90" dangerouslySetInnerHTML={{ __html: LIGHTS }} />
+        <TwinkleSvg art={LIGHTS} viewBox="0 0 1200 90" />
       </div>
       <div className="fr-garland" aria-hidden="true">
         <svg viewBox="0 0 1200 110" dangerouslySetInnerHTML={{ __html: GARLAND }} />

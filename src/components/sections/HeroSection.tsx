@@ -110,10 +110,12 @@ function Curtains() {
 }
 
 /* ---------- Ambient decoration: petals, sparkles, hanging lanterns ----------
-   Deterministic layout (same on server and client). All CSS-animated and
-   switched off under prefers-reduced-motion. */
+   Deterministic layout (same on server and client). All CSS-animated
+   (transform/opacity only, so the compositor runs them) and switched off under
+   prefers-reduced-motion. Performance: 12 petals + 8 sparks on desktop; phones
+   show only the first 6 + 4 (hero.css). */
 const PETAL_COLORS = ["#f39a1e", "#ffc531", "#f07f12", "#ffb627", "#d8344a"];
-const PETALS = Array.from({ length: 16 }, (_, i) => ({
+const PETALS = Array.from({ length: 12 }, (_, i) => ({
   x: (i * 61 + 7) % 100, // vw
   dur: 11 + ((i * 7) % 7), // s
   delay: -((i * 2.3) % 15), // s, negative = already falling
@@ -122,7 +124,7 @@ const PETALS = Array.from({ length: 16 }, (_, i) => ({
   spin: (i % 3 ? 1 : -1) * (200 + ((i * 47) % 260)), // deg
   c: PETAL_COLORS[i % PETAL_COLORS.length],
 }));
-const SPARKS = Array.from({ length: 12 }, (_, i) => ({
+const SPARKS = Array.from({ length: 8 }, (_, i) => ({
   x: (i * 37 + 11) % 96 + 2, // %
   y: (i * 23 + 5) % 55 + 3, // %
   delay: (i * 0.73) % 4.4,
@@ -159,7 +161,7 @@ function Lantern({ side }: { side: "l" | "r" }) {
           <path d="M12 76h36v4H12z" fill={`url(#${g}-gold)`} stroke="#5a3608" strokeWidth=".6" />
           {/* glass body with flame */}
           <path d="M15 80h30l-3 36H18z" fill={`url(#${g}-glass)`} stroke="#5a3608" strokeWidth=".8" />
-          <path className="hero-lantern-flame" d="M30 92c3 4 4 7 4 9a4 4 0 0 1-8 0c0-2 1-5 4-9z" fill="#fffbe0" />
+          <path d="M30 92c3 4 4 7 4 9a4 4 0 0 1-8 0c0-2 1-5 4-9z" fill="#fffbe0" />
           <path d="M22 80l-1.6 36M30 80v36M38 80l1.6 36" stroke="#8a5a14" strokeWidth="1.2" opacity=".85" />
           {/* base + finial + tassel */}
           <path d="M14 116h32l-4 7H18z" fill={`url(#${g}-gold)`} stroke="#5a3608" strokeWidth=".8" />
@@ -169,6 +171,9 @@ function Lantern({ side }: { side: "l" | "r" }) {
           <path d="M27 150v15M30 149v17M33 150v15" stroke="#e05a5a" strokeWidth=".7" opacity=".8" />
           <circle cx="30" cy="141" r="2.4" fill="#f0a020" />
         </svg>
+        {/* Flicker lives on an HTML glow over the (static) SVG flame: animating a path
+            inside the SVG would repaint the whole lantern every frame. */}
+        <span className="hero-lantern-glow" />
       </div>
     </div>
   );

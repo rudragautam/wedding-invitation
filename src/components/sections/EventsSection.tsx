@@ -193,15 +193,18 @@ function Route() {
     }
     const end = hi;
     trail.style.strokeDasharray = `${L} ${L}`;
+    // Measured once per size (not per scroll frame): wheel radius in px, wheel pivots.
+    const wheelR = (11 / 160) * car.offsetWidth || 1;
+    gsap.set(wheels, { transformOrigin: "50% 50%" });
+    const pinX = PIN_X.map((x) => x * size.w - 8);
     const draw = (t: number) => {
       const l = t * end;
       const p = path.getPointAtLength(l), q = path.getPointAtLength(Math.min(L, l + 6));
       const a = Math.max(-14, Math.min(14, (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI * 0.75));
       gsap.set(car, { x: p.x, y: p.y, rotation: a });
       trail.style.strokeDashoffset = `${L - l}`;
-      const wheelR = (11 / 160) * car.offsetWidth || 1;
-      wheels.forEach((w) => gsap.set(w, { rotation: ((l / wheelR) * 180) / Math.PI, transformOrigin: "50% 50%" }));
-      pins.forEach((pin, i) => pin.classList.toggle("on", p.x >= PIN_X[i] * size.w - 8));
+      gsap.set(wheels, { rotation: ((l / wheelR) * 180) / Math.PI });
+      pins.forEach((pin, i) => pin.classList.toggle("on", p.x >= pinX[i]));
       root.classList.toggle("arrived", t > 0.985);
     };
     drawRef.current = draw;
@@ -279,7 +282,7 @@ export function EventsSection() {
           { autoAlpha: 1, x: 0, rotateY: 0, duration: 1.2, ease: "power3.out" })
         .fromTo(card.querySelectorAll(".sc-spray"), { autoAlpha: 0, scale: 0.2, rotate: -45 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 0.7, stagger: 0.08, ease: "back.out(1.8)" }, 0.6)
         .fromTo(card.querySelector(".sc-icon"), { autoAlpha: 0, scale: 0.3, rotate: -25 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 0.7, ease: "back.out(2)" }, 0.7)
-        .fromTo(card.querySelector("h3"), { autoAlpha: 0, y: 12, filter: "blur(4px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.6 }, 0.8)
+        .fromTo(card.querySelector("h3"), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.8)
         .fromTo(card.querySelector(".sc-card-rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.6 }, 0.9)
         .fromTo(card.querySelectorAll(".sc-facts li, .sc-note"), { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.12 }, 1.0);
     });

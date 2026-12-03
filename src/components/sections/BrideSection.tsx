@@ -66,7 +66,7 @@ export function BrideSection() {
       .fromTo(".wm-rangoli", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 1.2 }, 0.8)
       .fromTo(".br-plate", { autoAlpha: 0, y: -20, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.2 }, 0.2)
       .fromTo(".br-eyebrow", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 0.4)
-      .fromTo(".br-name", { autoAlpha: 0, scale: 1.2, filter: "blur(12px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 1.6 }, 0.5)
+      .fromTo(".br-name", { autoAlpha: 0, scale: 1.2 }, { autoAlpha: 1, scale: 1, duration: 1.6 }, 0.5)
       .fromTo(".br-amp", { autoAlpha: 0, scaleX: 0.4 }, { autoAlpha: 1, scaleX: 1, duration: 1 }, 1.1)
       .fromTo(".portrait", { autoAlpha: 0, y: 80, rotateY: -12 }, { autoAlpha: 1, y: 0, rotateY: 0, duration: 1.8, ease: "power3.out" }, 0.7)
       .fromTo(".pf-plate", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 2.0)

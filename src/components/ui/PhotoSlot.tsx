@@ -5,8 +5,16 @@ import { photos, type PhotoSlotId } from "@/data/photos";
 import "@/styles/photo-slot.css";
 
 /**
+ * Tiny (32px wide) copy of a local photo from the Next image optimizer. Stretched
+ * to fill the frame, the browser's upscaling makes it a soft blur — far cheaper
+ * on phones than a CSS `filter: blur()` over the full-size picture.
+ */
+const tinySrc = (src: string) =>
+  src.startsWith("/") && !src.startsWith("//") ? `/_next/image?url=${encodeURIComponent(src)}&w=32&q=75` : null;
+
+/**
  * A swappable, gold-framed photo. Shows /public/photos/<file> whole (contain)
- * over a blurred copy of itself; if the file is missing it shows an ornate
+ * over a soft, blurry copy of itself; if the file is missing it shows an ornate
  * "coming soon" frame. Pass `icon` to decorate the placeholder.
  */
 export function PhotoSlot({
@@ -27,6 +35,7 @@ export function PhotoSlot({
 }) {
   const p = photos[slot];
   const [state, setState] = useState<"loading" | "ok" | "missing">("loading");
+  const tiny = tinySrc(p.src);
 
   return (
     <figure className={`ps ps-${tone} ${className}`} style={{ "--ps-ar": aspect } as CSSProperties} data-state={state}>
@@ -38,7 +47,7 @@ export function PhotoSlot({
         <div className="ps-window">
           {state !== "missing" && (
             <>
-              <img className="ps-blur" src={p.src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+              {tiny && <img className="ps-blur" src={tiny} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
               <img
                 className="ps-img"
                 src={p.src}

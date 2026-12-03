@@ -1,8 +1,7 @@
 /* 7 · Bride — the warm marigold-mandap theme (shares .mb-* / .wm-* from wedding-card.css).
    Overrides the older pale terrace styling in finale.css, so every rule is #bride-scoped. */
 
-/* dusk mandap photo, blurred, pushed a little deeper red so the cream plate reads clearly */
-#bride .br-mandap .mb-kb { filter: blur(10px) saturate(1.25) brightness(.78); }
+/* dusk mandap photo: pre-blurred/toned file (no runtime filter); the deeper red comes from .mb-warm below */
 #bride .br-mandap .mb-warm {
   background:
     radial-gradient(ellipse 60% 45% at 50% 70%, rgb(255 170 70 / .28), transparent 72%),

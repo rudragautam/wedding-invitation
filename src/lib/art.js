@@ -561,20 +561,31 @@ function shikhara(x, b, w, h, col, flag = true) {
   if (flag) s += sw(x, t - w * .22, 'swing', 3.2) + `<path d="M${f(x)} ${f(t - w * .22)}v${f(-w * .34)}l${f(w * .3)} ${f(w * .1)}l${f(-w * .3)} ${f(w * .1)}" fill="#e8562c" stroke="#8a4a2c" stroke-width="1"/></g>`;
   return s;
 }
-/* catenary string of fairy lights */
+/* Perf (Mehndi / Haldi): on tall, narrow phones the backdrop (xMidYMax slice)
+   only shows roughly x 500–1100, so ambient motion outside that band gets the
+   class "fx-side" and is switched off there (see celebrations.css). */
+const fxSide = x => x < 500 || x > 1100;
+const sideCls = (x, cls = '') => (fxSide(x) ? `${cls} fx-side` : cls).trim();
+/* wrap an already animated piece so it stops on phones when it is off to the side */
+const sideWrap = (x, svg) => (fxSide(x) ? `<g class="fx-side">${svg}</g>` : svg);
+/* keep the twinkle on only every `every`-th twinkling star, tagging side ones */
+const thinTwinkles = (svg, every = 2) => { let i = 0;
+  return svg.replace(/class="twinkle" cx="([-\d.]+)"/g, (m, cx) => (i++ % every ? `cx="${cx}"` : `class="${sideCls(+cx, 'twinkle')}" cx="${cx}"`)); };
+/* catenary string of fairy lights (only every 6th bulb twinkles) */
 function fairyLights(x1, x2, y, sag, n, seed, r = 2.6, col = '#ffe3a0') {
   const R = rng(seed);
   let s = `<path d="M${f(x1)} ${f(y)}Q${f((x1 + x2) / 2)} ${f(y + sag * 2)} ${f(x2)} ${f(y)}" fill="none" stroke="#2b2412" stroke-opacity=".7" stroke-width="1.2"/>`;
   for (let i = 1; i < n; i++) { const t = i / n, x = x1 + (x2 - x1) * t, yy = y + sag * 4 * t * (1 - t) + 3;
     s += `<circle cx="${f(x)}" cy="${f(yy)}" r="${f(r * 3.2)}" fill="${col}" opacity=".16"/>` +
-      `<circle class="${i % 3 ? '' : 'twinkle'}" cx="${f(x)}" cy="${f(yy)}" r="${f(r)}" fill="${col}" style="--dur:${f(1.2 + R() * 1.6)}s;--del:${f(-R() * 2)}s"/>`; }
+      (i % 6 ? `<circle cx="${f(x)}" cy="${f(yy)}" r="${f(r)}" fill="${col}"/>` : `<circle class="${sideCls(x, 'twinkle')}" cx="${f(x)}" cy="${f(yy)}" r="${f(r)}" fill="${col}" style="--dur:${f(1.2 + R() * 1.6)}s;--del:${f(-R() * 2)}s"/>`); }
   return s;
 }
-/* vertical hanging fairy-light strand */
+/* vertical hanging fairy-light strand (every 6th bulb twinkles, offset per strand) */
 function lightStrand(x, y0, L, seed, col = '#ffe3a0') {
   const R = rng(seed); let s = `<line x1="${f(x)}" y1="${f(y0)}" x2="${f(x)}" y2="${f(y0 + L)}" stroke="#2b2412" stroke-opacity=".55" stroke-width=".8"/>`;
   for (let y = y0 + 14, k = 0; y < y0 + L; y += 26, k++)
-    s += `<circle cx="${f(x)}" cy="${f(y)}" r="7" fill="${col}" opacity=".14"/><circle class="${k % 3 ? '' : 'twinkle'}" cx="${f(x)}" cy="${f(y)}" r="2.2" fill="${col}" style="--dur:${f(1 + R() * 1.8)}s;--del:${f(-R() * 2)}s"/>`;
+    s += `<circle cx="${f(x)}" cy="${f(y)}" r="7" fill="${col}" opacity=".14"/>` + ((k + seed) % 6 ? `<circle cx="${f(x)}" cy="${f(y)}" r="2.2" fill="${col}"/>` :
+      `<circle class="${sideCls(x, 'twinkle')}" cx="${f(x)}" cy="${f(y)}" r="2.2" fill="${col}" style="--dur:${f(1 + R() * 1.8)}s;--del:${f(-R() * 2)}s"/>`);
   return s;
 }
 /* toran of mango leaves and marigolds */
@@ -678,7 +689,7 @@ ENV.mehndiGarden = () => {
   const r = rng(940);
   let sky = `<defs><linearGradient id="mgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03140f"/><stop offset=".45" stop-color="#0a2c22"/><stop offset=".8" stop-color="#174a37"/><stop offset="1" stop-color="#235c43"/></linearGradient>` +
     `<linearGradient id="mgLawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a3f"/><stop offset="1" stop-color="#0b2c20"/></linearGradient></defs>` +
-    `<rect width="1600" height="1000" fill="url(#mgSky)"/>${stars(941, 90, 420)}` +
+    `<rect width="1600" height="1000" fill="url(#mgSky)"/>${thinTwinkles(stars(941, 90, 420))}` +
     `<circle cx="1210" cy="170" r="140" fill="url(#gGlow)" opacity=".35"/><path d="M1222 128A44 44 0 1 0 1250 196A38 38 0 1 1 1222 128Z" fill="#fff4d6"/>`;
   // far: palace pavilion silhouettes and trees, faint jaali
   let far = `<rect x="0" y="260" width="1600" height="540" fill="url(#pJaali)" opacity=".12"/>`;
@@ -696,7 +707,7 @@ ENV.mehndiGarden = () => {
   for (let x = 30; x < 420; x += 44) mid += lightStrand(x, 0, 380 + r() * 260, 948 + x);
   for (let x = 1190; x < 1590; x += 44) mid += lightStrand(x, 0, 380 + r() * 260, 949 + x);
   [[470, 120, '#ffcf6b'], [610, 220, '#9fe0a8'], [990, 220, '#9fe0a8'], [1130, 120, '#ffcf6b'], [300, 260, '#ffe1a0'], [1300, 260, '#ffe1a0']]
-    .forEach(([x, len, c], i) => mid += lantern(x, 0, len, 1.1, c, i));
+    .forEach(([x, len, c], i) => mid += sideWrap(x, lantern(x, 0, len, 1.1, c, i)));
   mid += `<g class="jhoola" style="transform-origin:800px 0px;--dur:4.8s">` +
     [700, 900].map(x => { let s = `<line x1="${x}" y1="0" x2="${x}" y2="610" stroke="#8a6a22" stroke-width="2"/>`; for (let y = 16; y < 610; y += 15) s += (y / 15 | 0) % 3 ? mari(x, y, 7.5, MARI[(y / 15 | 0) % 3]) : rose(x, y, 6, REDROSES[0]); return s; }).join('') +
     `<path d="M680 610H920L908 636H692Z" fill="url(#gGold)"/><rect x="694" y="588" width="212" height="28" rx="12" fill="#b3172b"/><rect x="700" y="594" width="200" height="5" fill="#ffd27a" opacity=".7"/>` +
@@ -710,12 +721,12 @@ ENV.mehndiGarden = () => {
     near += `<rect x="${x - 70}" y="${y - 22}" width="140" height="44" rx="20" fill="${c}"/><rect x="${x - 62}" y="${y - 12}" width="124" height="5" fill="#fff3d6" opacity=".55"/><path d="M${x - 70} ${y + 4}h140" stroke="url(#gGold)" stroke-width="3"/>`);
   near += `<ellipse cx="800" cy="884" rx="96" ry="22" fill="url(#gGold)"/><ellipse cx="800" cy="879" rx="80" ry="14" fill="#f3d98c"/>` +
     [-44, -22, 0, 22, 44].map((dx, i) => `<path d="M${800 + dx - 6} 878L${800 + dx + 6} 878L${800 + dx + 2 * (i - 2)} ${846 - (i % 2) * 6}Z" fill="#4e7a3a"/><path d="M${800 + dx - 6} 878L${800 + dx + 6} 878" stroke="#d94f7a" stroke-width="2"/>`).join('');
-  for (let i = 0; i < 9; i++) near += diya(130 + i * 167, 985, .85);
+  for (let i = 0; i < 9; i++) near += sideWrap(130 + i * 167, diya(130 + i * 167, 985, .85));
   near += petalsFloor(952, 800, 1000, ['#9fe0a8', '#f4a3b4', '#ffe1a0', '#f0a020'], 110);
   [[110, 820, 1], [1490, 820, -1]].forEach(([x, y, k]) => { for (let j = 0; j < 5; j++) near += `<path d="M${x} ${y}Q${x + k * (j - 1.6) * 90} ${y - 260} ${x + k * (j - 2) * 150} ${y - 380}Q${x + k * (j - 2) * 60} ${y - 200} ${x} ${y}Z" fill="${['#2f6b3a', '#3d7f44', '#28603a', '#4b8a4a', '#336f3c'][j]}"/>`; });
   const pal = [['#ffffff', '#e6d6cf'], ['#f4a3b4', '#c96b80'], ['#ffd23f', '#d9a400']];
   let front = `<g opacity=".97">${bush(0, 1030, 220, 953, pal)}${bush(1600, 1030, 220, 954, pal, -1)}</g>` +
-    `<g class="swing-s" style="transform-origin:0 0;--dur:7s">${bush(0, -40, 150, 955, pal, -1)}</g><g class="swing-s" style="transform-origin:1600px 0;--dur:8s">${bush(1600, -40, 150, 956, pal, 1)}</g>`;
+    `<g class="swing-s fx-side" style="transform-origin:0 0;--dur:7s">${bush(0, -40, 150, 955, pal, -1)}</g><g class="swing-s fx-side" style="transform-origin:1600px 0;--dur:8s">${bush(1600, -40, 150, 956, pal, 1)}</g>`;
   return { sky, far, mid, near, front };
 };
 
@@ -795,7 +806,7 @@ function hmRoot(x, y, s = 1, rot = 0) {
 /* hanging bunch of turmeric roots tied with red thread */
 function hmRootBunch(x, y0, L, seed) {
   const R = rng(seed);
-  let s = sw(x, y0, 'swing', 5 + R() * 2, R() * 3) + `<path d="M${f(x)} ${f(y0)}V${f(y0 + L)}" stroke="#c9302c" stroke-width="2.4"/>`;
+  let s = sw(x, y0, sideCls(x, 'swing'), 5 + R() * 2, R() * 3) + `<path d="M${f(x)} ${f(y0)}V${f(y0 + L)}" stroke="#c9302c" stroke-width="2.4"/>`;
   for (let k = 0; k < 4; k++) s += hmRoot(x + (R() - .5) * 16, y0 + L + k * 34, .75 + R() * .25, 70 + (R() - .5) * 60);
   return s + `</g>`;
 }
@@ -832,20 +843,30 @@ ENV.haldiMarigold = () => {
     ART_GANESHA().replace('<svg ', '<svg x="1290" y="458" width="160" height="184" ');
   far += `<rect x="1210" y="640" width="320" height="22" rx="4" fill="url(#hmWood)"/><rect x="1225" y="662" width="290" height="70" fill="#6b3a1a"/>` +
     `<path d="M1240 676h260M1240 718h260" stroke="#c98a4a" stroke-width="2" opacity=".6"/><rect x="1232" y="732" width="20" height="70" fill="#5a2f14"/><rect x="1488" y="732" width="20" height="70" fill="#5a2f14"/>` +
-    diya(1236, 636, .7) + diya(1504, 636, .7) + hmBowl(1270, 630, .38) + hmBowl(1470, 630, .38, '#d42a45', '#ff7a8a') + `</g>`;
+    `<g class="fx-side">${diya(1236, 636, .7) + diya(1504, 636, .7)}</g>` + hmBowl(1270, 630, .38) + hmBowl(1470, 630, .38, '#d42a45', '#ff7a8a') + `</g>`;
   far += `<rect x="60" y="720" width="300" height="20" rx="4" fill="url(#hmWood)"/><rect x="76" y="740" width="18" height="60" fill="#5a2f14"/><rect x="326" y="740" width="18" height="60" fill="#5a2f14"/>` +
     hmBowl(130, 712, .7) + hmBowl(290, 712, .7, '#ff9a1f', '#ffd27a') + hmRoot(210, 708, .7, -8) + hmRoot(225, 694, .6, 20);
   far += `<rect y="0" width="1600" height="30" fill="#d9761a"/>`;
   // mid: rows of hanging marigold strings (yellow / orange), mango-leaf toran, turmeric roots
   let mid = '';
   let gi = 0;
+  // Strings sway in little groups of three (one animated group instead of three);
+  // groups off to the side are still on phones (fx-side).
+  let grp = [], gx = [], gt = null;
+  const flush = () => { if (!grp.length) return; const cx = (gx[0] + gx[gx.length - 1]) / 2;
+    mid += sw(cx, 26, sideCls(cx, 'swing-s'), gt[0], gt[1]) + grp.join('') + `</g>`; grp = []; gx = []; };
   for (let x = 14; x < 1600; x += 36, gi++) {
-    const d = Math.abs(x - 800) / 800; if (d < .15) continue;
+    const d = Math.abs(x - 800) / 800; if (d < .15) { flush(); continue; }
     let L = 140 + Math.pow(d, 1.25) * 560 + r() * 70;
     if (x > 1305) L = Math.min(L, 150 + r() * 60); // keep the Ganesha shrine clear
     const pal = gi % 2 ? HM_ORA : HM_YEL;
-    mid += sw(x, 26, 'swing-s', 5 + r() * 3, r() * 5) + hmString(x, 26, L, pal, d > .5 ? 11 : 9.5) + `</g>`;
+    const t = [5 + r() * 3, r() * 5]; // same rng order as before, so the art is unchanged
+    if (gx.length && fxSide(x) !== fxSide(gx[0])) flush();
+    if (!grp.length) gt = t;
+    grp.push(hmString(x, 26, L, pal, d > .5 ? 11 : 9.5)); gx.push(x);
+    if (grp.length === 3) flush();
   }
+  flush();
   mid += toran(-20, 1620, 26, 18, 991);
   [[70, 40, 140], [612, 40, 70], [988, 40, 70], [1530, 40, 140]].forEach(([x, y, L], i) => mid += hmRootBunch(x, y, L, 992 + i));
   mid += swag(-20, 820, 26, 120, 12) + swag(780, 1620, 26, 120, 12);
@@ -864,7 +885,7 @@ ENV.haldiMarigold = () => {
   // front: mango-leaf sprays in the top corners and heaps of marigolds in the bottom corners
   let front = '';
   [[0, 0, 1], [1600, 0, -1]].forEach(([x, y, k], i) => {
-    front += `<g class="swing-s" style="transform-origin:${x}px ${y}px;--dur:${7 + i}s">`;
+    front += `<g class="swing-s fx-side" style="transform-origin:${x}px ${y}px;--dur:${7 + i}s">`;
     for (let j = 0; j < 6; j++) { const a = (k > 0 ? 20 : 160) + j * 14 * k, L = 170 + j * 18, rad = a * Math.PI / 180;
       const ex = x + Math.cos(rad) * L, ey = y + Math.sin(rad) * L;
       front += `<path d="M${x} ${y}Q${f((x + ex) / 2 + 26 * k)} ${f((y + ey) / 2 - 10)} ${f(ex)} ${f(ey)}Q${f((x + ex) / 2 - 18 * k)} ${f((y + ey) / 2 + 16)} ${x} ${y}Z" fill="${LEAF[j % 5]}"/>` +

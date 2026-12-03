@@ -16,24 +16,29 @@
 .sc-wall { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle, rgb(255 250 225 / .32) 0 1.5px, transparent 2.5px) 0 0 / 26px 26px; }
 .sc-mandala { position: absolute; width: clamp(260px, 38vw, 520px); aspect-ratio: 1; opacity: .38; }
-.sc-mandala svg { width: 100%; height: 100%; display: block; animation: spn 90s linear infinite; }
+.sc-mandala svg { width: 100%; height: 100%; display: block; will-change: transform; animation: spn 90s linear infinite; }
 .sc-mandala.l { left: clamp(-200px, -14vw, -90px); top: 26%; }
 .sc-mandala.r { right: clamp(-200px, -14vw, -90px); top: 62%; }
 .sc-mandala.r svg { animation-direction: reverse; }
-.sc-glint { position: absolute; width: 10px; height: 10px; animation: tw 2.2s ease-in-out var(--del, 0s) infinite alternate;
-  background: radial-gradient(circle, #fff 0 18%, transparent 22%), linear-gradient(#fff, #fff) 50% 50% / 1.5px 100% no-repeat, linear-gradient(#fff, #fff) 50% 50% / 100% 1.5px no-repeat;
-  filter: drop-shadow(0 0 4px rgb(255 255 230 / .9)); }
+/* glints: the soft halo is painted into the background (no per-glint drop-shadow filter) */
+.sc-glint { position: absolute; width: 18px; height: 18px; margin: -4px 0 0 -4px; animation: tw 2.2s ease-in-out var(--del, 0s) infinite alternate;
+  background: radial-gradient(circle, #fff 0 10%, transparent 13%), linear-gradient(#fff, #fff) 50% 50% / 1.5px 10px no-repeat, linear-gradient(#fff, #fff) 50% 50% / 10px 1.5px no-repeat,
+    radial-gradient(circle closest-side, rgb(255 255 230 / .75), rgb(255 255 230 / .25) 55%, transparent); }
+/* phones: 8 glints (children 3–10; 1–2 are the mandalas) */
+@media (max-width: 760px) { .sc-glint:nth-child(n + 11) { display: none; } }
 
 /* top toran */
 .sc-toran { position: absolute; left: 0; top: 0; width: 100%; height: clamp(76px, 9vw, 110px); z-index: 3; pointer-events: none; overflow: visible;
   filter: drop-shadow(0 6px 6px rgb(120 60 0 / .25)); }
 .sc-tleaf { transform-box: fill-box; transform-origin: 50% 0; animation: scLeaf 3.2s ease-in-out var(--del, 0s) infinite alternate; }
+/* phones: the 30 leaves sway INSIDE the svg (repaints the whole toran + its filter every frame) — keep it still */
+@media (max-width: 760px) { .sc-tleaf { animation: none; } }
 @keyframes scLeaf { from { rotate: -7deg } to { rotate: 7deg } }
 
 /* hanging marigold strings */
 .sc-strands { position: absolute; left: 0; right: 0; top: 0; height: 520px; z-index: 0; pointer-events: none; }
 .sc-strand { position: absolute; top: 0; width: 16px; margin-left: -8px; height: var(--len); transform-origin: 50% 0;
-  animation: scSway var(--dur, 5s) ease-in-out var(--del, 0s) infinite alternate; filter: drop-shadow(0 4px 3px rgb(120 60 0 / .3)); }
+  animation: scSway var(--dur, 5s) ease-in-out var(--del, 0s) infinite alternate; will-change: transform; }
 .sc-strand::before { content: ""; position: absolute; inset: 0 0 16px;
   background: radial-gradient(circle at 50% 50%, #ffe066 0 20%, #ffc21a 34%, #f39c12 52%, #c96a05 62%, transparent 66%) 50% 0 / 16px 13px repeat-y; }
 .sc-strand.o::before { background-image: radial-gradient(circle at 50% 50%, #ffc23d 0 20%, #f7891c 36%, #e0650a 54%, #a84505 63%, transparent 67%); }
@@ -94,10 +99,11 @@
 
 .sc-car { --cw: clamp(92px, 15vw, 160px); position: absolute; left: 0; top: 0; z-index: 2; width: var(--cw);
   margin-left: calc(var(--cw) * -.5); margin-top: calc(var(--cw) * -.49); transform-origin: 50% 94%; will-change: transform; }
-.sc-car svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 4px 4px rgb(90 50 0 / .3)); }
-.sc-car-body { animation: scIdle .5s ease-in-out infinite alternate; }
+/* the idle bob moves the whole (composited) svg, not a group inside it; ground shadow is the ellipse in the drawing */
+.sc-car svg { width: 100%; display: block; overflow: visible; animation: scIdle .5s ease-in-out infinite alternate; }
 @keyframes scIdle { from { transform: translateY(0) } to { transform: translateY(-.8px) } }
 .sc-beam { animation: gp 1.6s ease-in-out infinite alternate; }
+@media (max-width: 760px) { .sc-beam, .sc-sparkle { animation: none; } }
 .sc-puff { position: absolute; left: 2%; top: 72%; width: 9px; height: 9px; border-radius: 50%; background: rgb(255 252 240 / .8); opacity: 0;
   animation: scPuff 1.8s ease-out infinite; }
 .sc-puff:nth-child(2) { animation-delay: .6s; }
@@ -121,11 +127,12 @@
 }
 @media (min-width: 900px) { .sc-face { padding: 26px 50px 24px; } }
 .sc-sheen { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
-.sc-sheen i { position: absolute; top: -20%; bottom: -20%; left: -60%; width: 36%; transform: skewX(-18deg);
+.sc-sheen i { position: absolute; top: -20%; bottom: -20%; left: -60%; width: 36%; transform: skewX(-18deg); will-change: transform;
   background: linear-gradient(100deg, transparent, rgb(255 255 245 / .7), transparent); animation: scSheen 7s ease-in-out infinite; }
 .sc-card:nth-child(2) .sc-sheen i { animation-delay: 1.4s; }
 .sc-card:nth-child(3) .sc-sheen i { animation-delay: 2.8s; }
-@keyframes scSheen { 0%, 72% { left: -60% } 100% { left: 140% } }
+/* transform-only sweep: 200% of the card = 556% of the sheen's own width */
+@keyframes scSheen { 0%, 72% { transform: translateX(0) skewX(-18deg) } 100% { transform: translateX(556%) skewX(-18deg) } }
 
 .sc-spray { position: absolute; width: clamp(62px, 17vw, 84px); aspect-ratio: 1; z-index: 2; pointer-events: none; }
 .sc-spray i { display: block; width: 100%; height: 100%; animation: scSpray var(--sd, 4.2s) ease-in-out infinite alternate; }
@@ -169,9 +176,9 @@
   background: radial-gradient(ellipse at 50% 20%, #fffbea, #fbefc6 60%, #f3dc9c);
   border: 2px solid #d9a93a; box-shadow: inset 0 0 0 5px #fff7da, inset 0 0 0 6.5px rgb(201 150 40 / .6), 0 18px 34px -18px rgb(120 60 0 / .65); }
 .sc-count .cd { display: flex; justify-content: center; gap: clamp(8px, 2.4vw, 16px); margin-top: .7rem; }
-.sc-count .cd-unit { min-width: clamp(60px, 16vw, 80px); padding: .6rem .3rem .5rem; border-radius: 14px; overflow: hidden;
+.sc-count .cd-unit { contain: layout paint; min-width: clamp(60px, 16vw, 80px); padding: .6rem .3rem .5rem; border-radius: 14px; overflow: hidden;
   background: linear-gradient(180deg, #8e2436, #5c1121); color: #fbecd0; box-shadow: 0 0 0 1.5px #c5a46d, 0 10px 20px -12px rgb(60 10 20 / .8); }
-.sc-count .cd-num { font-family: var(--font-display); font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; perspective: 200px; }
+.sc-count .cd-num { height: 1em; contain: layout paint; font-family: var(--font-display); font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; perspective: 200px; }
 .sc-count .cd-num span { display: inline-block; animation: cdFlip .5s cubic-bezier(.2, .9, .3, 1.2); transform-origin: 50% 50%; }
 @keyframes cdFlip { from { transform: rotateX(-90deg); opacity: 0 } to { transform: none; opacity: 1 } }
 .sc-count .cd-lbl { margin-top: .25rem; font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: #f3d98c; }

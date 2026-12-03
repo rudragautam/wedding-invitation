@@ -1,5 +1,6 @@
 import { ArtDefs } from "@/components/motion/ArtDefs";
 import { FxCanvas } from "@/components/motion/FxCanvas";
+import { OffscreenPause } from "@/components/motion/OffscreenPause";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { BlessingsSection } from "@/components/sections/BlessingsSection";
 import { FamilySection } from "@/components/sections/FamilySection";
@@ -36,6 +37,7 @@ export default function Home() {
       <FinaleSection />
       <NavBar />
       <MusicPlayer />
+      <OffscreenPause />
     </main>
   );
 }
