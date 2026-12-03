@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- plain <img> so a photo dropped into /public/photos works without a code change */
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useState, type CSSProperties, type ReactNode } from "react";
 import { photos, type PhotoSlotId } from "@/data/photos";
 import "@/styles/photo-slot.css";
 
@@ -36,6 +36,12 @@ export function PhotoSlot({
   const p = photos[slot];
   const [state, setState] = useState<"loading" | "ok" | "missing">("loading");
   const tiny = tinySrc(p.src);
+  // A cached photo can finish loading before React hydrates, so onLoad never
+  // fires and the sharp picture stays hidden behind the blurry backdrop.
+  // Check the element itself as soon as it is attached.
+  const imgRef = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete) setState(img.naturalWidth > 0 ? "ok" : "missing");
+  }, []);
 
   return (
     <figure className={`ps ps-${tone} ${className}`} style={{ "--ps-ar": aspect } as CSSProperties} data-state={state}>
@@ -49,6 +55,7 @@ export function PhotoSlot({
             <>
               {tiny && <img className="ps-blur" src={tiny} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
               <img
+                ref={imgRef}
                 className="ps-img"
                 src={p.src}
                 alt={p.alt}
