@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import ui from "@/../content/ui/common.json";
+import { canPlaySound, GESTURE_EVENTS, VIDEO_AUDIO_EVENT } from "@/lib/sound";
 import "@/styles/celebrations.css";
 
 type Video = { src: string; width: number; height: number; poster: string; label: string };
@@ -11,11 +12,14 @@ const SOUND_EVENT = "invite-video-sound";
 /**
  * Portrait invitation video in a carved gold jharokha (window) frame.
  *
- * - Always starts muted; it plays (muted, looping) only while it is on screen,
- *   and never by itself when the guest prefers reduced motion — then it waits
- *   behind a big play button.
- * - Sound is only ever switched on by the guest ("Tap for sound"). Turning one
- *   video's sound on mutes any other invitation video.
+ * - Plays (looping) only while it is on screen, and never by itself when the
+ *   guest prefers reduced motion — then it waits behind a big play button.
+ * - Sound: plays WITH sound when it comes on screen if the guest has already
+ *   tapped somewhere on the page (browsers forbid sound before that); otherwise
+ *   it plays muted and turns its sound on at the guest's first tap. Scrolling
+ *   it off screen pauses it and stops the sound. If the guest mutes it
+ *   ("Tap for sound" toggle), it stays muted. One audible video at a time.
+ * - While a video is audible the background music fades out (lib/sound.ts).
  * - The picture is never cropped (object-fit: contain, own aspect ratio).
  * - The video only gets its `src` once it comes near the viewport (the poster
  *   shows until then), and it is paused whenever it is off screen.
@@ -28,6 +32,22 @@ export function InviteVideo({ video, className = "", tone = "gold" }: { video: V
   const userPaused = useRef(false);
   const inView = useRef(false);
   const wantPlay = useRef(false);
+  const userMuted = useRef(false);
+  const id = useRef(video.src);
+
+  /** Start playback, with sound when the browser allows it (falls back to muted). */
+  const startPlayback = (v: HTMLVideoElement) => {
+    if (!userMuted.current && canPlaySound()) {
+      v.muted = false;
+      setMuted(false);
+      window.dispatchEvent(new CustomEvent(SOUND_EVENT, { detail: v }));
+    }
+    v.play().catch(() => {
+      v.muted = true;
+      setMuted(true);
+      v.play().catch(() => {});
+    });
+  };
 
   useEffect(() => {
     const v = ref.current;
@@ -43,15 +63,42 @@ export function InviteVideo({ video, className = "", tone = "gold" }: { video: V
       { rootMargin: "100% 0px" },
     );
     nearIo.observe(v);
+    // Scenes overlap (the next scene slides OVER this one), so "intersecting" is not
+    // enough: also check that nothing else covers the middle of the video.
+    const uncovered = () => {
+      const r = v.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = Math.min(Math.max(r.top + r.height / 2, 1), window.innerHeight - 2);
+      const top = document.elementFromPoint(x, y);
+      return !!top && (top === v || !!v.closest("figure")?.contains(top));
+    };
+    let intersecting = false;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!intersecting) return;
+        const vis = uncovered();
+        if (vis === inView.current) return;
+        inView.current = vis;
+        if (vis && !userPaused.current) { if (v.getAttribute("src")) startPlayback(v); }
+        else if (!vis) { v.pause(); if (!v.muted) { v.muted = true; setMuted(true); } }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(
       ([e]) => {
-        inView.current = e.isIntersecting;
-        if (e.isIntersecting && !userPaused.current) {
-          if (v.getAttribute("src")) v.play().catch(() => {});
+        intersecting = e.isIntersecting;
+        inView.current = e.isIntersecting && uncovered();
+        if (inView.current && !userPaused.current) {
+          if (v.getAttribute("src")) startPlayback(v);
           else { wantPlay.current = true; setNear(true); }
-        } else if (!e.isIntersecting) {
+        } else if (!inView.current) {
           wantPlay.current = false;
           v.pause();
+          // scrolled away: stop the sound too
+          if (!v.muted) { v.muted = true; setMuted(true); }
         }
       },
       { threshold: 0.45 },
@@ -61,7 +108,7 @@ export function InviteVideo({ video, className = "", tone = "gold" }: { video: V
       if ((e as CustomEvent).detail !== v) { v.muted = true; setMuted(true); }
     };
     window.addEventListener(SOUND_EVENT, onOther);
-    return () => { nearIo.disconnect(); io.disconnect(); window.removeEventListener(SOUND_EVENT, onOther); };
+    return () => { nearIo.disconnect(); io.disconnect(); window.removeEventListener(SOUND_EVENT, onOther); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   // once the source is attached, start if the video is on screen (or the guest pressed play)
@@ -70,16 +117,47 @@ export function InviteVideo({ video, className = "", tone = "gold" }: { video: V
     if (!near || !v) return;
     if (wantPlay.current || (inView.current && !userPaused.current)) {
       wantPlay.current = false;
-      v.play().catch(() => {});
+      startPlayback(v);
     }
   }, [near]);
+
+  // Tell the music player whenever this video becomes (in)audible,
+  // and turn the sound on at the guest's first tap while it plays muted.
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const vid = id.current;
+    let audible = false;
+    const report = () => {
+      const now = !v.paused && !v.muted;
+      if (now !== audible) {
+        audible = now;
+        window.dispatchEvent(new CustomEvent(VIDEO_AUDIO_EVENT, { detail: { id: vid, on: now } }));
+      }
+    };
+    const onGesture = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.(".iv-controls, .iv-big")) return;
+      if (inView.current && !v.paused && v.muted && !userMuted.current) {
+        v.muted = false;
+        setMuted(false);
+        window.dispatchEvent(new CustomEvent(SOUND_EVENT, { detail: v }));
+      }
+    };
+    ["play", "pause", "volumechange", "ended"].forEach((ev) => v.addEventListener(ev, report));
+    GESTURE_EVENTS.forEach((ev) => window.addEventListener(ev, onGesture, true));
+    return () => {
+      ["play", "pause", "volumechange", "ended"].forEach((ev) => v.removeEventListener(ev, report));
+      GESTURE_EVENTS.forEach((ev) => window.removeEventListener(ev, onGesture, true));
+      if (audible) window.dispatchEvent(new CustomEvent(VIDEO_AUDIO_EVENT, { detail: { id: vid, on: false } }));
+    };
+  }, []);
 
   const play = () => {
     const v = ref.current;
     if (!v) return;
     userPaused.current = false;
     if (!v.getAttribute("src")) { wantPlay.current = true; setNear(true); return; }
-    v.play().catch(() => {});
+    startPlayback(v);
   };
   const togglePlay = () => {
     const v = ref.current;
@@ -91,6 +169,7 @@ export function InviteVideo({ video, className = "", tone = "gold" }: { video: V
     const v = ref.current;
     if (!v) return;
     const next = !v.muted;
+    userMuted.current = next;
     v.muted = next;
     setMuted(next);
     if (!next) {

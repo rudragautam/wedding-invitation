@@ -9,6 +9,7 @@ import { PortraitFrame } from "@/components/characters/PortraitFrame";
 import { Words } from "@/components/motion/Words";
 import { useScene } from "@/components/motion/useScene";
 import { characters, copy, media, wedding } from "@/data/wedding";
+import { registerGsap } from "@/lib/motion";
 import { ART } from "@/lib/art";
 import { sceneTimeline, wordsIn } from "@/lib/scene";
 import ui from "@/../content/ui/family.json";
@@ -272,10 +273,30 @@ export function FamilySection() {
     const $ = (s: string) => root.querySelectorAll<HTMLElement>(s);
     const tl = contentTimeline(root, LEN);
 
+    // Staggered fromTo tweens in this scrubbed timeline pre-apply their from-state only to
+    // the FIRST target, so later items showed before their turn. Each staggered group's
+    // from-state is set on every target up front (reverted with the scene's gsap.context).
+    const from = {
+      drops: { autoAlpha: 0, scaleY: 0.2, transformOrigin: "50% 0%" },
+      corner: { autoAlpha: 0, scale: 0 },
+      diya: { autoAlpha: 0, y: 30 },
+      couple: { autoAlpha: 0, x: (i: number) => (i ? 34 : -34) },
+      rule: { scaleX: 0, autoAlpha: 0 },
+    };
+    const { gsap } = registerGsap();
+    gsap.set($(".fr-drops"), from.drops);
+    gsap.set($(".fm-corner"), from.corner);
+    gsap.set($(".fm-diya"), from.diya);
+    gsap.set($(".fam-couple"), from.couple);
+    gsap.set($(".fam-rule"), from.rule);
+    const msgWords = wordsIn(root.querySelector(".fm-msg"));
+    const togetherWords = wordsIn(root.querySelector(".fam-together"));
+    gsap.set([...msgWords, ...togetherWords], { yPercent: 115 });
+
     // Act 1 · the lights come up and the family's picture swings in on its cords
     tl.fromTo(".fr-garland", { yPercent: -100 }, { yPercent: 0, duration: 0.9, ease: "back.out(1.4)" }, 0)
       .fromTo(".fm-lights", { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1, ease: "back.out(1.4)" }, 0.2)
-      .fromTo($(".fr-drops"), { autoAlpha: 0, scaleY: 0.2, transformOrigin: "50% 0%" }, { autoAlpha: 1, scaleY: 1, duration: 1.2, stagger: 0.15 }, 0.3)
+      .fromTo($(".fr-drops"), from.drops, { autoAlpha: 1, scaleY: 1, duration: 1.2, stagger: 0.15 }, 0.3)
       // (the right curtain is mirrored with `scale: -1 1`, so the same xPercent draws both open)
       .fromTo($(".fr-curtain"), { xPercent: 70 }, { xPercent: 0, duration: 1.4, ease: "power2.out" }, 0)
       .fromTo(".fm-veil", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 0.3)
@@ -284,30 +305,34 @@ export function FamilySection() {
       .to(".fm-hang", { rotation: -3.2, duration: 0.6, ease: "sine.inOut" }, 1.8)
       .to(".fm-hang", { rotation: 1.4, duration: 0.5, ease: "sine.inOut" }, 2.4)
       .to(".fm-hang", { rotation: 0, duration: 0.4, ease: "sine.out" }, 2.9)
-      .fromTo($(".fm-corner"), { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(2)" }, 1.4)
+      .fromTo($(".fm-corner"), from.corner, { autoAlpha: 1, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(2)" }, 1.4)
       .fromTo(".fm-glint", { xPercent: -120 }, { xPercent: 380, duration: 1.2, ease: "power1.inOut" }, 1.9)
       .fromTo(".fm-msg", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 2)
-      .fromTo(wordsIn(root.querySelector(".fm-msg")), { yPercent: 115 }, { yPercent: 0, duration: 0.6, stagger: 0.03, ease: "power3.out" }, 2.1)
+      .fromTo(msgWords, { yPercent: 115 }, { yPercent: 0, duration: 0.6, stagger: 0.03, ease: "power3.out" }, 2.1)
       .fromTo(".fm-petals", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 1.2)
-      .fromTo($(".fm-diya"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.15 }, 1.6);
+      .fromTo($(".fm-diya"), from.diya, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.15 }, 1.6);
 
     // Act 2 · the picture is lifted away; the parents' portraits and card take the room
     tl.to(".fm-msg", { autoAlpha: 0, y: 20, duration: 0.6 }, 4.4)
       .to(".fm-hang", { y: () => -window.innerHeight * 1.1, rotation: -4, duration: 1.3, ease: "power2.in" }, 4.5)
       .to(".fm-veil", { autoAlpha: 0, duration: 1 }, 4.8)
-      .fromTo($(".fam .portrait"), { autoAlpha: 0, y: 90, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.4, stagger: 0.35, ease: "power3.out" }, 5.3)
-      .fromTo($(".fam .pf-plate"), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.2 }, 6.3)
+      // Father and mother rise TOGETHER, mirrored, only once the picture has lifted away.
+      // (No `stagger` here: in this scrubbed timeline a staggered fromTo only pre-applies
+      // the from-state to its first target, which left the mother visible behind act 1.)
+      .fromTo($(".fam .portrait"), { autoAlpha: 0, y: 90, x: (i: number) => (i ? 60 : -60), scale: 0.9 },
+        { autoAlpha: 1, y: 0, x: 0, scale: 1, duration: 1.4, ease: "power3.out" }, 5.3)
+      .fromTo($(".fam .pf-plate"), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 6.3)
       // (transform/opacity rise instead of a scrubbed clip-path, which repainted the
       // card and its shadows every frame; the end-state clip is kept, set once)
       .set(".fam-card", { clipPath: "inset(0% 0% 0% 0% round 0% 0% 0% 0%)" }, 0)
       .fromTo(".fam-card", { autoAlpha: 0, y: 70, scale: 0.94, transformOrigin: "50% 100%" },
         { autoAlpha: 1, y: 0, scale: 1, duration: 1.5, ease: "power2.inOut" }, 5.9)
       .fromTo(".fam-eyebrow", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 6.8)
-      .fromTo($(".fam-couple"), { autoAlpha: 0, x: (i: number) => (i ? 34 : -34) }, { autoAlpha: 1, x: 0, duration: 0.9, stagger: 0.18 }, 7.1)
+      .fromTo($(".fam-couple"), from.couple, { autoAlpha: 1, x: 0, duration: 0.9, stagger: 0.18 }, 7.1)
       .fromTo(".fam-div", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.7 }, 7.3)
-      .fromTo(wordsIn(root.querySelector(".fam-together")), { yPercent: 115 }, { yPercent: 0, duration: 0.6, stagger: 0.03, ease: "power3.out" }, 7.6)
+      .fromTo(togetherWords, { yPercent: 115 }, { yPercent: 0, duration: 0.6, stagger: 0.03, ease: "power3.out" }, 7.6)
       .fromTo(".fam-names", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% 0% -30% 0%)", duration: 1.4, ease: "power1.inOut" }, 8.1)
-      .fromTo($(".fam-rule"), { scaleX: 0, autoAlpha: 0 }, { scaleX: 1, autoAlpha: 1, duration: 0.9, stagger: 0.2 }, 8.4)
+      .fromTo($(".fam-rule"), from.rule, { scaleX: 1, autoAlpha: 1, duration: 0.9, stagger: 0.2 }, 8.4)
       .to({}, { duration: 0.8 });
     return stop;
   });

@@ -27,7 +27,7 @@
       "sisterInLawName": "Name on the sister-in-law's portrait nameplate. Text in [square brackets] is shown as \"to be confirmed\"",
       "sonName": "The little one's name (Boo Boo) — Haldi screen title, his portrait and the video labels",
       "siteUrl": "The website's public address, used for link previews on WhatsApp and social media",
-      "music": "Background music file (e.g. /audio/shehnai.mp3). Leave empty to hide the music button",
+      "music": "Background music file under /public (plays softly from the guest's first tap; leave empty to switch music off)",
       "rsvpWhatsApp": "WhatsApp number for the RSVP button on the Thank You screen (country code + digits). Leave empty to hide the button"
     },
     "_type": {
@@ -49,7 +49,7 @@
     "sisterInLawName": "[Sister-in-law's name]",
     "sonName": "Boo Boo",
     "siteUrl": "http://localhost:3000",
-    "music": "",
+    "music": "/Threshold_of_Grace.mp3",
     "rsvpWhatsApp": "918017749625"
   },
   "copy": {
