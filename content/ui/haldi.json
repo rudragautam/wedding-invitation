@@ -1,0 +1,13 @@
+{
+  "_title": "Haldi",
+  "_section": "haldi",
+  "_order": 50,
+  "_help": {
+    "sectionLabel": "Name of the Haldi screen read out by screen readers (not shown on screen). {son} is replaced by Boo Boo's name, {event} by the event's name",
+    "title": "Big heading of the Haldi screen. {son} is replaced by Boo Boo's name, {eyebrow} by the Haldi heading text from the shared copy",
+    "brideKicker": "Small line above the bride's name under her Haldi photo. {son} is replaced by Boo Boo's name"
+  },
+  "sectionLabel": "{son}'s {event} invitation",
+  "title": "{son}'s {eyebrow}",
+  "brideKicker": "The bride · {son}’s Bua"
+}

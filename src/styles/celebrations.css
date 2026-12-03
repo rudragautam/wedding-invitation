@@ -1,0 +1,315 @@
+/* =====================================================================
+   Celebration scenes: Family Invite · Mehndi · Haldi
+   (InviteVideo frame, event brush cards, scene layouts)
+   ===================================================================== */
+
+.cel-layer { position: relative; z-index: 5; height: 100%; }
+
+/* With reduced motion the stage is a normal block: let it grow with its content. */
+@media (prefers-reduced-motion: reduce) {
+  #family .stage, #mehndi .stage, #haldi .stage { height: auto; min-height: 100svh; }
+  .cel-layer { height: auto; min-height: 100svh; }
+}
+
+/* ---------- Gold filigree rule ---------- */
+.gold-rule { display: block; width: min(240px, 70%); height: auto; margin: 0 auto; }
+
+/* ---------- Invitation video in a jharokha frame ---------- */
+.iv {
+  --vh: 60svh;
+  --pil: clamp(9px, 1.4vw, 14px);
+  position: relative; margin: 0; display: flex; flex-direction: column; align-items: center;
+  width: calc(var(--vh) * var(--var, 9 / 16) + var(--pil) * 2);
+  filter: drop-shadow(0 22px 34px rgb(0 0 0 / .45));
+}
+.iv-top { width: 112%; max-width: none; height: auto; margin-bottom: -2px; position: relative; z-index: 2; }
+.iv-body { display: flex; align-items: stretch; width: 100%; }
+.iv-pillar {
+  width: var(--pil); flex: none; border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 38%, rgb(90 26 44 / .85) 38% 62%, transparent 62%),
+    var(--gold-grad);
+  box-shadow: inset 0 0 0 1px rgb(138 106 34 / .8);
+}
+.iv-screen {
+  position: relative; height: var(--vh); aspect-ratio: var(--var, 9 / 16); flex: none;
+  background: #160910; overflow: hidden;
+  box-shadow: inset 0 0 0 2px #f3d98c, inset 0 0 0 4px #5a1a2c;
+}
+.iv-screen video { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; background: #160910; }
+.iv-base { width: 106%; height: 16px; margin-top: -1px; display: block; }
+.iv-big {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold-grad); color: #3a0e1c;
+  box-shadow: 0 0 0 6px rgb(255 240 200 / .25), 0 12px 30px -8px rgb(0 0 0 / .7);
+}
+.iv-big svg { width: 34px; height: 34px; margin-left: 4px; fill: currentColor; }
+.iv-controls {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.iv-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; min-width: 36px; justify-content: center;
+  padding: 0 10px; border-radius: 999px; font-size: .74rem; font-weight: 600; letter-spacing: .04em;
+  color: #fff6dc; background: rgb(42 10 20 / .72); border: 1px solid rgb(243 217 140 / .75);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  transition: background .2s;
+}
+.iv-btn svg { width: 16px; height: 16px; }
+.iv-btn:hover { background: rgb(90 26 44 / .9); }
+.iv-sound[aria-pressed="false"] { animation: ivPulse 2.4s ease-in-out infinite; }
+@keyframes ivPulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(243 217 140 / .55) } 50% { box-shadow: 0 0 0 6px rgb(243 217 140 / 0) } }
+.iv-btn:focus-visible, .iv-big:focus-visible { outline: 3px solid #f8e6a8; outline-offset: 3px; }
+
+/* ---------- Event brush card (after the family's events card) ---------- */
+.bc {
+  position: relative; width: min(92vw, 380px); padding: 14px 18px 14px; border-radius: 16px;
+  box-shadow: 0 0 0 1px #c5a46d, 0 0 0 4px rgb(246 232 207 / .9), 0 0 0 5px #c5a46d, 0 18px 36px -14px rgb(0 0 0 / .55);
+  text-align: left;
+}
+.bc-label { position: relative; display: inline-grid; place-items: center; min-width: 168px; height: 52px; margin: -2px 0 6px -6px; padding: 0 26px 0 18px; }
+.bc-brush { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bc-name { position: relative; font-size: 2.1rem; line-height: 1; padding-top: 4px; }
+.bc--mehndi .bc-name { color: #fffaf0; text-shadow: 0 1px 2px rgb(0 0 0 / .35); }
+.bc--haldi .bc-name { color: #3a1a10; }
+.bc-rows { display: grid; gap: 5px; margin: 0; }
+.bc-rows dd { margin: 0; display: flex; align-items: flex-start; gap: 9px; font-family: var(--font-display); font-weight: 600; font-size: 1.04rem; line-height: 1.25; color: var(--color-card-maroon); }
+.bc-rows svg { flex: none; width: 17px; height: 17px; margin-top: 2px; color: var(--color-rosered); }
+
+/* ---------- Shared heading styles ---------- */
+.cel-head { text-align: center; }
+.cel-title { font-size: clamp(3rem, 12.5vw, 6rem); line-height: 1.02; margin-top: .15em; }
+.cel-msg { font-size: clamp(1.02rem, 3.6vw, 1.32rem); line-height: 1.38; margin: .35em auto 0; max-width: 30rem; }
+.cel--haldi .cel-eyebrow { color: var(--color-rosered); text-shadow: 0 1px 0 rgb(255 250 235 / .7); }
+.cel--haldi .cel-title { color: var(--color-card-maroon); font-size: clamp(2.7rem, 11.5vw, 5.4rem); }
+.cel--haldi .cel-msg { color: #5a1a2c; font-weight: 600; }
+
+/* ---------- Haldi keepsake photos ---------- */
+.cel .hal-album { display: flex; flex-direction: column; align-items: center; }
+.hal-photos { display: flex; justify-content: center; align-items: flex-start; gap: 0; position: relative; z-index: 1; }
+.hal-photo { margin: 0; width: var(--phw); position: relative; }
+.hal-photo--a { margin-right: -4%; z-index: 1; }
+.hal-photo--b { margin-left: -4%; margin-top: 5%; }
+.hal-photo-in {
+  position: relative; padding: 7px 7px 22px; background: #fffaf0; border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(197 164 109 / .7), 0 16px 30px -10px rgb(90 40 10 / .55);
+}
+.hal-photo--a .hal-photo-in { rotate: -7deg; }
+.hal-photo--b .hal-photo-in { rotate: 6deg; }
+.hal-photo-img { position: relative; width: 100%; background: #f6e8cf; }
+.hal-tape {
+  position: absolute; z-index: 2; left: 50%; top: -9px; width: 58px; height: 20px; translate: -50% 0; rotate: -3deg;
+  background: linear-gradient(90deg, rgb(240 160 32 / .85), rgb(255 210 63 / .85)); box-shadow: 0 2px 4px rgb(0 0 0 / .15);
+}
+.hal-photo-in::after { /* marigold pinned in the corner */
+  content: ""; position: absolute; right: -8px; bottom: -8px; width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle, #e07b00 0 22%, #ffb31a 24% 60%, #e07b00 62%);
+  box-shadow: 0 2px 5px rgb(0 0 0 / .25);
+}
+
+/* =====================================================================
+   FAMILY INVITE
+   ===================================================================== */
+.fam {
+  --pfh: min(26svh, calc((100vw - 70px) / 1.36));
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1.6svh;
+  padding: max(3svh, calc(env(safe-area-inset-top) + 10px)) 4vw calc(var(--nav-h) + 12px);
+}
+.fam-cast { display: flex; align-items: flex-end; justify-content: center; gap: 12px; }
+.fam-card {
+  position: relative; width: min(94vw, 560px); text-align: center;
+  padding: clamp(20px, 3.4svh, 34px) clamp(16px, 4vw, 34px) clamp(14px, 2.4svh, 26px);
+  border-radius: 50% 50% 18px 18px / clamp(34px, 6svh, 70px) clamp(34px, 6svh, 70px) 18px 18px;
+  box-shadow: 0 0 0 1px #c5a46d, 0 0 0 5px rgb(246 232 207 / .92), 0 0 0 6px #c5a46d, 0 30px 60px -20px rgb(40 10 20 / .65);
+}
+.fam-eyebrow { font-family: var(--font-display); font-size: clamp(1rem, 3.6vw, 1.3rem); font-weight: 500; color: #5a2a33; margin-top: .45em; line-height: 1.25; }
+.fam-couples { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: .55em; }
+.fam-couple { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.08rem, 4.3vw, 1.5rem); color: var(--color-card-maroon); line-height: 1.15; }
+.fam-div { width: 46px; height: 9px; background: radial-gradient(circle, #a43a35 0 2.5px, transparent 3px), linear-gradient(transparent 4px, #c5a46d 4px 5px, transparent 5px); }
+.fam-together { font-family: var(--font-display); font-size: clamp(.98rem, 3.6vw, 1.22rem); color: #5a2a33; margin: .7em auto 0; max-width: 26rem; line-height: 1.32; }
+.fam-names { font-size: clamp(2.9rem, 12vw, 4.8rem); line-height: 1.08; margin: .12em 0 .1em; white-space: nowrap; }
+.fam-amp { font-size: .72em; color: #a43a35; }
+.fam-rule--top { margin-bottom: 2px; }
+
+@media (min-width: 900px) {
+  .fam {
+    --pfh: min(54svh, 24vw);
+    flex-direction: row; justify-content: center; align-items: center; gap: clamp(28px, 5vw, 90px);
+    padding: 5svh 5vw calc(var(--nav-h) + 16px);
+  }
+  .fam-cast { gap: clamp(14px, 2vw, 30px); }
+  .fam-card { width: min(46vw, 660px); }
+  .fam-couples { flex-direction: row; justify-content: center; gap: 14px; }
+  .fam-couple { font-size: clamp(.98rem, 1.25vw, 1.32rem); white-space: nowrap; }
+  .fam-div { width: 1px; height: 2.4em; background: linear-gradient(transparent, #c5a46d 20% 80%, transparent); }
+  .fam-names { font-size: clamp(3.6rem, 5.4vw, 5.6rem); }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .fam { --pfh: min(22svh, calc((100vw - 70px) / 1.36)); }
+  .fam-together { font-size: .92rem; }
+}
+
+/* =====================================================================
+   MEHNDI + HALDI — a flowing content column over a pinned, drawn
+   backdrop (see `flowScene` in MehndiSection.tsx). Phones read top to
+   bottom like a page; desktop shows two "rooms": the bride first, then
+   the hosts, Boo Boo's invitation video and the event card.
+   ===================================================================== */
+.cel { --navpad: calc(var(--nav-h) + 22px); --flow-gap: clamp(30px, 5.5svh, 56px); }
+.cel--mehndi { --pfh: min(27svh, calc((100vw - 64px) / 1.45)); }
+.cel--haldi { --pfh: min(30svh, 60vw); --phw: min(38vw, 19svh); }
+
+.cel-flow {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--flow-gap);
+  padding: max(6svh, calc(env(safe-area-inset-top) + 18px)) 5vw var(--navpad);
+}
+.cel-row { width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--flow-gap); }
+@media (prefers-reduced-motion: no-preference) {
+  .cel-flow { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+}
+.cel .cel-head { position: relative; max-width: 34rem; }
+.cel .cel-cast:not(.hal-album) { display: flex; justify-content: center; align-items: flex-end; gap: 12px; }
+.cel .iv { --vh: min(64svh, 122vw, 600px); }
+
+/* ---------- The bride's featured photo ---------- */
+.cel-bride { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(72vw, 330px, calc((100svh - var(--nav-h)) * .48)); }
+.cel-bride-frame { position: relative; width: 100%; }
+.cel-bride .ps { position: relative; z-index: 1; width: 100%; }
+.cel--mehndi .cel-bride-frame { margin-top: 19%; }
+.cel--haldi .cel-bride-frame { margin-top: 46px; }
+.cel-bride-cap { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1; }
+.cel-bride-kicker { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; }
+.cel-bride-name { font-size: clamp(2.7rem, 11vw, 4.2rem); line-height: 1.12; }
+.cel--mehndi .cel-bride-kicker { color: var(--color-champagne); text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
+.cel--mehndi .cel-bride-name { filter: drop-shadow(0 2px 8px rgb(0 0 0 / .6)); }
+.cel--haldi .cel-bride-kicker { color: var(--color-rosered); text-shadow: 0 1px 0 rgb(255 250 235 / .8); }
+.cel--haldi .cel-bride-name { color: var(--color-card-maroon); text-shadow: 0 1px 0 rgb(255 250 235 / .7), 0 0 18px rgb(255 245 225 / .9); }
+
+/* ---------- Henna line-art (strokes draw themselves via stroke-dashoffset) ---------- */
+.hn { overflow: visible; pointer-events: none; }
+.hn [pathLength] { stroke-dasharray: 1 1; }
+.hn-dot { transform-box: fill-box; transform-origin: center; }
+.hn-arch { position: absolute; z-index: 0; left: -8%; top: -16%; width: 116%; height: 121%; filter: drop-shadow(0 0 6px rgb(231 180 106 / .45)); }
+.hn-band { display: block; width: min(240px, 62vw); height: auto; margin: .35em auto 0; }
+
+/* ---------- Ambient layers ---------- */
+.cel-fx { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; --l1: 6svh; --l2: 12svh; }
+.cel-strands { position: absolute; top: 0; display: flex; align-items: flex-start; gap: clamp(2px, .9vw, 14px); }
+.cel-strands--l { left: max(-2px, .6vw); }
+.cel-strands--r { right: max(-2px, .6vw); }
+.cel-strand {
+  display: block; width: clamp(15px, 1.6vw, 24px); height: auto; transform-origin: 50% 0;
+  animation: celSway var(--sd, 5s) ease-in-out var(--sdl, 0s) infinite alternate;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / .22));
+}
+.cel-strand--far { opacity: .85; width: clamp(12px, 1.3vw, 20px); }
+@keyframes celSway { from { transform: rotate(-3deg) } to { transform: rotate(3deg) } }
+
+.cel-petals { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.cel-petal {
+  position: absolute; left: var(--x); top: -3%; width: 12px; height: 9px; border-radius: 80% 10% 80% 10%;
+  background: var(--c); opacity: .9; scale: var(--s); box-shadow: inset -2px -1px 0 rgb(0 0 0 / .14);
+  animation: celFall var(--t) linear var(--d) infinite;
+}
+@keyframes celFall {
+  0% { transform: translate(0, -4svh) rotate(0deg); }
+  50% { transform: translate(var(--dx), 50svh) rotate(calc(var(--r) * .5)); }
+  100% { transform: translate(calc(var(--dx) * -.4), 108svh) rotate(var(--r)); }
+}
+
+/* Mehndi: lanterns, fireflies, slowly turning henna mandalas */
+.mh-lantern { position: absolute; top: 0; width: clamp(22px, 2.6vw, 38px); transform-origin: 50% 0; animation: celSway var(--sd, 5s) ease-in-out var(--sdl, 0s) infinite alternate; }
+.mh-lantern::before { content: ""; display: block; width: 1.5px; height: var(--ll); margin: 0 auto; background: #b8892e; }
+.mh-lantern svg { display: block; width: 100%; height: auto; margin-top: -2px; animation: celGlow 2.8s ease-in-out var(--sdl, 0s) infinite alternate; }
+@keyframes celGlow { from { filter: drop-shadow(0 0 4px var(--lc)) } to { filter: drop-shadow(0 0 16px var(--lc)) } }
+.mh-firefly {
+  position: absolute; left: var(--x); top: var(--y); width: 4px; height: 4px; border-radius: 50%;
+  background: #fff3b0; box-shadow: 0 0 8px 2px rgb(255 230 140 / .75);
+  animation: celFly 7s ease-in-out var(--d) infinite alternate;
+}
+@keyframes celFly { 0% { transform: translate(0, 0); opacity: .15 } 40% { opacity: 1 } 100% { transform: translate(26px, -34px); opacity: .3 } }
+.mh-mandala { position: absolute; width: min(78vw, 56svh); height: auto; aspect-ratio: 1; opacity: .26; animation: spn 140s linear infinite; }
+.mh-mandala--a { left: max(-30vw, -24svh); top: 22svh; }
+.mh-mandala--b { right: max(-32vw, -26svh); bottom: -8svh; animation-direction: reverse; }
+
+/* Haldi: turmeric-dust sparkle, marigold crown on the bride's frame, mini shrine */
+.hal-dust {
+  position: absolute; left: var(--x); top: var(--y); width: 6px; height: 6px; border-radius: 50%; scale: var(--s); opacity: 0;
+  background: radial-gradient(circle, #fff8d0 0 25%, #ffc21a 45%, rgb(255 194 26 / 0) 70%);
+  animation: halDust 5.5s ease-in-out var(--d) infinite;
+}
+@keyframes halDust { 0% { opacity: 0; transform: translate(0, 0) } 30% { opacity: 1 } 100% { opacity: 0; transform: translate(12px, -70px) } }
+.hal-sparkle {
+  position: absolute; z-index: 3; width: 18px; height: 18px; pointer-events: none; background: #fff6c8;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: halTw 2.6s ease-in-out infinite;
+}
+.hal-sparkle--a { left: -5%; top: 22%; }
+.hal-sparkle--b { right: -6%; top: 58%; animation-delay: -1s; }
+.hal-sparkle--c { left: 12%; bottom: -3%; animation-delay: -1.8s; width: 12px; height: 12px; }
+@keyframes halTw { 0%, 100% { transform: scale(.2) rotate(0deg); opacity: .2 } 50% { transform: scale(1) rotate(45deg); opacity: 1 } }
+
+.hal-crown { position: absolute; z-index: 2; left: -5%; right: -5%; top: -40px; height: 54px; pointer-events: none; }
+.hal-crown-swag { position: absolute; inset: 0 11px; }
+.hal-mg {
+  position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%;
+  background: radial-gradient(circle, #c98a00 0 16%, transparent 18%), repeating-conic-gradient(#ffd23f 0 14deg, #e0ae0a 14deg 22deg);
+  box-shadow: 0 2px 4px rgb(120 60 0 / .35);
+}
+.hal-mg--o { background: radial-gradient(circle, #b54d00 0 16%, transparent 18%), repeating-conic-gradient(#ff9a1f 0 14deg, #cc5f00 14deg 22deg); }
+.hal-leaves { position: absolute; top: -40px; width: 74px; height: auto; }
+.hal-leaves--l { left: -30px; rotate: -24deg; }
+.hal-leaves--r { right: -30px; rotate: 24deg; }
+.hal-shrine {
+  width: 62px; height: 72px; margin: 0 auto 6px; padding: 6px 5px 0; border-radius: 40px 40px 6px 6px;
+  background: radial-gradient(circle at 50% 40%, #ffe9a8, #f0a020 70%);
+  box-shadow: inset 0 0 0 3px #e9861e, inset 0 0 0 5px #ffd23f, 0 6px 14px -6px rgb(90 40 0 / .6);
+}
+.hal-shrine-god, .hal-shrine-god svg { display: block; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cel-petals, .mh-firefly, .hal-dust, .hal-sparkle { display: none; }
+}
+
+/* ---------- Desktop: two rooms, each one screen tall ---------- */
+@media (min-width: 900px) {
+  .cel { --flow-gap: 0px; }
+  .cel-flow { padding: 0; }
+  .cel-row {
+    min-height: 100svh; display: grid; align-content: center; justify-content: center; align-items: center;
+    column-gap: clamp(28px, 4.5vw, 90px); row-gap: 2.4svh; padding: 5svh 4vw var(--navpad);
+  }
+  .cel .cel-head { grid-area: head; text-align: left; }
+  .cel .cel-msg { margin-left: 0; }
+  .cel .hn-band { margin-left: 0; }
+  .cel-bride { grid-area: bride; width: min(calc((100svh - var(--nav-h) - 34svh) * .72), 34vw, 480px); }
+  .cel-row .cel-cast { grid-area: cast; gap: clamp(12px, 1.6vw, 26px); }
+  .cel-video { grid-area: video; }
+  .cel-card { grid-area: card; }
+  .cel-title { font-size: clamp(3.6rem, 6vw, 6.2rem); }
+  .cel-msg { font-size: clamp(1.05rem, 1.35vw, 1.35rem); }
+  .cel .iv { --vh: min(64svh, 34vw, 620px); }
+  .cel-fx { --l1: 12svh; --l2: 22svh; }
+  .hal-shrine { display: none; }
+
+  .cel--mehndi { --pfh: min(40svh, 17.5vw); }
+  .cel--mehndi .cel-row--a { grid-template-columns: minmax(280px, 480px) auto; grid-template-areas: "head bride"; }
+  .cel--mehndi .cel-row--b { grid-template-columns: minmax(250px, 360px) auto auto; grid-template-areas: "card video cast"; }
+
+  .cel--haldi { --pfh: min(36svh, 17vw); --phw: min(14vw, 21svh); }
+  .cel--haldi .cel-row--a { grid-template-columns: auto minmax(280px, 480px); grid-template-areas: "bride head"; }
+  .cel--haldi .cel-row--b { grid-template-columns: auto auto minmax(250px, 360px); grid-template-areas: "cast video card"; }
+  .cel--haldi .cel-title { font-size: clamp(3rem, 4.8vw, 5.4rem); }
+  .hal-son { margin-top: -7svh; z-index: 2; }
+}
+@media (min-width: 900px) and (max-width: 1180px) {
+  .cel-row { column-gap: 2.4vw; padding-inline: 2.4vw; }
+  .cel--mehndi .cel-row--b { grid-template-columns: minmax(220px, 300px) auto auto; }
+  .cel--haldi .cel-row--b { grid-template-columns: auto auto minmax(220px, 300px); }
+  .bc { width: min(300px, 100%); }
+}
+/* Small phones: fewer, lighter decorations so the content stays clear */
+@media (max-width: 599px) {
+  .mh-lantern--in, .cel-strand--far { display: none; }
+}

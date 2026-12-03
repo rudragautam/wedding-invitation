@@ -1,0 +1,29 @@
+/* 7 · Bride — the warm marigold-mandap theme (shares .mb-* / .wm-* from wedding-card.css).
+   Overrides the older pale terrace styling in finale.css, so every rule is #bride-scoped. */
+
+/* dusk mandap photo, blurred, pushed a little deeper red so the cream plate reads clearly */
+#bride .br-mandap .mb-kb { filter: blur(10px) saturate(1.25) brightness(.78); }
+#bride .br-mandap .mb-warm {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 70%, rgb(255 170 70 / .28), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 50% 22%, rgb(255 210 150 / .14), transparent 70%),
+    linear-gradient(180deg, rgb(110 14 10 / .6) 0%, rgb(160 50 12 / .22) 42%, rgb(130 28 10 / .28) 70%, rgb(50 6 4 / .72) 100%);
+}
+
+/* the name plate: cream card in a red-and-gold shagun ring */
+#bride .br-plate {
+  box-shadow:
+    0 0 0 2px #e7c46a, 0 0 0 6px #a3121f, 0 0 0 7.5px #f3d98c,
+    0 24px 48px -16px rgb(30 4 2 / .85), 0 0 70px -12px rgb(255 180 80 / .55);
+}
+#bride .br-plate .eyebrow { color: #a3121f; }
+
+/* portraits glow softly in the lamp-light */
+#bride .portrait .pf-frame, #bride .br-groom .ps-frame { box-shadow: 0 22px 46px -14px rgb(20 2 0 / .8), 0 0 46px -8px rgb(255 180 80 / .5); }
+#bride .pf-plate { box-shadow: 0 0 0 3px rgb(243 217 140 / .9), 0 8px 18px -8px rgb(0 0 0 / .6); }
+
+/* keep the drawn dressing clear of the plate on short phones */
+@media (max-width: 760px) {
+  #bride .wm-rangoli { width: 300px; }
+  #bride .wm-kalash, #bride .wm-diyas { display: none; }
+}

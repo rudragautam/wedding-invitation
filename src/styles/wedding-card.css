@@ -1,0 +1,203 @@
+/* Wedding invitation (envelope + family card). Loads after globals.css and
+   overrides the base .env-* / .inv-* rules for the #wedding scene only. */
+
+#wedding .wc-navprobe { position: absolute; left: 0; bottom: 0; width: 0; height: var(--nav-h); pointer-events: none; visibility: hidden; }
+#wedding .wc-dim { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; visibility: hidden;
+  background: radial-gradient(ellipse at 50% 45%, rgb(60 10 6 / .3), rgb(30 4 2 / .74) 78%); }
+#wedding .i-head { padding-top: max(9svh, calc(env(safe-area-inset-top) + 66px)); }
+#wedding .wc-env-area { padding-bottom: calc(var(--nav-h) + 40px); padding-top: 70px; }
+#wedding .wc-actions { bottom: calc(var(--nav-h) + 12px); }
+#wedding .wc-again { color: #f8e6a8; background: rgb(40 8 14 / .55); backdrop-filter: blur(6px); border-color: rgb(248 230 168 / .7); }
+
+/* ---------- Red-and-gold shagun envelope ---------- */
+#wedding .env-part { overflow: hidden; }
+#wedding .env-back {
+  background:
+    radial-gradient(circle, rgb(243 217 140 / .28) 0 .32cqw, transparent .42cqw) 0 0 / 5cqw 5cqw,
+    radial-gradient(ellipse at 50% 40%, #b0141f, #7a0a13 75%, #5a060e);
+  box-shadow: 0 34px 70px -22px rgb(20 0 0 / .85), 0 0 0 1px rgb(243 217 140 / .5), 0 0 50px -10px rgb(255 170 60 / .45);
+}
+#wedding .env-pocket {
+  background:
+    radial-gradient(circle, rgb(243 217 140 / .3) 0 .32cqw, transparent .42cqw) 2.5cqw 2.5cqw / 5cqw 5cqw,
+    radial-gradient(ellipse at 50% 115%, rgb(255 170 80 / .25), transparent 55%),
+    linear-gradient(175deg, #c4182a 0%, #9c1020 55%, #760a16 100%);
+}
+#wedding .env-pocket::after { border-color: rgb(243 217 140 / .75); border-width: .35cqw; }
+#wedding .env-flap {
+  background:
+    radial-gradient(circle, rgb(243 217 140 / .26) 0 .32cqw, transparent .42cqw) 0 0 / 5cqw 5cqw,
+    radial-gradient(ellipse at 50% 0%, rgb(255 190 120 / .22), transparent 60%),
+    linear-gradient(180deg, #d0222f, #a3121f 80%);
+}
+#wedding .env-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#wedding .env-shubh { position: absolute; left: 0; right: 0; bottom: 5.5%; text-align: center; font-size: 4.2cqw; line-height: 1; color: #f8e0a0;
+  text-shadow: 0 .2cqw .3cqw rgb(60 0 10 / .6); letter-spacing: .04em; pointer-events: none; }
+
+#wedding .env-seal { width: 17cqw; }
+#wedding .env-seal .garland { position: absolute; inset: -34%; width: 168%; height: 168%; filter: drop-shadow(0 .6cqw .8cqw rgb(0 0 0 / .45)); }
+#wedding .env-seal .half { background: radial-gradient(circle at 35% 30%, #e23a3f, #a8121f 55%, #6a0812);
+  box-shadow: inset 0 0 0 .55cqw #e7c46a, inset 0 0 0 1.1cqw rgb(120 10 25 / .6), 0 .8cqw 1.6cqw rgb(0 0 0 / .45); }
+#wedding .env-seal .mono { width: 62%; height: auto; overflow: visible; filter: drop-shadow(0 .2cqw .3cqw rgb(60 0 10 / .6)); }
+
+/* ---------- The card (proportions of the family's printed card) ---------- */
+#wedding .inv-card { left: 10%; width: 80%; top: 1.5%; aspect-ratio: .6; }
+#wedding .inv-top, #wedding .inv-bot {
+  background-color: #f6e8cf;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgb(255 250 235 / .95), transparent 70%),
+    radial-gradient(ellipse at 0% 100%, rgb(214 168 100 / .28), transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgb(214 168 100 / .28), transparent 50%);
+  overflow: hidden;
+}
+#wedding .inv-top { background-size: 100% 200%; background-position: 0 0; box-shadow: 0 1.5cqw 4cqw -1cqw rgb(0 0 0 / .45); }
+#wedding .inv-bot { background-size: 100% 200%; background-position: 0 100%; box-shadow: inset 0 1.4cqw 1.6cqw -1.4cqw rgb(0 0 0 / .12), 0 3cqw 6cqw -2cqw rgb(0 0 0 / .55); }
+#wedding .inv-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#wedding .inv-head { top: 25cqw; }
+
+#wedding .inv-text {
+  justify-content: flex-start; gap: 0; padding: 18cqw 8.5cqw 6cqw;
+  color: #7a1f2b; font-family: var(--font-display); line-height: 1.22;
+}
+#wedding .inv-text > * { margin: 0; }
+#wedding .inv-text .bl { font-size: 4.4cqw; font-weight: 600; }
+#wedding .inv-text .pc { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; margin-top: 1.6cqw; font-size: 3.7cqw; font-weight: 600; line-height: 1.2; }
+#wedding .inv-text .pc { width: 100%; }
+#wedding .inv-text .pc span { flex: 1 1 0; white-space: nowrap; }
+#wedding .inv-text .pc i { align-self: stretch; width: .3cqw; background: #7a1f2b; opacity: .7; }
+#wedding .inv-text .tg { margin-top: 2.6cqw; font-size: 4.05cqw; font-weight: 500; color: #5c1a25; }
+#wedding .inv-text .nm { font-family: var(--font-script); font-size: 13.4cqw; line-height: 1; color: #6e1526; margin-top: 2cqw; }
+#wedding .inv-text .nm2 { margin-top: -.5cqw; }
+#wedding .inv-text .amp { display: flex; align-items: center; gap: 2cqw; width: 70%; margin-top: -1.2cqw; font-family: var(--font-script); font-size: 9cqw; line-height: 1; color: #6e1526; }
+#wedding .inv-text .amp i { flex: 1; height: .3cqw; background: linear-gradient(90deg, transparent, #b8892e 30%, #b8892e 70%, transparent); }
+#wedding .inv-text .tl { margin-top: 2.4cqw; font-size: 3.7cqw; font-style: italic; color: #5c1a25; }
+#wedding .inv-text .dp { margin-top: 3cqw; display: flex; align-items: center; gap: 2cqw; }
+#wedding .inv-text .dp::before, #wedding .inv-text .dp::after { content: ""; width: 7cqw; height: .3cqw; background: #b8892e; border-radius: 1cqw; }
+#wedding .inv-text .dp span {
+  display: inline-block; padding: 1.2cqw 5cqw 1cqw; border-radius: 99cqw; font-size: 5.8cqw; font-weight: 700; letter-spacing: .03em; color: #6e1526;
+  background: linear-gradient(180deg, #fbefd6, #f1d9a8); border: .45cqw solid #c5a46d; box-shadow: inset 0 0 0 .5cqw #fdf6e6, 0 .6cqw 1.4cqw -0.6cqw rgb(120 60 20 / .45);
+}
+#wedding .inv-text .ev { margin-top: 2.2cqw; font-family: var(--font-script); font-size: 8.4cqw; line-height: 1.05; color: #6e1526; }
+#wedding .inv-text .tm { font-size: 4.6cqw; font-weight: 700; padding-bottom: 1cqw; border-bottom: .25cqw solid rgb(184 137 46 / .7); }
+#wedding .inv-text .vn { display: flex; align-items: flex-start; justify-content: center; gap: 1.2cqw; margin-top: 1.8cqw; font-size: 4.3cqw; font-weight: 700; line-height: 1.15; }
+#wedding .inv-text .vn svg { width: 4.4cqw; height: 4.4cqw; margin-top: .3cqw; flex: none; }
+#wedding .inv-text .cl { margin-top: 2.2cqw; font-size: 3.4cqw; font-style: italic; color: #5c1a25; padding: 0 3cqw; }
+#wedding .inv-text .pl {
+  position: relative; margin-top: auto; display: flex; flex-direction: column; align-items: center; padding: 2cqw 9cqw 2.4cqw; min-width: 52%;
+  color: #fbecd0; font-size: 4.3cqw; line-height: 1.1;
+  background: radial-gradient(ellipse at 50% 30%, #8e2436, #6b1424 70%, #500d1b);
+  clip-path: polygon(4cqw 0, calc(100% - 4cqw) 0, 100% 50%, calc(100% - 4cqw) 100%, 4cqw 100%, 0 50%);
+  filter: drop-shadow(0 .6cqw .8cqw rgb(80 20 10 / .4));
+}
+#wedding .inv-text .pl::before { content: ""; position: absolute; inset: .8cqw; border: .3cqw solid rgb(231 196 120 / .85);
+  clip-path: polygon(3.6cqw 0, calc(100% - 3.6cqw) 0, 100% 50%, calc(100% - 3.6cqw) 100%, 3.6cqw 100%, 0 50%); }
+#wedding .inv-text .pl2 { font-family: var(--font-script); font-size: 6.6cqw; color: #f3d98c; margin-top: .4cqw; }
+
+
+/* ---------- Ambient motion before the seal is broken ---------- */
+#wedding .wc-dim { overflow: hidden; }
+#wedding .wc-rays { position: absolute; left: 50%; top: 45%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; opacity: .5;
+  background: repeating-conic-gradient(from 0deg, rgb(255 214 140 / .09) 0deg 6deg, transparent 6deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 0, transparent 55%); mask: radial-gradient(circle, #000 0, transparent 55%);
+  animation: spn 120s linear infinite; }
+#wedding .env-seal .wc-spin { transform-box: view-box; transform-origin: 50% 50%; animation: spn 40s linear infinite; }
+#wedding .wc-halo { position: absolute; inset: -46%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(255 214 120 / .55), rgb(255 190 90 / .18) 45%, transparent 68%);
+  animation: wcHalo 2.6s ease-in-out infinite; }
+@keyframes wcHalo { 0%, 100% { transform: scale(.86); opacity: .55 } 50% { transform: scale(1.08); opacity: 1 } }
+#wedding .wc-glint { position: absolute; top: -30%; bottom: -30%; left: -50%; width: 26%; pointer-events: none; transform: skewX(-20deg);
+  background: linear-gradient(100deg, transparent, rgb(255 225 170 / .22), transparent); animation: wcSweep 5.5s ease-in-out 1s infinite; }
+@keyframes wcSweep { 0%, 65% { left: -50% } 100% { left: 130% } }
+#wedding .env-open { animation: wcCall 2.4s ease-in-out infinite; }
+@keyframes wcCall { 0%, 100% { box-shadow: 0 10px 24px -12px rgb(0 0 0 / .6), 0 0 0 0 rgb(248 230 168 / .55) } 50% { box-shadow: 0 10px 24px -12px rgb(0 0 0 / .6), 0 0 0 12px rgb(248 230 168 / 0) } }
+/* a slow sheen across the opened card */
+#wedding .inv-sheen { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; border-radius: 2cqw; }
+#wedding .inv-sheen i { position: absolute; top: -10%; bottom: -10%; left: -40%; width: 22%; transform: skewX(-16deg);
+  background: linear-gradient(100deg, transparent, rgb(255 252 235 / .38), transparent); animation: wcSweep 9s ease-in-out 8s infinite; }
+#wedding .inv-card[aria-hidden="true"] .inv-sheen { display: none; }
+@media (max-width: 759px) { #wedding .wc-again { padding: .42rem .9rem; font-size: .8rem; } }
+
+/* ---------- The couple's photo: just the picture, thin gold edge ----------
+   left/top and --sw (picture width) are set by the open timeline. */
+#wedding .wc-photo { position: absolute; left: 6%; top: 12%; z-index: 7; width: calc(var(--sw, 300px) + 6px); opacity: 0; visibility: hidden; pointer-events: none; }
+#wedding .wc-photo[aria-hidden="false"] { pointer-events: auto; }
+#wedding .wc-photo .ps { gap: 0; }
+#wedding .wc-photo .ps-frame { padding: 3px; border-radius: 6px; animation: none;
+  background: linear-gradient(145deg, #f8e6a8, #c99a3a 45%, #f3d98c 70%, #a8761f);
+  box-shadow: 0 26px 60px -20px rgb(20 2 0 / .8), 0 0 50px -8px rgb(255 180 80 / .45); }
+#wedding .wc-photo .ps-corner { display: none; }
+#wedding .wc-photo .ps-window { border-radius: 4px; box-shadow: none; }
+
+/* ---------- Blurred mandap photographs (shared with #bride) ----------
+   Stock photos with small watermarks: always heavily blurred + scaled so the
+   blurred edges never show. */
+.mb-bg { position: absolute; inset: 0; overflow: hidden; background: #3a0a08; }
+.mb-photo { position: absolute; inset: 0; will-change: transform, opacity; }
+.mb-kb { position: absolute; inset: -4%; filter: blur(11px) saturate(1.2) brightness(.82); transform: scale(1.12); animation: mbDrift 26s ease-in-out infinite alternate; }
+.mb-p2 { opacity: 0; }
+.mb-p2 .mb-kb { animation-duration: 31s; animation-direction: alternate-reverse; }
+@keyframes mbDrift { from { transform: scale(1.12) translate(-1.2%, 0) } to { transform: scale(1.18) translate(1.2%, -1%) } }
+.mb-warm { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 58%, rgb(255 170 70 / .2), transparent 70%),
+    linear-gradient(180deg, rgb(90 12 8 / .55) 0%, rgb(150 40 10 / .2) 40%, rgb(120 24 8 / .25) 70%, rgb(50 6 4 / .7) 100%); }
+@media (max-width: 760px) { .mb-kb { filter: blur(9px) saturate(1.2) brightness(.8); } }
+
+/* ---------- Mandap dressing (shared with #bride) ---------- */
+.wm-decor { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; --floor: calc(var(--nav-h) - 6px); }
+.wm-decor svg { display: block; overflow: visible; }
+.wm-toran { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
+.wm-toran svg { position: relative; left: 50%; width: max(100%, 760px); height: auto; translate: -50% 0; margin-top: -3px; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .4)); }
+
+.wm-pillar { position: absolute; top: 0; bottom: var(--floor); width: clamp(14px, 3vw, 50px); transform-origin: 50% 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 120px, #b3121f 120px 126px, #f3d98c 126px 129px, transparent 129px 138px),
+    repeating-linear-gradient(90deg, rgb(90 60 10 / .25) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, #7a5514, #f8e6a8 30%, #c99a3a 52%, #f3d98c 72%, #7a5514);
+  box-shadow: 0 0 24px rgb(255 180 80 / .35), 0 0 0 1px rgb(90 60 10 / .6); }
+.wm-pillar.l { left: clamp(2px, 1.6vw, 30px); }
+.wm-pillar.r { right: clamp(2px, 1.6vw, 30px); }
+.wm-pillar::after { content: ""; position: absolute; left: -30%; right: -30%; bottom: -2px; height: 14px; border-radius: 3px; background: linear-gradient(180deg, #f3d98c, #8a6a22); }
+
+.wm-strand { position: absolute; top: 0; z-index: 2; height: clamp(220px, 50svh, 470px); width: auto; transform-origin: 50% 0; }
+.wm-strand.l { left: calc(clamp(2px, 1.6vw, 30px) + clamp(14px, 3vw, 50px) - 4px); }
+.wm-strand.r { right: calc(clamp(2px, 1.6vw, 30px) + clamp(14px, 3vw, 50px) - 4px); }
+.wm-strand { animation: wmSway 6.4s ease-in-out infinite alternate; }
+.wm-strand.r { animation-duration: 7.3s; animation-direction: alternate-reverse; }
+@keyframes wmSway { from { rotate: -1.6deg } to { rotate: 1.6deg } }
+
+.wm-banana { position: absolute; bottom: var(--floor); width: clamp(48px, 8vw, 120px); height: auto; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .45)); }
+.wm-banana.l { left: clamp(-6px, .4vw, 14px); }
+.wm-banana.r { right: clamp(-6px, .4vw, 14px); scale: -1 1; }
+.wm-kalash { position: absolute; bottom: calc(var(--floor) - 2px); width: clamp(44px, 6.4vw, 96px); height: auto; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .45)); }
+.wm-kalash.l { left: clamp(36px, 7vw, 130px); }
+.wm-kalash.r { right: clamp(36px, 7vw, 130px); }
+
+.wm-diyas { position: absolute; bottom: calc(var(--floor) - 4px); display: flex; align-items: flex-end; gap: clamp(8px, 2.4vw, 40px); }
+.wm-diyas svg { width: clamp(24px, 3vw, 44px); height: auto; }
+.wm-diyas.l { left: clamp(84px, 14vw, 250px); }
+.wm-diyas.r { right: clamp(84px, 14vw, 250px); }
+@media (max-width: 760px) { .wm-diyas svg:nth-child(n + 2) { display: none; } .wm-diyas.l { left: 86px; } .wm-diyas.r { right: 86px; } }
+
+.wm-rangoli { position: absolute; left: 50%; bottom: calc(var(--floor) - clamp(18px, 3vw, 40px)); width: clamp(260px, 42vw, 620px); height: auto; translate: -50% 0; opacity: .9; }
+.wm-spin { transform-box: fill-box; transform-origin: center; animation: spn 90s linear infinite; }
+.wm-fire { position: absolute; left: 50%; bottom: calc(var(--floor) - 60px); width: min(90vw, 900px); height: 46svh; translate: -50% 0; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 50% 60% at 50% 100%, rgb(255 170 60 / .55), rgb(255 110 30 / .2) 50%, transparent 75%);
+  animation: wmFire 2.6s ease-in-out infinite alternate; }
+@keyframes wmFire { 0% { opacity: .65; transform: scaleY(.94) } 45% { opacity: .9 } 100% { opacity: 1; transform: scaleY(1.05) } }
+.wm-bokeh { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgb(255 225 150 / .9), rgb(255 190 90 / .3) 50%, transparent 70%);
+  animation: wmBokeh 5.5s ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes wmBokeh { from { opacity: .15; transform: translateY(0) scale(.7) } to { opacity: .85; transform: translateY(-14px) scale(1.1) } }
+
+@media (prefers-reduced-motion: reduce) {
+  #wedding .wc-dim { display: none; }
+  #wedding .wc-rays, #wedding .wc-halo, #wedding .wc-glint, #wedding .inv-sheen { display: none; }
+  .mb-kb, .wm-strand, .wm-spin, .wm-fire, .wm-bokeh { animation: none; }
+}
+
+/* ---------- Bride section: the groom's swappable photo slot (BrideSection.tsx) ---------- */
+#bride .br-groom .ps-empty { inset: 6px; gap: .35rem; padding: .4rem; }
+#bride .br-groom .ps-empty-icon { width: 2.5rem; height: 2.5rem; }
+#bride .br-groom .ps-empty-text { font-size: clamp(.74rem, 2.2vw, .95rem); }
+#bride .br-groom .pf-plate { margin-top: 2px; }

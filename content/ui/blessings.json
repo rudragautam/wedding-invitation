@@ -1,0 +1,13 @@
+{
+  "_title": "Blessings",
+  "_section": "blessings",
+  "_order": 20,
+  "_help": {
+    "sectionLabel": "Name of the Blessings screen read out by screen readers (not shown on screen)",
+    "ganeshaLabel": "Description of the drawn Lord Ganesha read out by screen readers (not shown on screen)",
+    "jumpLinksLabel": "Screen-reader name for the invisible links laid over a picture's painted icon bar (Blessings and Family pictures)"
+  },
+  "sectionLabel": "Divine blessings",
+  "ganeshaLabel": "Lord Ganesha",
+  "jumpLinksLabel": "Jump to a part of the invitation"
+}

@@ -1,0 +1,11 @@
+{
+  "_title": "Mehndi",
+  "_section": "mehndi",
+  "_order": 40,
+  "_help": {
+    "sectionLabel": "Name of the Mehndi screen read out by screen readers (not shown on screen). {event} is replaced by the event's name",
+    "brideKicker": "Small line above the bride's name under her Mehndi photo"
+  },
+  "sectionLabel": "{event} invitation",
+  "brideKicker": "The bride"
+}

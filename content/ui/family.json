@@ -1,0 +1,9 @@
+{
+  "_title": "Family",
+  "_section": "family",
+  "_order": 30,
+  "_help": {
+    "sectionLabel": "Name of the Family screen read out by screen readers (not shown on screen)"
+  },
+  "sectionLabel": "Family invite"
+}

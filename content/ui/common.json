@@ -1,0 +1,26 @@
+{
+  "_title": "Common bits (video buttons, music, photo frames)",
+  "_order": 6,
+  "_help": {
+    "videoPlay": "Screen-reader name of the play buttons on Boo Boo's invitation videos (Mehndi and Haldi). {video} is replaced by the video's name",
+    "videoPause": "Screen-reader name of the small pause button on Boo Boo's invitation videos while they play. {video} is replaced by the video's name",
+    "videoSoundOff": "Label on the button that unmutes Boo Boo's video (shown while the video is silent)",
+    "videoSoundOn": "Label on the same sound button once the video's sound is on",
+    "musicPlay": "Screen-reader name of the round music button in the bottom corner, while music is off",
+    "musicPause": "Screen-reader name of the round music button in the bottom corner, while music is playing",
+    "eventDate": "Screen-reader label before the date on the Mehndi and Haldi event cards (not shown on screen)",
+    "eventTime": "Screen-reader label before the time on the Mehndi and Haldi event cards (not shown on screen)",
+    "eventVenue": "Screen-reader label before the venue on the Mehndi and Haldi event cards (not shown on screen)",
+    "navLabel": "Screen-reader name of the menu bar of section icons (not shown on screen)"
+  },
+  "videoPlay": "Play {video}",
+  "videoPause": "Pause {video}",
+  "videoSoundOff": "Tap for sound",
+  "videoSoundOn": "Sound on",
+  "musicPlay": "Play music",
+  "musicPause": "Pause music",
+  "eventDate": "Date",
+  "eventTime": "Time",
+  "eventVenue": "Venue",
+  "navLabel": "Invitation sections"
+}

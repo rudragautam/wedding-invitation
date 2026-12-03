@@ -1,0 +1,19 @@
+{
+  "_title": "Link preview (WhatsApp/Google)",
+  "_section": "top",
+  "_order": 2,
+  "_help": {
+    "title": "Browser tab title and the bold title of the link preview; {bride} and {groom} are replaced by their names",
+    "description": "Short description under the title in link previews and Google; {familyName}, {bride} and {groom} are replaced",
+    "siteName": "Site name shown in small letters in link previews; {bride} and {groom} are replaced",
+    "imageAlt": "Description of the preview picture for screen readers; {bride} and {groom} are replaced",
+    "imageInviteLine": "Small capital line at the top of the preview picture; {familyName} is replaced by the family name",
+    "imageDateLine": "Line at the bottom of the preview picture; {date} and {city} are replaced by the wedding's date and city"
+  },
+  "title": "{bride} & {groom} · Wedding Invitation",
+  "description": "The {familyName} invites you to celebrate the wedding of {bride} and {groom} — 11 December 2026, Kolkata.",
+  "siteName": "{bride} & {groom}",
+  "imageAlt": "{bride} & {groom} — wedding invitation",
+  "imageInviteLine": "The {familyName} invites you",
+  "imageDateLine": "{date} · {city}"
+}

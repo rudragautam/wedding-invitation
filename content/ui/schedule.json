@@ -1,0 +1,32 @@
+{
+  "_title": "Wedding schedule",
+  "_section": "schedule",
+  "_order": 80,
+  "_help": {
+    "title": "Big heading on the gold plaque at the top of the schedule",
+    "weds": "Small word between the bride's and groom's names under the schedule heading",
+    "venueLabel": "Bold word before the venue name on each event card",
+    "countdownEyebrow": "Small line above the live countdown clock below the event cards",
+    "countdownDone": "Message shown instead of the countdown once the wedding has started",
+    "countdownUnits": "Small labels under each number of the countdown clock",
+    "countdownScreenReader": "Countdown read out by screen readers; {days}, {hours} and {mins} are replaced by the numbers (not shown on screen)"
+  },
+  "title": "Wedding Schedule",
+  "weds": "weds",
+  "venueLabel": "Venue:",
+  "countdownEyebrow": "Counting down to the wedding",
+  "countdownDone": "The celebrations have begun!",
+  "countdownUnits": {
+    "_help": {
+      "days": "Label under the days number",
+      "hours": "Label under the hours number",
+      "mins": "Label under the minutes number",
+      "secs": "Label under the seconds number"
+    },
+    "days": "days",
+    "hours": "hours",
+    "mins": "mins",
+    "secs": "secs"
+  },
+  "countdownScreenReader": "{days} days, {hours} hours and {mins} minutes to go"
+}

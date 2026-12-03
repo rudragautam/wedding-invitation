@@ -1,0 +1,13 @@
+{
+  "_title": "Opening screen",
+  "_section": "top",
+  "_order": 10,
+  "_help": {
+    "sectionLabel": "Name of the opening screen read out by screen readers (not shown on screen)",
+    "scrollHint": "Small gold line with a down arrow at the bottom of the opening picture, inviting guests to scroll",
+    "skipIntro": "Button shown while the curtains open, lets guests skip the curtain animation"
+  },
+  "sectionLabel": "Welcome",
+  "scrollHint": "Scroll to begin",
+  "skipIntro": "Skip intro"
+}

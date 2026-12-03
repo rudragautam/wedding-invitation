@@ -1,0 +1,19 @@
+{
+  "_title": "Wedding invitation card",
+  "_section": "wedding",
+  "_order": 60,
+  "_help": {
+    "sectionLabel": "Name of the invitation screen read out by screen readers (not shown on screen)",
+    "shubhVivah": "Hindi blessing printed on the front of the closed card and on the red envelope",
+    "monogram": "Couple's initials in gold script on the front of the closed card",
+    "ceremonyLine": "Line under the date on the opened card naming the ceremony; {event} is replaced by the wedding event's name",
+    "replayButton": "Button below the opened card that closes it and puts it back in the envelope",
+    "screenReaderParents": "Sentence read out by screen readers naming both sets of parents; {couple1} and {couple2} are replaced by the parents' names (not shown on screen)"
+  },
+  "sectionLabel": "The wedding invitation",
+  "shubhVivah": "॥ शुभ विवाह ॥",
+  "monogram": "A & A",
+  "ceremonyLine": "{event} Ceremony",
+  "replayButton": "Close & replay",
+  "screenReaderParents": "{couple1} and {couple2}."
+}

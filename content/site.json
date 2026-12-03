@@ -1,0 +1,403 @@
+{
+  "_title": "General",
+  "_order": 1,
+  "_help": {
+    "wedding": "Names of the couple and the family, used all over the site",
+    "copy": "Shared lines of text used by several screens",
+    "events": "Mehndi, Haldi and Wedding: dates, times, venues and directions",
+    "contacts": "People guests can call or WhatsApp, listed at the end of the site",
+    "contactNumber": "Default phone number for the family (kept for reference; each contact has its own number below)",
+    "photoShare": "WhatsApp number and message for the \"Share your photos\" button at the end",
+    "nav": "Labels of the navigation bar buttons"
+  },
+  "_type": {
+    "contactNumber": "phone"
+  },
+  "wedding": {
+    "_help": {
+      "bride": "Bride's first name — shows in the hero, invitation card, bride screen, tab title and more",
+      "groom": "Groom's first name — shows next to the bride's name everywhere",
+      "familyName": "Family name, used in \"The ... invites you\" (link previews and the browser tab description)",
+      "hometown": "Family's home town",
+      "hashtag": "Wedding hashtag shown on the Thank You screen",
+      "parentCouples": "Both parent couples exactly as printed on the invitation card (Family screen and invitation card)",
+      "fatherName": "Name on the father's portrait nameplate (Family screen). Leave empty to show only \"Father of the bride\"",
+      "motherName": "Name on the mother's portrait nameplate (Family screen). Leave empty to show only \"Mother of the bride\"",
+      "brotherName": "Name on the brother's portrait nameplate. Text in [square brackets] is shown as \"to be confirmed\"",
+      "sisterInLawName": "Name on the sister-in-law's portrait nameplate. Text in [square brackets] is shown as \"to be confirmed\"",
+      "sonName": "The little one's name (Boo Boo) — Haldi screen title, his portrait and the video labels",
+      "siteUrl": "The website's public address, used for link previews on WhatsApp and social media",
+      "music": "Background music file (e.g. /audio/shehnai.mp3). Leave empty to hide the music button",
+      "rsvpWhatsApp": "WhatsApp number for the RSVP button on the Thank You screen (country code + digits). Leave empty to hide the button"
+    },
+    "_type": {
+      "siteUrl": "url",
+      "rsvpWhatsApp": "phone"
+    },
+    "bride": "Ankita",
+    "groom": "Ankit",
+    "familyName": "Singh Family",
+    "hometown": "Varanasi",
+    "hashtag": "#AnkitaWedsAnkit",
+    "parentCouples": [
+      "Smt. Lakshmi & Shri Ajay Singh",
+      "Smt. Seema & Shri Ajay Singh"
+    ],
+    "fatherName": "",
+    "motherName": "",
+    "brotherName": "[Brother's name]",
+    "sisterInLawName": "[Sister-in-law's name]",
+    "sonName": "Boo Boo",
+    "siteUrl": "http://localhost:3000",
+    "music": "",
+    "rsvpWhatsApp": "918017749625"
+  },
+  "copy": {
+    "_help": {
+      "welcome": "Opening (hero) screen",
+      "blessings": "Divine Blessings (Ganesha) screen",
+      "parents": "Parents / Family Invite screen",
+      "mehndi": "Mehndi screen",
+      "haldi": "Haldi screen",
+      "invitation": "The sealed invitation card",
+      "bride": "The Bride screen",
+      "events": "Schedule screen",
+      "travel": "How to Reach screen",
+      "finale": "Thank You screen at the end"
+    },
+    "welcome": {
+      "_help": {
+        "eyebrow": "Small line above the couple's names on the opening screen",
+        "lines": "Welcome lines on the opening screen",
+        "begin": "Button that starts the celebration"
+      },
+      "eyebrow": "Shubh Vivah",
+      "lines": [
+        "With joy in our hearts and blessings from above,",
+        "the Singh family welcomes you."
+      ],
+      "begin": "Begin the Celebration"
+    },
+    "blessings": {
+      "_help": {
+        "eyebrow": "Heading of the Divine Blessings screen",
+        "shloka": "The Ganesha shloka in Sanskrit, one line per item (kept at the family's request)",
+        "translation": "English translation shown under the shloka",
+        "line": "Closing line of the Divine Blessings screen"
+      },
+      "_type": {
+        "translation": "textarea",
+        "line": "textarea"
+      },
+      "eyebrow": "Divine Blessings",
+      "shloka": [
+        "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
+        "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥"
+      ],
+      "translation": "O Lord Ganesha, of the curved trunk and mighty form, radiant as a million suns — remove every obstacle from all our endeavours, always.",
+      "line": "We begin, as every auspicious journey does, by seeking the blessings of Lord Ganesha."
+    },
+    "parents": {
+      "_help": {
+        "eyebrow": "Heading of the Family Invite screen (also on the invitation card)",
+        "together": "Line before the couple's names on the Family Invite screen and the invitation card",
+        "message": "Message from the parents on the Family Invite screen"
+      },
+      "_type": {
+        "together": "textarea",
+        "message": "textarea"
+      },
+      "eyebrow": "With the Blessings of Our Beloved Parents",
+      "together": "Together with their families, the Singh Family joyfully invites you to celebrate the wedding of",
+      "message": "With hearts full of joy, we invite you to bless our daughter as she begins a beautiful new journey."
+    },
+    "mehndi": {
+      "_help": {
+        "eyebrow": "Heading of the Mehndi screen",
+        "message": "Message on the Mehndi screen"
+      },
+      "_type": {
+        "message": "textarea"
+      },
+      "eyebrow": "Mehndi",
+      "message": "Our sister is getting married! Come for the music, the henna and the laughter — the celebrations start with us."
+    },
+    "haldi": {
+      "_help": {
+        "eyebrow": "Heading of the Haldi screen (shown after Boo Boo's name, e.g. \"Boo Boo's Haldi\")",
+        "message": "Message on the Haldi screen"
+      },
+      "_type": {
+        "message": "textarea"
+      },
+      "eyebrow": "Haldi",
+      "message": "It's my Bua's wedding! Come play with turmeric, flowers and lots of love."
+    },
+    "invitation": {
+      "_help": {
+        "eyebrow": "Small heading above the sealed invitation card",
+        "open": "Button that opens the invitation card",
+        "hint": "Small hint under the open button",
+        "lines": "Opening lines of the invitation card",
+        "and": "Word between the bride's and groom's names on the card",
+        "closing": "Closing line of the invitation card",
+        "tagline": "Line under the couple's names on the card",
+        "signoff": "Sign-off at the bottom of the card"
+      },
+      "_type": {
+        "closing": "textarea",
+        "tagline": "textarea"
+      },
+      "eyebrow": "The Invitation",
+      "open": "Open the Invitation",
+      "hint": "Press to break the seal",
+      "lines": [
+        "Together with their families,",
+        "the Singh Family joyfully invites you",
+        "to celebrate the wedding of"
+      ],
+      "and": "with",
+      "closing": "Your presence and blessings will make our special day truly unforgettable.",
+      "tagline": "As two hearts unite to begin a lifetime of love, laughter and togetherness.",
+      "signoff": "With love, Singh Family"
+    },
+    "bride": {
+      "_help": {
+        "eyebrow": "Heading of the Bride screen",
+        "line": "Line about the bride on the Bride screen",
+        "groomPending": "Shown in the groom's frame until his portrait is added"
+      },
+      "_type": {
+        "line": "textarea"
+      },
+      "eyebrow": "The Bride",
+      "line": "Our dearest Ankita, the heart of our home, begins her forever with Ankit.",
+      "groomPending": "Groom's portrait coming soon"
+    },
+    "events": {
+      "_help": {
+        "eyebrow": "Small heading of the Schedule screen",
+        "title": "Big heading of the Schedule screen"
+      },
+      "eyebrow": "The Celebrations",
+      "title": "Three Days of Joy"
+    },
+    "travel": {
+      "_help": {
+        "eyebrow": "Small heading of the How to Reach screen",
+        "title": "Big heading of the How to Reach screen",
+        "pendingRide": "Shown instead of the Uber/Ola buttons until the exact location is set",
+        "pendingMap": "Shown instead of the map link while no venue is set"
+      },
+      "eyebrow": "How to Reach",
+      "title": "Find Your Way to Us",
+      "pendingRide": "Ride links will appear once the exact location is confirmed.",
+      "pendingMap": "Venue to be confirmed."
+    },
+    "finale": {
+      "_help": {
+        "eyebrow": "Small heading of the Thank You screen",
+        "thankYou": "Big thank-you line on the Thank You screen",
+        "sign": "Signature under the thank-you line (shown before the hashtag)",
+        "again": "Button that scrolls back to the start"
+      },
+      "eyebrow": "With Love",
+      "thankYou": "Thank You for Being Part of Our Beautiful Journey.",
+      "sign": "— The Singh Family, Varanasi",
+      "again": "Watch again"
+    }
+  },
+  "events": [
+    {
+      "_help": {
+        "title": "Event name shown on its screen, the schedule and How to Reach",
+        "dateTime": "Exact start date and time (India time). Used for the calendar and countdown",
+        "dateLabel": "Date as written on the site, e.g. \"Thursday, 10 December 2026\"",
+        "timeLabel": "Time as written on the site, e.g. \"4:00 PM onwards\"",
+        "venue": "Venue name shown on the schedule, invitation card and How to Reach",
+        "city": "City shown after the venue (can be empty)",
+        "address": "Full address line guests can copy for a cab",
+        "directionsUrl": "Optional Google Maps link for the \"Directions\" button. Leave empty to build it from the map search / exact location",
+        "mapQuery": "What to search on Google Maps for this venue",
+        "coordinates": "Exact drop-off point. The Uber/Ola buttons appear only once this is set",
+        "note": "Short line about the event on the schedule"
+      },
+      "_hidden": [
+        "id"
+      ],
+      "_type": {
+        "dateTime": "datetime",
+        "directionsUrl": "url",
+        "coordinates": "latlng"
+      },
+      "id": "mehndi",
+      "title": "Mehndi",
+      "dateTime": "2026-12-10T16:00:00+05:30",
+      "dateLabel": "Thursday, 10 December 2026",
+      "timeLabel": "4:00 PM onwards",
+      "venue": "Clubtown Residency, Block 3, 4th Floor",
+      "city": "",
+      "address": "Clubtown Residency, Block 3, 4th Floor",
+      "directionsUrl": "",
+      "mapQuery": "Clubtown Residency",
+      "coordinates": null,
+      "note": "Henna, music and colour."
+    },
+    {
+      "_help": {
+        "title": "Event name shown on its screen, the schedule and How to Reach",
+        "dateTime": "Exact start date and time (India time). Used for the calendar and countdown",
+        "dateLabel": "Date as written on the site, e.g. \"Friday, 11 December 2026\"",
+        "timeLabel": "Time as written on the site, e.g. \"9:00 AM onwards\"",
+        "venue": "Venue name shown on the schedule, invitation card and How to Reach",
+        "city": "City shown after the venue (can be empty)",
+        "address": "Full address line guests can copy for a cab",
+        "directionsUrl": "Optional Google Maps link for the \"Directions\" button. Leave empty to build it from the map search / exact location",
+        "mapQuery": "What to search on Google Maps for this venue",
+        "coordinates": "Exact drop-off point. The Uber/Ola buttons appear only once this is set",
+        "note": "Short line about the event on the schedule"
+      },
+      "_hidden": [
+        "id"
+      ],
+      "_type": {
+        "dateTime": "datetime",
+        "directionsUrl": "url",
+        "coordinates": "latlng"
+      },
+      "id": "haldi",
+      "title": "Haldi",
+      "dateTime": "2026-12-11T09:00:00+05:30",
+      "dateLabel": "Friday, 11 December 2026",
+      "timeLabel": "9:00 AM onwards",
+      "venue": "Clubtown Residency, Block 3, 4th Floor",
+      "city": "",
+      "address": "Clubtown Residency, Block 3, 4th Floor",
+      "directionsUrl": "",
+      "mapQuery": "Clubtown Residency",
+      "coordinates": null,
+      "note": "Turmeric, marigolds and blessings."
+    },
+    {
+      "_help": {
+        "title": "Event name shown on its screen, the schedule and How to Reach",
+        "dateTime": "Exact start date and time (India time). Used for the calendar, countdown and link previews",
+        "dateLabel": "Date as written on the site and invitation card, e.g. \"Friday, 11 December 2026\"",
+        "timeLabel": "Time as written on the site and invitation card, e.g. \"6:30 PM onwards\"",
+        "venue": "Venue name shown on the schedule, invitation card and How to Reach",
+        "city": "City shown after the venue (also in link previews)",
+        "address": "Full address line guests can copy for a cab",
+        "directionsUrl": "Optional Google Maps link for the \"Directions\" button. Leave empty to build it from the map search / exact location",
+        "mapQuery": "What to search on Google Maps for this venue",
+        "coordinates": "Exact drop-off point. The Uber/Ola buttons appear only once this is set",
+        "note": "Short line about the event on the schedule"
+      },
+      "_hidden": [
+        "id"
+      ],
+      "_type": {
+        "dateTime": "datetime",
+        "directionsUrl": "url",
+        "coordinates": "latlng"
+      },
+      "id": "wedding",
+      "title": "Wedding",
+      "dateTime": "2026-12-11T18:30:00+05:30",
+      "dateLabel": "Friday, 11 December 2026",
+      "timeLabel": "6:30 PM onwards",
+      "venue": "The Fern Residency – Rajarhat",
+      "city": "Kolkata",
+      "address": "The Fern Residency – Rajarhat, Kolkata",
+      "directionsUrl": "",
+      "mapQuery": "The Fern Residency Rajarhat Kolkata",
+      "coordinates": null,
+      "note": "Pheras under the stars."
+    }
+  ],
+  "contactNumber": "918017749625",
+  "contacts": [
+    {
+      "_help": {
+        "name": "Name on the contact card (Thank You screen). Tokens like {brotherName} are filled in automatically from the names under Wedding — you can also type a name directly",
+        "role": "Relationship shown under the name",
+        "phone": "Number for the Call and WhatsApp buttons (country code + digits)"
+      },
+      "_type": {
+        "phone": "phone"
+      },
+      "name": "{parentCouple1}",
+      "role": "Parents",
+      "phone": "918017749625"
+    },
+    {
+      "_help": {
+        "name": "Name on the contact card (Thank You screen). Tokens like {brotherName} are filled in automatically from the names under Wedding — you can also type a name directly",
+        "role": "Relationship shown under the name",
+        "phone": "Number for the Call and WhatsApp buttons (country code + digits)"
+      },
+      "_type": {
+        "phone": "phone"
+      },
+      "name": "{parentCouple2}",
+      "role": "Parents",
+      "phone": "918017749625"
+    },
+    {
+      "_help": {
+        "name": "Name on the contact card (Thank You screen). Tokens like {brotherName} are filled in automatically from the names under Wedding — you can also type a name directly",
+        "role": "Relationship shown under the name",
+        "phone": "Number for the Call and WhatsApp buttons (country code + digits)"
+      },
+      "_type": {
+        "phone": "phone"
+      },
+      "name": "{brotherName}",
+      "role": "Brother of the bride",
+      "phone": "918017749625"
+    },
+    {
+      "_help": {
+        "name": "Name on the contact card (Thank You screen). Tokens like {brotherName} are filled in automatically from the names under Wedding — you can also type a name directly",
+        "role": "Relationship shown under the name",
+        "phone": "Number for the Call and WhatsApp buttons (country code + digits)"
+      },
+      "_type": {
+        "phone": "phone"
+      },
+      "name": "{sisterInLawName}",
+      "role": "Sister-in-law of the bride",
+      "phone": "918017749625"
+    }
+  ],
+  "photoShare": {
+    "_help": {
+      "phone": "WhatsApp number guests send their wedding photos to (Thank You screen)",
+      "message": "Message that is pre-filled when a guest taps \"Share your photos\""
+    },
+    "_type": {
+      "phone": "phone"
+    },
+    "phone": "918017749625",
+    "message": "Hi! Sharing my memories from Ankita & Ankit's wedding 📸"
+  },
+  "nav": {
+    "_help": {
+      "blessings": "Navigation button for the Divine Blessings screen",
+      "family": "Navigation button for the Family Invite screen",
+      "mehndi": "Navigation button for the Mehndi screen",
+      "haldi": "Navigation button for the Haldi screen",
+      "wedding": "Navigation button for the Wedding screen",
+      "schedule": "Navigation button for the Schedule screen",
+      "reach": "Navigation button for the How to Reach screen",
+      "thanks": "Navigation button for the Thank You screen"
+    },
+    "blessings": "Blessings",
+    "family": "Family Invite",
+    "mehndi": "Mehndi",
+    "haldi": "Haldi",
+    "wedding": "Wedding",
+    "schedule": "Schedule",
+    "reach": "How to Reach",
+    "thanks": "Thank You"
+  }
+}

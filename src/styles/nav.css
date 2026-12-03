@@ -1,0 +1,139 @@
+/* ---------- Fixed bottom navigation: straight carved walnut plank ----------
+   A darker raised frame with rope carving along its top and bottom edges, a
+   recessed rosewood panel, thin carved dividers, ivory icons, cream labels.
+   Height stays within --nav-h (72px + safe area). */
+.navbar {
+  /* Carved rope: one twisted strand per tile, repeated along the edge. */
+  --rope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='8'%3E%3Cpath d='M.9 7.6 5.6.9' stroke='%23140600' stroke-opacity='.8' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M.4 7.1 5.1.4' stroke='%238a5433' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M.8 5.6 4.1 1' stroke='%23f0c595' stroke-opacity='.55' stroke-width='.75' stroke-linecap='round'/%3E%3C/svg%3E");
+  --walnut:
+    repeating-linear-gradient(178deg, transparent 0 2px, rgb(10 3 0 / .22) 2px 3px, transparent 3px 7px),
+    linear-gradient(90deg, #3a1c0e, #4a2614 22%, #3f2010 48%, #4c2816 74%, #3a1c0e);
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  height: var(--nav-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #2c150a; /* fills the home-indicator area under the plank */
+  filter: drop-shadow(0 -4px 12px rgb(0 0 0 / .45));
+  animation: nbRise .8s cubic-bezier(.2, .9, .25, 1) .25s both;
+}
+@keyframes nbRise { from { transform: translateY(110%); } to { transform: none; } }
+
+.nb-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+/* Raised frame: dark walnut with a bevel, rope carving top and bottom. */
+.nb-frame {
+  position: relative; height: 72px; padding: 10px 6px 9px;
+  border-radius: 3px 3px 0 0;
+  background: var(--walnut);
+  box-shadow:
+    inset 0 1px 0 rgb(255 214 170 / .38),
+    inset 1px 0 0 rgb(255 214 170 / .18), inset -1px 0 0 rgb(0 0 0 / .5),
+    inset 0 -1px 0 rgb(0 0 0 / .6);
+}
+.nb-frame::before, .nb-frame::after { /* rope bands */
+  content: ""; position: absolute; left: 5px; right: 5px; height: 7px; pointer-events: none;
+  background: var(--rope) 0 0 / 5.25px 7px repeat-x;
+  filter: drop-shadow(0 .5px 0 rgb(0 0 0 / .5));
+}
+.nb-frame::before { top: 2px; }
+.nb-frame::after { bottom: 1.5px; }
+
+/* Recessed rosewood panel: grain + soft knots + top light. */
+.nb-plank {
+  position: relative; height: 100%;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgb(255 224 180 / .1) 0, transparent 35%, transparent 70%, rgb(0 0 0 / .22) 100%),
+    repeating-linear-gradient(177.5deg, transparent 0 3px, rgb(30 10 2 / .2) 3px 4px, transparent 4px 9px, rgb(255 205 160 / .05) 9px 10px),
+    repeating-linear-gradient(182.5deg, transparent 0 12px, rgb(25 8 0 / .14) 12px 14px, transparent 14px 25px),
+    radial-gradient(ellipse 5% 30% at 27% 60%, rgb(30 10 2 / .3), transparent 70%),
+    radial-gradient(ellipse 4% 24% at 68% 38%, rgb(30 10 2 / .26), transparent 70%),
+    linear-gradient(90deg, #643620, #774429 18%, #6c3b22 42%, #7b472b 66%, #683821 86%, #613420);
+  box-shadow:
+    inset 0 2px 3px rgb(0 0 0 / .55), inset 0 -1px 2px rgb(0 0 0 / .3),
+    0 0 0 1px rgb(20 6 0 / .65), 0 1px 0 1px rgb(255 210 160 / .14);
+}
+
+/* ---------- Cells ---------- */
+.nb-list { position: relative; display: flex; height: 100%; margin: 0; padding: 0; list-style: none; }
+.nb-list > li { position: relative; flex: 1 1 0; min-width: 0; display: flex; }
+.nb-list > li + li::before { /* thin carved groove */
+  content: ""; position: absolute; left: -1px; top: 10%; bottom: 10%; width: 2px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(20 6 0 / .7) 0 1px, rgb(255 210 160 / .2) 1px 2px);
+  -webkit-mask: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+  mask: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+.nb-link {
+  position: relative; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 3px 1px 2px;
+  color: #fbefd6; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.nb-link::before { /* active: warm inner glow, slightly lighter wood */
+  content: ""; position: absolute; inset: 2px 2px; border-radius: 2px; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 45%, rgb(255 196 120 / .26), rgb(255 170 90 / .08) 60%, transparent 85%),
+    linear-gradient(180deg, rgb(255 222 175 / .1), rgb(255 222 175 / .04));
+  box-shadow: inset 0 0 10px rgb(255 190 110 / .22);
+  transition: opacity .4s ease;
+}
+.nb-icon {
+  position: relative; display: grid; place-items: center; width: 24px; height: 24px; flex: none;
+  transition: transform .3s ease, filter .3s ease;
+  /* pressed-into-wood relief */
+  filter: drop-shadow(0 1px 0 rgb(20 6 0 / .7)) drop-shadow(0 1px 2px rgb(0 0 0 / .35));
+}
+.nb-icon svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.nb-label {
+  position: relative;
+  font-family: var(--font-sans); font-size: 9.5px; line-height: 1.05; font-weight: 700; letter-spacing: 0;
+  text-align: center; max-width: 100%;
+  text-shadow: 0 1px 0 rgb(20 6 0 / .85), 0 0 4px rgb(0 0 0 / .35);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  transition: color .3s ease;
+}
+
+/* Hover / tap feedback */
+@media (hover: hover) {
+  .nb-link:hover .nb-icon { transform: translateY(-1px); }
+  .nb-link:hover .nb-label { color: #fff7e4; }
+}
+.nb-link:active .nb-icon { transform: translateY(1px) scale(.92); transition-duration: .08s; }
+.nb-link:focus-visible { outline: 2px solid #f7dc9a; outline-offset: -3px; border-radius: 3px; }
+
+/* Active cell */
+.nb-link[aria-current]::before { opacity: 1; }
+.nb-link[aria-current] .nb-icon {
+  filter: drop-shadow(0 1px 0 rgb(20 6 0 / .7)) drop-shadow(0 0 5px rgb(255 200 120 / .45));
+}
+.nb-link[aria-current] .nb-label { color: #ffd27a; }
+
+/* ---------- Desktop: centred plank up to ~1100px, sitting on the bottom ---------- */
+@media (min-width: 761px) {
+  .navbar {
+    left: 50%; right: auto;
+    width: min(1100px, 100vw);
+    translate: -50% 0;
+    background: none;
+    filter: drop-shadow(0 -2px 12px rgb(0 0 0 / .5));
+  }
+  .nb-frame { padding: 10px 8px 9px; border-radius: 4px 4px 0 0; }
+  .nb-link { gap: 3px; padding: 3px 4px 2px; }
+  .nb-icon { width: 27px; height: 27px; }
+  .nb-label { font-size: 13px; letter-spacing: .01em; white-space: nowrap; display: block; text-overflow: ellipsis; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .nb-label { font-size: 11.5px; letter-spacing: 0; }
+}
+/* Very narrow phones: a touch smaller so two-line labels keep their room. */
+@media (max-width: 374px) {
+  .nb-frame { padding-left: 4px; padding-right: 4px; }
+  .nb-icon { width: 22px; height: 22px; }
+  .nb-label { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar { animation: none; }
+  .nb-icon, .nb-label, .nb-link::before { transition: none; }
+}

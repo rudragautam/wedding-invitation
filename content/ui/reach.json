@@ -1,0 +1,50 @@
+{
+  "_title": "How to Reach",
+  "_section": "reach",
+  "_order": 90,
+  "_help": {
+    "subtitle": "Small line under the How to Reach heading",
+    "rideKicker": "Small line above the event name at the top of each venue card",
+    "whenLabel": "Name of the list of event times on each venue card, read out by screen readers (not shown on screen)",
+    "pickupLabel": "Small label of the starting point on each venue card's trip",
+    "pickupPlace": "Starting point shown on each venue card's trip",
+    "dropLabel": "Small label above the venue name at the end of each venue card's trip",
+    "directionsButton": "Text on the button that opens Google Maps directions to the venue",
+    "directionsScreenReader": "Extra words read out by screen readers after the Directions button; {venue} is replaced by the venue name (not shown on screen)",
+    "rides": "Text on the cab booking buttons on each venue card",
+    "rideScreenReaderOpens": "Extra words read out by screen readers after a cab button that opens the cab app directly (not shown on screen)",
+    "rideScreenReaderCopies": "Extra words read out by screen readers after a cab button that first copies the address (not shown on screen)",
+    "copyAddressButton": "Text on the small button that copies the venue address",
+    "shareButton": "Text on the small button that shares the venue details",
+    "cabNote": "Small note under the buttons explaining that the cab buttons copy the address first",
+    "toastCopiedForCab": "Pop-up message after a cab button copied the venue address",
+    "toastCopied": "Pop-up message after the Copy address button copied the address",
+    "toastShared": "Pop-up message after the Share button copied the venue details (on phones without a share menu)",
+    "toastCopyFailed": "Pop-up message when the address could not be copied; {address} is replaced by the venue address"
+  },
+  "subtitle": "Hop in a cab, follow the marigolds.",
+  "rideKicker": "Your ride to the",
+  "whenLabel": "When",
+  "pickupLabel": "Pickup",
+  "pickupPlace": "Your location",
+  "dropLabel": "Drop",
+  "directionsButton": "Directions",
+  "directionsScreenReader": "to {venue} in Google Maps (opens in a new tab)",
+  "rides": {
+    "_help": {
+      "uber": "Text on the Uber button",
+      "ola": "Text on the Ola button"
+    },
+    "uber": "Book Uber",
+    "ola": "Book Ola"
+  },
+  "rideScreenReaderOpens": "(opens in a new tab)",
+  "rideScreenReaderCopies": "(copies the venue address, then opens the cab site in a new tab)",
+  "copyAddressButton": "Copy address",
+  "shareButton": "Share",
+  "cabNote": "Cab buttons copy the address for you — paste it as the drop location.",
+  "toastCopiedForCab": "Venue address copied — paste it as your drop location",
+  "toastCopied": "Venue address copied",
+  "toastShared": "Venue details copied — paste them in any chat",
+  "toastCopyFailed": "Couldn't copy — the address is: {address}"
+}

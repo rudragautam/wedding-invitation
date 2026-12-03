@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# --- wedding site: keep raw/reference files out of the repo (they stay on disk) ---
+# Original WhatsApp uploads: the site uses renamed copies in public/assets/media
+/public/WhatsApp*
+/public/assets/WhatsApp*
+/public/assets/characters/WhatsApp*
+# Raw stock downloads (site uses mandap-1.jpg / mandap-2.jpg)
+/public/*.avif
+/public/5b1f50ed47f642cf847ff8ebee4c620f.jpg
+/public/assets/media/5b1f50ed47f642cf847ff8ebee4c620f.jpg
+/public/assets/media/elegant-indian-wedding-*
+# Full-size versions with the painted icon bar (site uses the *-nobar.jpg copies)
+/public/assets/media/family-hero-mobile.jpg
+/public/assets/media/family-hero-desktop.jpg
+/public/assets/media/family-ghat.jpg
+/public/assets/media/divine-blessings.jpg
+/public/assets/media/family-invite.jpg

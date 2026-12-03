@@ -1,0 +1,11 @@
+{
+  "_title": "Bride & groom",
+  "_section": "bride",
+  "_order": 70,
+  "_help": {
+    "sectionLabel": "Name of the bride-and-groom screen read out by screen readers (not shown on screen)",
+    "groomRole": "Small line under the groom's name, below his photo frame"
+  },
+  "sectionLabel": "The bride and groom",
+  "groomRole": "The groom"
+}

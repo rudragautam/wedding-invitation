@@ -1,0 +1,380 @@
+{
+  "_title": "Photos & Videos",
+  "_order": 0,
+  "_help": {
+    "photos": "Extra photo frames (bride's mehndi & haldi photo, groom, couple). Shows 'photo coming soon' until you add one",
+    "characters": "Family portraits (father, mother, brother, sister-in-law, bride, Boo Boo)",
+    "media": "Big scene pictures and Boo Boo's invite videos"
+  },
+  "photos": {
+    "_help": {
+      "couple": "Couple photo frame",
+      "groom": "Groom photo frame (Bride screen)",
+      "mehndiBride": "Bride's mehndi photo frame",
+      "haldiBride": "Bride's haldi photo frame"
+    },
+    "couple": {
+      "_help": {
+        "src": "The couple's photo. Until it is added, a \"coming soon\" frame shows",
+        "alt": "Description of the photo for blind visitors",
+        "label": "Small caption under the frame",
+        "placeholder": "Text in the frame while the photo is missing"
+      },
+      "src": "/photos/couple.jpg",
+      "alt": "Ankit in a cream sherwani and Ankita in a red bridal lehenga, under marigold garlands",
+      "label": "Ankita & Ankit",
+      "placeholder": "Couple photo coming soon"
+    },
+    "groom": {
+      "_help": {
+        "src": "The groom's photo. Until it is added, a \"coming soon\" frame shows",
+        "alt": "Description of the photo for blind visitors",
+        "label": "Small caption under the frame",
+        "placeholder": "Text in the frame while the photo is missing"
+      },
+      "src": "/photos/groom.jpg",
+      "alt": "Ankit, the groom",
+      "label": "Ankit",
+      "placeholder": "Groom's photo coming soon"
+    },
+    "mehndiBride": {
+      "_help": {
+        "src": "Bride's mehndi photo. Until it is added, a \"coming soon\" frame shows",
+        "alt": "Description of the photo for blind visitors",
+        "label": "Small caption under the frame",
+        "placeholder": "Text in the frame while the photo is missing"
+      },
+      "src": "/photos/mehndi-bride.jpg",
+      "alt": "Ankita having mehndi applied to her hands",
+      "label": "Ankita's Mehndi",
+      "placeholder": "Bride's mehndi photo coming soon"
+    },
+    "haldiBride": {
+      "_help": {
+        "src": "Bride's haldi photo. Until it is added, a \"coming soon\" frame shows",
+        "alt": "Description of the photo for blind visitors",
+        "label": "Small caption under the frame",
+        "placeholder": "Text in the frame while the photo is missing"
+      },
+      "src": "/photos/haldi-bride.jpg",
+      "alt": "Ankita at her Haldi, covered in turmeric and marigolds",
+      "label": "Ankita's Haldi",
+      "placeholder": "Bride's haldi photo coming soon"
+    }
+  },
+  "characters": {
+    "_help": {
+      "primaryMale": "Brother's portrait (name: Wedding → brotherName)",
+      "father": "Father's portrait (name: Wedding → fatherName)",
+      "mother": "Mother's portrait (name: Wedding → motherName)",
+      "wife": "Sister-in-law's portrait (name: Wedding → sisterInLawName)",
+      "sister": "The bride's portrait (name: Wedding → bride)",
+      "son": "Boo Boo's portrait, also cut out over the opening picture (name: Wedding → sonName)"
+    },
+    "primaryMale": {
+      "_help": {
+        "src": "Portrait picture",
+        "role": "Relationship shown on the portrait's nameplate",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height"
+      ],
+      "src": "/assets/characters/primary-male.png",
+      "width": 1024,
+      "height": 1536,
+      "role": "Brother of the bride",
+      "alt": "The bride's brother in a cream sherwani and maroon stole"
+    },
+    "father": {
+      "_help": {
+        "src": "Portrait picture (Family screen)",
+        "role": "Relationship shown on the portrait's nameplate",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height"
+      ],
+      "src": "/assets/characters/father.png",
+      "width": 864,
+      "height": 1536,
+      "role": "Father of the bride",
+      "alt": "The bride's father in a yellow kurta, hands folded in namaste"
+    },
+    "mother": {
+      "_help": {
+        "src": "Portrait picture (Family screen)",
+        "role": "Relationship shown on the portrait's nameplate",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height"
+      ],
+      "src": "/assets/characters/mother.png",
+      "width": 1152,
+      "height": 1536,
+      "role": "Mother of the bride",
+      "alt": "The bride's mother in a maroon saree"
+    },
+    "wife": {
+      "_help": {
+        "src": "Portrait picture",
+        "role": "Relationship shown on the portrait's nameplate",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height"
+      ],
+      "src": "/assets/characters/wife.png",
+      "width": 1152,
+      "height": 1536,
+      "role": "Sister-in-law of the bride",
+      "alt": "The bride's sister-in-law with a red dupatta"
+    },
+    "sister": {
+      "_help": {
+        "src": "Portrait picture (Bride screen)",
+        "role": "Relationship shown on the portrait's nameplate",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height"
+      ],
+      "src": "/assets/characters/sister.png",
+      "width": 1152,
+      "height": 1536,
+      "role": "The bride",
+      "alt": "Ankita, the bride"
+    },
+    "son": {
+      "_help": {
+        "src": "Portrait picture (Haldi screen, and the cut-out over the opening picture on phones)",
+        "role": "Relationship shown on the portrait's nameplate",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height"
+      ],
+      "src": "/assets/characters/son.png",
+      "width": 1086,
+      "height": 1448,
+      "role": "The bride's nephew",
+      "alt": "The bride's baby nephew in a pink and red outfit"
+    }
+  },
+  "media": {
+    "_help": {
+      "heroMobile": "Opening picture on phones",
+      "heroDesktop": "Opening picture on computers and tablets",
+      "familyGhat": "Background picture of the Thank You screen",
+      "divineBlessings": "Picture on the Divine Blessings screen",
+      "familyInvite": "Picture on the Family Invite screen",
+      "booBooPink": "First Boo Boo photo on the Haldi screen",
+      "booBooCream": "Second Boo Boo photo on the Haldi screen",
+      "mehndiVideo": "Invitation video on the Mehndi screen",
+      "haldiVideo": "Invitation video on the Haldi screen"
+    },
+    "heroMobile": {
+      "_help": {
+        "src": "Opening picture on phones (shown whole, never cropped)",
+        "alt": "Description of the picture for blind visitors",
+        "sonOverlay": "Show Boo Boo cut-out over this picture — turn off if you replace the picture"
+      },
+      "_hidden": [
+        "width",
+        "height",
+        "navBar",
+        "navItems"
+      ],
+      "src": "/assets/media/family-hero-mobile-nobar.jpg",
+      "width": 700,
+      "height": 1302,
+      "alt": "Cartoon family portrait at the Varanasi ghats at sunset under the words A Grand Wedding Invitation from our family",
+      "navBar": null,
+      "navItems": [
+        "blessings",
+        "family",
+        "mehndi",
+        "haldi",
+        "schedule",
+        "reach",
+        "thanks"
+      ],
+      "sonOverlay": true
+    },
+    "heroDesktop": {
+      "_help": {
+        "src": "Opening picture on computers and tablets (shown whole, never cropped)",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height",
+        "navBar",
+        "navItems"
+      ],
+      "src": "/assets/media/family-hero-desktop-nobar.jpg",
+      "width": 1600,
+      "height": 716,
+      "alt": "Cartoon portrait of the family on a palace terrace by the Varanasi ghats at sunset under the words A Grand Wedding Invitation from our family",
+      "navBar": null,
+      "navItems": [
+        "blessings",
+        "family",
+        "mehndi",
+        "haldi",
+        "wedding",
+        "schedule",
+        "reach",
+        "thanks"
+      ]
+    },
+    "familyGhat": {
+      "_help": {
+        "src": "Picture behind the Thank You screen",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height",
+        "navBar",
+        "navItems"
+      ],
+      "src": "/assets/media/family-ghat-nobar.jpg",
+      "width": 1600,
+      "height": 728,
+      "alt": "The family together on a palace terrace by the Varanasi ghats at sunset",
+      "navBar": null,
+      "navItems": [
+        "blessings",
+        "family",
+        "mehndi",
+        "haldi",
+        "wedding",
+        "schedule",
+        "reach",
+        "thanks"
+      ]
+    },
+    "divineBlessings": {
+      "_help": {
+        "src": "Picture on the Divine Blessings screen",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height",
+        "navBar",
+        "navItems"
+      ],
+      "src": "/assets/media/divine-blessings-nobar.jpg",
+      "width": 1600,
+      "height": 722,
+      "alt": "Lord Ganesha and Lord Shiva with Goddess Parvati in a marigold-decked temple courtyard, under the words Divine Blessings",
+      "navBar": null,
+      "navItems": [
+        "blessings",
+        "family",
+        "mehndi",
+        "haldi",
+        "wedding",
+        "schedule",
+        "reach",
+        "thanks"
+      ]
+    },
+    "familyInvite": {
+      "_help": {
+        "src": "Picture on the Family Invite screen",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height",
+        "navBar",
+        "navItems"
+      ],
+      "src": "/assets/media/family-invite-nobar.jpg",
+      "width": 1600,
+      "height": 696,
+      "alt": "The family seated together on a carved sofa in a festive living room, under the words Mom and Dad Invite You",
+      "navBar": null,
+      "navItems": [
+        "blessings",
+        "family",
+        "mehndi",
+        "haldi",
+        "wedding",
+        "schedule",
+        "reach",
+        "thanks"
+      ]
+    },
+    "booBooPink": {
+      "_help": {
+        "src": "First Boo Boo photo on the Haldi screen",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height"
+      ],
+      "src": "/assets/media/boo-boo-pink.jpg",
+      "width": 1207,
+      "height": 1600,
+      "alt": "Boo Boo in a pink kurta and pearl necklace, laughing"
+    },
+    "booBooCream": {
+      "_help": {
+        "src": "Second Boo Boo photo on the Haldi screen",
+        "alt": "Description of the picture for blind visitors"
+      },
+      "_hidden": [
+        "width",
+        "height"
+      ],
+      "src": "/assets/media/boo-boo-cream.jpg",
+      "width": 1207,
+      "height": 1600,
+      "alt": "Boo Boo in a cream patterned kurta, laughing"
+    },
+    "mehndiVideo": {
+      "_help": {
+        "src": "Invitation video on the Mehndi screen",
+        "label": "Name of the video read out on the play button"
+      },
+      "_hidden": [
+        "width",
+        "height",
+        "poster"
+      ],
+      "src": "/assets/media/mehndi-invite.mp4",
+      "width": 576,
+      "height": 1024,
+      "poster": "",
+      "label": "Boo Boo's Mehndi invitation video"
+    },
+    "haldiVideo": {
+      "_help": {
+        "src": "Invitation video on the Haldi screen",
+        "label": "Name of the video read out on the play button"
+      },
+      "_hidden": [
+        "width",
+        "height",
+        "poster"
+      ],
+      "src": "/assets/media/haldi-invite.mp4",
+      "width": 576,
+      "height": 1024,
+      "poster": "",
+      "label": "Boo Boo's Haldi invitation video"
+    }
+  }
+}
