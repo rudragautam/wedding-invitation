@@ -48,7 +48,7 @@
     "brotherName": "[Brother's name]",
     "sisterInLawName": "[Sister-in-law's name]",
     "sonName": "Boo Boo",
-    "siteUrl": "http://localhost:3000",
+    "siteUrl": "https://ankita-wedding-invitation.vercel.app",
     "music": "/Threshold_of_Grace.mp3",
     "rsvpWhatsApp": "918017749625"
   },
