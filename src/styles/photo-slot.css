@@ -17,8 +17,10 @@
    stretched up — the browser's upscaling blurs it, so no CSS blur filter. */
 .ps-window { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--ps-bg) 70%, #e7c46a), var(--ps-bg) 75%); }
 .ps-blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); opacity: .7; image-rendering: auto; }
-.ps-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .8s ease; }
-.ps[data-state="ok"] .ps-img { opacity: 1; }
+.ps-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* The sharp photo is always visible: it simply paints over the blurry copy
+   once it arrives. (Hiding it until a JS "loaded" flag could leave guests
+   looking at only the blur.) */
 .ps-glint {
   position: absolute; inset: -20% auto -20% -60%; width: 40%; pointer-events: none;
   background: linear-gradient(100deg, transparent, rgba(255, 250, 225, .45), transparent);
