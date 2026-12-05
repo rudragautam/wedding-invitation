@@ -113,10 +113,10 @@
         "width",
         "height"
       ],
-      "src": "/assets/characters/mother.png",
-      "width": 1152,
-      "height": 1536,
-      "role": "Mother of the bride",
+      "src": "/uploads/characters-mother-1796499298911.png",
+      "width": 1086,
+      "height": 1448,
+      "role": "Lakshmi Singh",
       "alt": "The bride's mother in a maroon saree"
     },
     "wife": {
@@ -129,10 +129,10 @@
         "width",
         "height"
       ],
-      "src": "/assets/characters/wife.png",
-      "width": 1152,
-      "height": 1536,
-      "role": "Sister-in-law of the bride",
+      "src": "/uploads/characters-wife-1796499342548.png",
+      "width": 1086,
+      "height": 1448,
+      "role": "Tripti Singh",
       "alt": "The bride's sister-in-law with a red dupatta"
     },
     "sister": {
