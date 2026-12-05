@@ -1,0 +1,54 @@
+{
+  "_title": "Guest links (who sees which event)",
+  "_order": 3,
+  "_help": {
+    "links": "One link per guest group. Send each group its own link on WhatsApp: yoursite/<slug>. The Wedding is always shown; tick Mehndi / Haldi for the groups invited to them. Anything not ticked disappears completely (its screen, its bottom-bar button, its schedule card and its directions)",
+    "home": "What the plain site address (without a slug) shows, e.g. when a link is forwarded without the ending"
+  },
+  "links": [
+    {
+      "_help": {
+        "slug": "End of the link, e.g. nimantran → yoursite/nimantran. Small letters, numbers and dashes only",
+        "note": "Your own note (who gets this link). Guests never see it",
+        "mehndi": "Show the Mehndi to this group",
+        "haldi": "Show the Haldi to this group"
+      },
+      "slug": "nimantran",
+      "note": "Mehndi + Haldi + Wedding (family & close friends)",
+      "mehndi": true,
+      "haldi": true
+    },
+    {
+      "_help": {
+        "slug": "End of the link, e.g. aamantran → yoursite/aamantran. Small letters, numbers and dashes only",
+        "note": "Your own note (who gets this link). Guests never see it",
+        "mehndi": "Show the Mehndi to this group",
+        "haldi": "Show the Haldi to this group"
+      },
+      "slug": "aamantran",
+      "note": "Haldi + Wedding",
+      "mehndi": false,
+      "haldi": true
+    },
+    {
+      "_help": {
+        "slug": "End of the link, e.g. swagat → yoursite/swagat. Small letters, numbers and dashes only",
+        "note": "Your own note (who gets this link). Guests never see it",
+        "mehndi": "Show the Mehndi to this group",
+        "haldi": "Show the Haldi to this group"
+      },
+      "slug": "swagat",
+      "note": "Wedding only",
+      "mehndi": false,
+      "haldi": false
+    }
+  ],
+  "home": {
+    "_help": {
+      "mehndi": "Show the Mehndi on the plain site address",
+      "haldi": "Show the Haldi on the plain site address"
+    },
+    "mehndi": false,
+    "haldi": false
+  }
+}

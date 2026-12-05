@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import { navSections, type NavId } from "@/data/wedding";
+import { type NavId } from "@/data/wedding";
+import { useInvite } from "@/lib/invite";
 import { reducedMotion } from "@/lib/motion";
 import ui from "@/../content/ui/common.json";
 import "@/styles/nav.css";
@@ -196,6 +197,7 @@ function IconDefs() {
  */
 export function NavBar() {
   const [active, setActive] = useState<NavId | null>(null);
+  const { nav: navSections } = useInvite();
 
   /* Scroll-spy. Performance: section start points are measured only when the
      layout changes (load / resize / body size), never during scroll — reading
@@ -246,7 +248,7 @@ export function NavBar() {
       window.clearTimeout(remeasure);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [navSections]);
 
   return (
     <nav className="navbar" aria-label={ui.navLabel}>

@@ -1,10 +1,11 @@
 "use client";
 import type { CSSProperties } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Clock } from "lucide-react";
 import { TravelLinks } from "@/components/ui/TravelLinks";
 import { useScene } from "@/components/motion/useScene";
-import { copy, events, isPlaceholder } from "@/data/wedding";
+import { copy, isPlaceholder } from "@/data/wedding";
+import { useInvite } from "@/lib/invite";
 import type { WeddingEvent } from "@/types/wedding";
 import { fxSet, registerGsap } from "@/lib/motion";
 import { shortDate } from "@/lib/navigation";
@@ -12,12 +13,13 @@ import "@/styles/reach.css";
 import ui from "@/../content/ui/reach.json";
 
 /** Events that share a venue are shown on one card ("Mehndi & Haldi"). */
-const venues = events.reduce<WeddingEvent[][]>((acc, e) => {
-  const g = acc.find((x) => x[0].venue === e.venue && x[0].city === e.city && x[0].mapQuery === e.mapQuery);
-  if (g) g.push(e);
-  else acc.push([e]);
-  return acc;
-}, []);
+const byVenue = (events: readonly WeddingEvent[]) =>
+  events.reduce<WeddingEvent[][]>((acc, e) => {
+    const g = acc.find((x) => x[0].venue === e.venue && x[0].city === e.city && x[0].mapQuery === e.mapQuery);
+    if (g) g.push(e);
+    else acc.push([e]);
+    return acc;
+  }, []);
 
 /** Two slightly different hand-drawn routes so the cards don't look stamped. Purely decorative, not real roads. */
 const ROUTES = [
@@ -128,6 +130,8 @@ const dim = (s: string) => (isPlaceholder(s) ? "italic opacity-75" : "");
 /** How to reach · cab-app style "ride cards", one per venue. Ordinary scrolling content (no pinning). */
 export function TravelSection() {
   const ref = useRef<HTMLElement>(null);
+  const { events } = useInvite();
+  const venues = useMemo(() => byVenue(events), [events]);
   const [toast, setToast] = useState<{ msg: string; n: number } | null>(null);
 
   useEffect(() => {
@@ -206,7 +210,7 @@ export function TravelSection() {
           <h2 id="rc-title" className="rc-title">{copy.travel.title}</h2>
           <p className="rc-sub">{ui.subtitle}</p>
         </header>
-        <div className="rc-cards">
+        <div className="rc-cards" data-n={venues.length}>
           {venues.map((group, i) => {
             const e = group[0];
             const title = group.map((g) => g.title).join(" & ");

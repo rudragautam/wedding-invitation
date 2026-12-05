@@ -18,6 +18,19 @@ function sectionOf(e: Entry): string | null {
 }
 const rootPath = (file: string) => file.replace(/\.json$/, "").replace(/\//g, "-");
 
+/** Previews open the first saved guest link that shows every event, so no screen is missing. */
+function previewBaseOf(invites: JObj | undefined): string {
+  const links = invites?.links;
+  if (Array.isArray(links)) {
+    for (const l of links) {
+      if (l && typeof l === "object" && !Array.isArray(l) && l.mehndi === true && l.haldi === true && typeof l.slug === "string" && l.slug) {
+        return `/${encodeURIComponent(l.slug.trim().toLowerCase())}`;
+      }
+    }
+  }
+  return "/";
+}
+
 export function AdminApp() {
   const [status, setStatus] = useState<Status>("loading");
   const [loadError, setLoadError] = useState("");
@@ -139,6 +152,7 @@ export function AdminApp() {
   }, []);
 
   const ctx = useMemo(() => ({ upload }), [upload]);
+  const previewBase = previewBaseOf(saved["invites.json"]);
   const q = query.trim().toLowerCase();
   const entries: Entry[] = order.map((file) => ({ file, data: drafts[file] }));
   const shown = q ? entries.filter((e) => deepMatch(e.data, q) || titleOf(e).toLowerCase().includes(q)) : entries.filter((e) => e.file === current);
@@ -178,7 +192,7 @@ export function AdminApp() {
               >
                 {saving ? "Saving…" : "Save all"}
               </button>
-              <a className="adm-btn adm-preview" href="/" target="_blank" rel="noopener">
+              <a className="adm-btn adm-preview" href={previewBase} target="_blank" rel="noopener">
                 Preview ↗
               </a>
             </div>
@@ -245,7 +259,7 @@ export function AdminApp() {
                     </span>
                   </button>
                   {section ? (
-                    <a className="adm-card-link" href={`/#${section}`} target="_blank" rel="noopener">
+                    <a className="adm-card-link" href={`${previewBase}#${section}`} target="_blank" rel="noopener">
                       Preview this section ↗
                     </a>
                   ) : null}
@@ -268,7 +282,7 @@ export function AdminApp() {
                       <h2>{titleOf(e)}</h2>
                       <p className="adm-sub">
                         {section ? (
-                          <a href={`/#${section}`} target="_blank" rel="noopener">
+                          <a href={`${previewBase}#${section}`} target="_blank" rel="noopener">
                             Preview this section ↗
                           </a>
                         ) : (

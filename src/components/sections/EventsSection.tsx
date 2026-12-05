@@ -4,7 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { EventCard, Marigold } from "@/components/ui/EventCard";
 import { Countdown } from "@/components/ui/Countdown";
 import { useScene } from "@/components/motion/useScene";
-import { copy, events, wedding, weddingEvent } from "@/data/wedding";
+import { copy, wedding, weddingEvent } from "@/data/wedding";
+import { useInvite } from "@/lib/invite";
+import type { WeddingEvent } from "@/types/wedding";
 import { fxSet, reducedMotion, registerGsap } from "@/lib/motion";
 import "@/styles/schedule.css";
 import ui from "@/../content/ui/schedule.json";
@@ -140,12 +142,19 @@ function VintageCar() {
 /* ------------------------------------------------------------------ *
  * The dotted route: the car drives to each celebration as you scroll  *
  * ------------------------------------------------------------------ */
-const PIN_X = [0.17, 0.5, 0.83];
+/** Pin positions (fractions of the width) for 1, 2 or 3 events on this guest link. */
+const PIN_LAYOUTS: Record<number, readonly number[]> = { 1: [0.5], 2: [0.28, 0.72], 3: [0.17, 0.5, 0.83] };
+const pinLayout = (n: number) => PIN_LAYOUTS[n] ?? Array.from({ length: n }, (_, i) => (i + 0.5) / n);
 const CREST = 0.36, DIP = 0.74;
 
-/** Smooth path (Catmull-Rom → cubic Bézier) through the crests (pins) and dips, in px. */
-function routePath(w: number, h: number) {
-  const pts: Pt[] = [[-0.08 * w, 0.62 * h], [PIN_X[0] * w, CREST * h], [0.335 * w, DIP * h], [PIN_X[1] * w, CREST * h], [0.665 * w, DIP * h], [PIN_X[2] * w, CREST * h], [1.08 * w, 0.6 * h]];
+/** Smooth path (Catmull-Rom → cubic Bézier) through the crests (pins) and the dips between them, in px. */
+function routePath(w: number, h: number, pinX: readonly number[]) {
+  const pts: Pt[] = [[-0.08 * w, 0.62 * h]];
+  pinX.forEach((x, i) => {
+    if (i > 0) pts.push([((pinX[i - 1] + x) / 2) * w, DIP * h]);
+    pts.push([x * w, CREST * h]);
+  });
+  pts.push([1.08 * w, 0.6 * h]);
   let d = `M${r1(pts[0][0])} ${r1(pts[0][1])}`;
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
@@ -156,10 +165,11 @@ function routePath(w: number, h: number) {
   return d;
 }
 
-function Route() {
+function Route({ events }: { events: readonly WeddingEvent[] }) {
+  const PIN_X = pinLayout(events.length);
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 1000, h: 150 });
-  const d = useMemo(() => routePath(size.w, size.h), [size]);
+  const d = useMemo(() => routePath(size.w, size.h, PIN_X), [size, PIN_X]);
   const prog = useRef(0);
   const drawRef = useRef<(t: number) => void>(() => {});
 
@@ -189,7 +199,7 @@ function Route() {
     let lo = 0, hi = L;
     for (let i = 0; i < 22; i++) {
       const mid = (lo + hi) / 2;
-      if (path.getPointAtLength(mid).x < PIN_X[2] * size.w) lo = mid; else hi = mid;
+      if (path.getPointAtLength(mid).x < PIN_X[PIN_X.length - 1] * size.w) lo = mid; else hi = mid;
     }
     const end = hi;
     trail.style.strokeDasharray = `${L} ${L}`;
@@ -209,7 +219,7 @@ function Route() {
     };
     drawRef.current = draw;
     draw(prog.current);
-  }, [d, size]);
+  }, [d, size, PIN_X]);
 
   // Scroll drives the car (scrubbed, never hijacked). Reduced motion: parked at the wedding.
   useEffect(() => {
@@ -252,9 +262,10 @@ function Route() {
   );
 }
 
-/** Schedule · turmeric-yellow celebration wall with three parchment cards. Ordinary scrolling content with scroll-scrubbed entrances. */
+/** Schedule · turmeric-yellow celebration wall with one parchment card per event on this guest link. Ordinary scrolling content with scroll-scrubbed entrances. */
 export function EventsSection() {
   const ref = useRef<HTMLElement>(null);
+  const { events } = useInvite();
 
   useScene(ref, ({ reduced, root }) => {
     const { gsap, ScrollTrigger } = registerGsap();
@@ -273,7 +284,7 @@ export function EventsSection() {
       .fromTo(".sc-plaque .sc-title i", { scaleX: 0 }, { scaleX: 1, duration: 0.8 }, 1.0)
       .fromTo(".sc-weds", { scale: 0.3, rotate: -12 }, { scale: 1, rotate: 0, duration: 0.8, ease: "back.out(2.2)" }, 1.2);
 
-    const cols = window.innerWidth >= 900 ? 3 : 1;
+    const cols = window.innerWidth >= 900 ? Math.min(3, events.length) : 1;
     gsap.utils.toArray<HTMLElement>(".sc-card", root).forEach((card, i) => {
       const col = i % cols, side = i % 2 ? 1 : -1;
       const face = card.querySelector(".sc-face");
@@ -323,9 +334,9 @@ export function EventsSection() {
           </div>
         </header>
 
-        <Route />
+        <Route events={events} />
 
-        <div className="sc-cards">
+        <div className="sc-cards" data-n={events.length}>
           {events.map((e) => <EventCard key={e.id} event={e} />)}
         </div>
 

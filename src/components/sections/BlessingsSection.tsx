@@ -8,6 +8,7 @@ import { useScene } from "@/components/motion/useScene";
 import { onSectionLink } from "@/components/ui/NavBar";
 import { copy, media, navSections, type ScenePic } from "@/data/wedding";
 import { ART } from "@/lib/art";
+import { useInvite } from "@/lib/invite";
 import { sceneTimeline, wordsIn } from "@/lib/scene";
 import ui from "@/../content/ui/blessings.json";
 import "@/styles/finale.css";
@@ -33,6 +34,7 @@ const LEN = 480;
  * bar (the current pictures have had their bars cropped off).
  */
 export function PicHotspots({ pic, className = "" }: { pic: ScenePic; className?: string }) {
+  const { shown } = useInvite();
   const bar = pic.navBar;
   if (!bar || pic.navItems.length === 0) return null;
   const n = pic.navItems.length;
@@ -40,6 +42,7 @@ export function PicHotspots({ pic, className = "" }: { pic: ScenePic; className?
   return (
     <nav className={`bf-hotbar ${className}`} aria-label={ui.jumpLinksLabel}>
       {pic.navItems.map((id, i) => {
+        if (!shown(id)) return null; // keeps the other links over their own painted icons
         const label = navSections.find((s) => s.id === id)?.label ?? id;
         return (
           <a

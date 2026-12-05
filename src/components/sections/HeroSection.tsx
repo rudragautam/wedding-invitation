@@ -6,6 +6,7 @@ import { useScene } from "@/components/motion/useScene";
 import { onSectionLink } from "@/components/ui/NavBar";
 import { characters, copy, media, navSections, wedding, type ScenePic } from "@/data/wedding";
 import { fxSet, registerGsap } from "@/lib/motion";
+import { useInvite } from "@/lib/invite";
 import ui from "@/../content/ui/hero.json";
 import "@/styles/hero.css";
 
@@ -49,14 +50,19 @@ const subscribe = (cb: () => void) => {
 };
 
 function Hotspots({ bar, items }: { bar: Bar; items: readonly string[] }) {
+  const { shown } = useInvite();
   return (
     <div
       className="hero-bar"
       style={{ left: pct(bar.left), width: pct(bar.right - bar.left), top: pct(bar.top), height: pct(bar.bottom - bar.top) }}
     >
-      {items.map((id) => (
-        <a key={id} href={`#${id}`} className="hero-hot" aria-label={labelOf(id)} onClick={(e) => onSectionLink(e, id)} />
-      ))}
+      {items.map((id) =>
+        shown(id) ? (
+          <a key={id} href={`#${id}`} className="hero-hot" aria-label={labelOf(id)} onClick={(e) => onSectionLink(e, id)} />
+        ) : (
+          <span key={id} className="hero-hot" aria-hidden="true" />
+        ),
+      )}
     </div>
   );
 }
