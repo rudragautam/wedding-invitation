@@ -12,6 +12,7 @@ import { EventsSection } from "@/components/sections/EventsSection";
 import { TravelSection } from "@/components/sections/TravelSection";
 import { FinaleSection } from "@/components/sections/FinaleSection";
 import { MusicPlayer } from "@/components/ui/MusicPlayer";
+import { AutoScrollButton } from "@/components/ui/AutoScrollButton";
 import { NavBar } from "@/components/ui/NavBar";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { InviteProvider } from "@/lib/invite";
@@ -43,6 +44,7 @@ export function Invitation({ events }: { events: readonly EventId[] }) {
         <FinaleSection />
         <NavBar />
         <MusicPlayer />
+        <AutoScrollButton />
         <OffscreenPause />
       </main>
     </InviteProvider>

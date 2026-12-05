@@ -107,6 +107,7 @@ export function MusicPlayer() {
       <audio ref={audio} src={wedding.music} loop preload="none" />
       <button
         type="button"
+        data-autoscroll-keep=""
         onClick={toggle}
         aria-pressed={on}
         aria-label={on ? ui.musicPause : ui.musicPlay}

@@ -10,6 +10,10 @@ import { copy, wedding, weddingEvent } from "@/data/wedding";
 import { ART } from "@/lib/art";
 import { fxBurst, fxSet, reducedMotion, registerGsap } from "@/lib/motion";
 import { sceneTimeline } from "@/lib/scene";
+import { registerAutoStop } from "@/lib/autoscroll";
+
+/** How long auto-scroll waits at the card: the opening animation (~8 s) plus time to read. */
+const OPEN_AND_READ_MS = 11000;
 import "@/styles/wedding-card.css";
 import ui from "@/../content/ui/wedding.json";
 import { ArtFile } from "@/components/ui/ArtFile";
@@ -345,6 +349,26 @@ export function InvitationSection() {
   const ref = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const ctxRef = useRef<gsap.Context | null>(null);
+
+  // Auto-scroll stops here once "Open the Invitation" is fully on screen, opens the card
+  // with the same button, and moves on after the opening (~8 s) plus a moment to read.
+  useEffect(
+    () =>
+      registerAutoStop({
+        ready: () => {
+          const btn = ref.current?.querySelector<HTMLElement>(".env-open");
+          if (!btn) return false;
+          const r = btn.getBoundingClientRect();
+          return r.top > 0 && r.bottom < window.innerHeight && Number(getComputedStyle(btn.closest(".env-cta") ?? btn).opacity) > 0.95;
+        },
+        run: () =>
+          new Promise((done) => {
+            ref.current?.querySelector<HTMLButtonElement>(".env-open")?.click();
+            window.setTimeout(done, OPEN_AND_READ_MS);
+          }),
+      }),
+    [],
+  );
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useScene(ref, ({ reduced, root }) => {

@@ -11,7 +11,10 @@
     "eventDate": "Screen-reader label before the date on the Mehndi and Haldi event cards (not shown on screen)",
     "eventTime": "Screen-reader label before the time on the Mehndi and Haldi event cards (not shown on screen)",
     "eventVenue": "Screen-reader label before the venue on the Mehndi and Haldi event cards (not shown on screen)",
-    "navLabel": "Screen-reader name of the menu bar of section icons (not shown on screen)"
+    "navLabel": "Screen-reader name of the menu bar of section icons (not shown on screen)",
+    "autoPlay": "Name of the round play button above the music button: plays the invitation by itself (auto-scroll)",
+    "autoPause": "Name of the same button while the invitation is playing by itself",
+    "autoShort": "Short word shown on that button, next to its play/pause icon"
   },
   "videoPlay": "Play {video}",
   "videoPause": "Pause {video}",
@@ -22,5 +25,8 @@
   "eventDate": "Date",
   "eventTime": "Time",
   "eventVenue": "Venue",
-  "navLabel": "Invitation sections"
+  "navLabel": "Invitation sections",
+  "autoPlay": "Play the invitation",
+  "autoPause": "Pause",
+  "autoShort": "Auto"
 }

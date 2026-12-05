@@ -3,9 +3,10 @@ import { useRef, useState, useSyncExternalStore, type CSSProperties } from "reac
 import { getImageProps } from "next/image";
 import { ChevronDown } from "lucide-react";
 import { useScene } from "@/components/motion/useScene";
-import { onSectionLink } from "@/components/ui/NavBar";
+import { onSectionLink, scrollToSection } from "@/components/ui/NavBar";
 import { characters, copy, media, navSections, wedding, type ScenePic } from "@/data/wedding";
-import { fxSet, registerGsap } from "@/lib/motion";
+import { fxSet, reducedMotion, registerGsap } from "@/lib/motion";
+import { startAutoScroll } from "@/lib/autoscroll";
 import { useInvite } from "@/lib/invite";
 import ui from "@/../content/ui/hero.json";
 import "@/styles/hero.css";
@@ -286,6 +287,7 @@ export function HeroSection() {
   });
 
   const alt = portrait ? media.heroMobile.alt : media.heroDesktop.alt;
+  const begin = () => (reducedMotion() ? scrollToSection("blessings") : startAutoScroll());
 
   return (
     <section id="top" ref={ref} aria-label={ui.sectionLabel} className="scene hero on" style={{ "--len": "260svh" } as CSSProperties}>
@@ -366,10 +368,16 @@ export function HeroSection() {
 
         <div className="hero-warm" aria-hidden="true" />
 
-        <div className="hero-cue" aria-hidden="true">
+        <div className="hero-cue">
           <div className="hero-cue-in">
-            <span className="eyebrow">{ui.scrollHint}</span>
-            <ChevronDown />
+            {/* Plays the whole invitation by itself (auto-scroll); scrolling by hand still works. */}
+            <button type="button" className="btn-gold hero-begin" data-autoscroll-keep="" onClick={begin}>
+              {copy.welcome.begin}
+            </button>
+            <div className="hero-cue-hint" aria-hidden="true">
+              <span className="eyebrow">{ui.scrollHint}</span>
+              <ChevronDown />
+            </div>
           </div>
         </div>
 
