@@ -40,14 +40,14 @@
     "hometown": "Varanasi",
     "hashtag": "#AnkitaWedsAnkit",
     "parentCouples": [
-      "Smt. Lakshmi & Shri Ajay Singh",
-      "Smt. Seema & Shri Ajay Singh"
+      "Smt. Lakshmi ",
+      "Shri Ajay Singh"
     ],
-    "fatherName": "",
-    "motherName": "",
-    "brotherName": "[Brother's name]",
-    "sisterInLawName": "[Sister-in-law's name]",
-    "sonName": "Boo Boo",
+    "fatherName": "Ajay Singh",
+    "motherName": "Lakshmi Singh",
+    "brotherName": "Abhishek Singh",
+    "sisterInLawName": "Tripti Singh",
+    "sonName": "Atharva Singh",
     "siteUrl": "https://ankita-wedding-invitation.vercel.app",
     "music": "/Threshold_of_Grace.mp3",
     "rsvpWhatsApp": "918017749625"
@@ -325,9 +325,9 @@
       "_type": {
         "phone": "phone"
       },
-      "name": "{parentCouple1}",
-      "role": "Parents",
-      "phone": "918017749625"
+      "name": "Ajay Singh",
+      "role": "Father",
+      "phone": "9903573986"
     },
     {
       "_help": {
@@ -338,9 +338,9 @@
       "_type": {
         "phone": "phone"
       },
-      "name": "{parentCouple2}",
+      "name": "Lakshmi SIngh",
       "role": "Parents",
-      "phone": "918017749625"
+      "phone": "9748407883"
     },
     {
       "_help": {
@@ -351,9 +351,9 @@
       "_type": {
         "phone": "phone"
       },
-      "name": "{brotherName}",
+      "name": "Abhishek Singh",
       "role": "Brother of the bride",
-      "phone": "918017749625"
+      "phone": "8582824838"
     },
     {
       "_help": {
@@ -364,7 +364,7 @@
       "_type": {
         "phone": "phone"
       },
-      "name": "{sisterInLawName}",
+      "name": "Tripti Singh",
       "role": "Sister-in-law of the bride",
       "phone": "918017749625"
     }
@@ -377,7 +377,7 @@
     "_type": {
       "phone": "phone"
     },
-    "phone": "918017749625",
+    "phone": "78002 82637",
     "message": "Hi! Sharing my memories from Ankita & Ankit's wedding 📸"
   },
   "nav": {
