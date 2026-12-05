@@ -2,7 +2,7 @@ import raw from "../../content/invites.json";
 import type { WeddingEvent } from "@/types/wedding";
 
 /**
- * Guest links (content/invites.json, edited through /admin). Each link shows
+ * Guest links (content/invites.json, edited through /sampadak). Each link shows
  * the Wedding plus the optional events ticked for that guest group; the plain
  * address uses `home`.
  */
@@ -15,7 +15,7 @@ const pick = (t: Toggles): EventId[] => [...OPTIONAL_EVENTS.filter((id) => t[id]
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 /** Paths the site already uses: a guest link may not take one of these. */
-const RESERVED = new Set(["admin", "api", "icon", "opengraph-image", "photos", "assets", "uploads", "_next"]);
+const RESERVED = new Set(["sampadak", "admin", "api", "icon", "opengraph-image", "photos", "assets", "uploads", "_next"]);
 
 export const homeInvite: EventId[] = pick(raw.home);
 

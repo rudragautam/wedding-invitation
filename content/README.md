@@ -1,6 +1,9 @@
 # content/ — every editable word and picture on the site
 
-The admin panel (`/admin`) edits the JSON files in this folder. The site imports them at build time. While `npm run dev` is running, a saved change shows up on refresh.
+The editor (`/sampadak`) edits the JSON files in this folder. The site imports them at build time.
+
+- On this computer (`npm run dev`): no password; a save writes the file here and shows up on refresh.
+- On the live site: asks for `ADMIN_PASSWORD`; a save becomes one commit to GitHub (using `GITHUB_TOKEN`), and Vercel publishes it in about 2 minutes. Both are environment variables on Vercel. Online uploads are limited to about 4 MB (big photos are shrunk in the browser first; upload big videos from the computer).
 
 ## Files
 

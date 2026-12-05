@@ -1,9 +1,9 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import sharp from "sharp";
-import { UPLOAD_DIR, editModeOff } from "../_shared";
+import { guard } from "../_auth";
+import { storeMode, uploadPath, writeFiles } from "../_store";
 
-const MAX_BYTES = 25 * 1024 * 1024;
+/** Local edit mode takes big files; the live site (Vercel) refuses requests over ~4.5 MB. */
+const maxBytes = () => (storeMode() === "local" ? 25 : 4.4) * 1024 * 1024;
 const IMAGE_EXT = new Set(["jpg", "jpeg", "png", "webp", "avif"]);
 const VIDEO_EXT = new Set(["mp4", "webm"]);
 
@@ -20,8 +20,8 @@ function safeName(s: string): string {
 }
 
 export async function POST(request: Request) {
-  const off = editModeOff();
-  if (off) return off;
+  const denied = await guard();
+  if (denied) return denied;
 
   let form: FormData;
   try {
@@ -32,7 +32,13 @@ export async function POST(request: Request) {
   const file = form.get("file");
   const slotKey = form.get("slotKey");
   if (!(file instanceof File)) return Response.json({ error: "No file received." }, { status: 400 });
-  if (file.size > MAX_BYTES) return Response.json({ error: "File is too big (max 25 MB)." }, { status: 413 });
+  if (file.size > maxBytes()) {
+    const online = storeMode() !== "local";
+    return Response.json(
+      { error: "too-big", message: online ? "File is too big for online upload (max 4 MB). Upload big videos from the computer (npm run dev)." : "File is too big (max 25 MB)." },
+      { status: 413 },
+    );
+  }
 
   const ext = (file.name.split(".").pop() ?? "").toLowerCase();
   const isImage = IMAGE_EXT.has(ext);
@@ -58,8 +64,10 @@ export async function POST(request: Request) {
     }
   }
 
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  const abs = path.join(UPLOAD_DIR, name);
-  await fs.writeFile(abs, buf, { flag: "wx" });
+  try {
+    await writeFiles([{ path: uploadPath(name), data: buf }], `Upload ${name} from the site editor`);
+  } catch (e) {
+    return Response.json({ error: "store", message: `Could not upload: ${e instanceof Error ? e.message : String(e)}` }, { status: 502 });
+  }
   return Response.json({ src: `/uploads/${name}`, width, height });
 }

@@ -179,3 +179,9 @@
   .adm-media { grid-template-columns: 1fr; }
   .adm-media-thumb img, .adm-media-thumb video { max-height: 220px; }
 }
+
+/* Password screen (live site) */
+.adm-login { max-width: 360px; margin: 48px auto; padding: 24px; display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .08); }
+.adm-login label { font-weight: 600; }
+.adm-login .adm-search { margin: 0; width: 100%; }
+.adm-login-err { color: #a3122a; margin: 0; }

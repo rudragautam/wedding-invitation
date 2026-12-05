@@ -5,7 +5,8 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 export type JObj = { [k: string]: Json };
 
-export type Uploaded = { src: string; width: number | null; height: number | null };
+/** `preview`: a local copy to show until the live site has been published with the new file. */
+export type Uploaded = { src: string; width: number | null; height: number | null; preview?: string };
 
 export const AdminCtx = createContext<{
   upload: (file: File, slotKey: string) => Promise<Uploaded | null>;
@@ -479,7 +480,9 @@ function MediaCard({
   const [busy, setBusy] = useState(false);
   const [natural, setNatural] = useState<{ src: string; w: number; h: number } | null>(null);
   const [missing, setMissing] = useState<string | null>(null);
+  const [local, setLocal] = useState<{ src: string; url: string } | null>(null);
   const src = typeof value.src === "string" ? value.src : "";
+  const shown = local?.src === src ? local.url : src;
   const w = typeof value.width === "number" ? value.width : natural?.src === src ? natural.w : null;
   const h = typeof value.height === "number" ? value.height : natural?.src === src ? natural.h : null;
   const isMissing = missing === src;
@@ -490,6 +493,7 @@ function MediaCard({
     const res = await upload(file, path.split(".").slice(1).join("-") || path);
     setBusy(false);
     if (!res) return;
+    if (res.preview) setLocal({ src: res.src, url: res.preview });
     const next: JObj = { ...value, src: res.src };
     if ("width" in value && res.width != null) next.width = res.width;
     if ("height" in value && res.height != null) next.height = res.height;
@@ -509,15 +513,15 @@ function MediaCard({
         ) : kind === "image" ? (
           // eslint-disable-next-line @next/next/no-img-element -- show the exact file, unprocessed
           <img
-            src={src}
+            src={shown}
             alt=""
             onLoad={(e) => setNatural({ src, w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
             onError={() => setMissing(src)}
           />
         ) : (
-          <video src={src} muted playsInline controls preload="metadata" onError={() => setMissing(src)} />
+          <video src={shown} muted playsInline controls preload="metadata" onError={() => setMissing(src)} />
         )}
-        <a className="adm-media-open" href={src} target="_blank" rel="noopener noreferrer">
+        <a className="adm-media-open" href={shown} target="_blank" rel="noopener noreferrer">
           View full ↗
         </a>
       </div>

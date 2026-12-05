@@ -1,5 +1,5 @@
 /**
- * Reference screenshots for the admin panel (/admin).
+ * Reference screenshots for the editor (/sampadak).
  * Takes a phone-size picture of each section of the running site and saves
  * public/admin-ref/<section-id>.jpg (360px wide), so the editor can show
  * "this is the part you're editing".

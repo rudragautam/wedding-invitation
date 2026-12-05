@@ -1,16 +1,6 @@
 import path from "node:path";
 
-/** The editor is a local tool: every admin API refuses unless `next dev` is running. */
-export function editModeOff(): Response | null {
-  if (process.env.NODE_ENV === "development") return null;
-  return Response.json(
-    { error: "edit-mode-off", message: "Editing works only while the site runs in edit mode (npm run dev)." },
-    { status: 403 },
-  );
-}
-
 export const CONTENT_DIR = path.join(process.cwd(), "content");
-export const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
 
 /** "site.json" or "ui/hero.json" → absolute path inside content/, or null if not allowed. */
 export function resolveContentFile(file: unknown): string | null {

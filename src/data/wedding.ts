@@ -4,7 +4,7 @@ import type { Character, CharacterId, Content, Coordinates, WeddingEvent } from 
 
 /**
  * Typed loader for content/site.json — the single source of truth for every
- * name, date and picture on the invitation (edited through /admin).
+ * name, date and picture on the invitation (edited through /sampadak).
  *
  * Anything written in [square brackets] is a PLACEHOLDER — replace it in
  * content/site.json and the whole site updates. Nothing else on the site

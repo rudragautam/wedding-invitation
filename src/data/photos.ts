@@ -4,7 +4,7 @@ import { stripMeta } from "./wedding";
 
 /**
  * PHOTO SLOTS — the easy way to change pictures later (see /PHOTOS.md).
- * Data lives in content/site.json → photos (edited through /admin).
+ * Data lives in content/site.json → photos (edited through /sampadak).
  *
  * Each slot points at a file under /public. If the file is missing, the slot
  * shows a pretty "photo coming soon" frame instead — nothing breaks.
