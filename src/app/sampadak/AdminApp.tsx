@@ -230,8 +230,10 @@ export function AdminApp() {
 
         {status === "off" ? (
           <p className="adm-note adm-warn">
-            {offMsg || "Editing is switched off here."} On the computer you can always edit with <code>npm run dev</code>, then open{" "}
-            <code>http://localhost:3000/sampadak</code>.
+            {offMsg || "Editing is switched off here."}{" "}
+            <button type="button" className="adm-mini" onClick={() => void fetch("/api/admin/login", { method: "DELETE" }).then(() => setStatus("login"))}>
+              Log out
+            </button>
           </p>
         ) : null}
         {status === "login" ? <Login onDone={() => void load()} /> : null}

@@ -18,7 +18,10 @@ export const MAX_AGE = 60 * 60 * 24 * 30;
 // Kept on globalThis: each API route may load its own copy of this module.
 const g = globalThis as { __editorDevKey?: string };
 const devKey = (g.__editorDevKey ??= randomBytes(32).toString("hex"));
-const signingKey = () => process.env.SESSION_SECRET || process.env.GITHUB_TOKEN || devKey;
+// Without a token on the live site there is nothing to read or save, so a
+// public placeholder key is harmless there; adding the token logs everyone out.
+const signingKey = () =>
+  process.env.SESSION_SECRET || process.env.GITHUB_TOKEN || (storeMode() === "local" ? devKey : "no-github-token");
 const sign = (exp: number) => createHmac("sha256", signingKey()).update(`editor:${exp}`).digest("hex");
 
 export const sessionToken = () => {
@@ -36,17 +39,18 @@ export function loginOk(username: string, password: string): boolean {
   return username.trim().toLowerCase() === USERNAME && passOk;
 }
 
-/** null = allowed; otherwise the response to send back. */
+/** null = allowed; otherwise the response to send back. The login page always comes first. */
 export async function guard(): Promise<Response | null> {
-  if (storeMode() === "off") {
-    return Response.json(
-      { error: "edit-mode-off", message: "Online saving is not set up yet (GITHUB_TOKEN on Vercel)." },
-      { status: 403 },
-    );
-  }
   const raw = (await cookies()).get(COOKIE)?.value ?? "";
   const [exp, sig] = raw.split(".");
   const n = Number(exp);
-  if (Number.isFinite(n) && n > Date.now() / 1000 && sig && same(sig, sign(n))) return null;
-  return Response.json({ error: "login", message: "Please log in." }, { status: 401 });
+  const loggedIn = Number.isFinite(n) && n > Date.now() / 1000 && !!sig && same(sig, sign(n));
+  if (!loggedIn) return Response.json({ error: "login", message: "Please log in." }, { status: 401 });
+  if (storeMode() === "off") {
+    return Response.json(
+      { error: "edit-mode-off", message: "Logged in, but online saving is not set up yet: add GITHUB_TOKEN on Vercel and redeploy." },
+      { status: 403 },
+    );
+  }
+  return null;
 }
