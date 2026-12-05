@@ -2,8 +2,9 @@
 
 The editor (`/sampadak`) edits the JSON files in this folder. The site imports them at build time.
 
-- On this computer (`npm run dev`): no password; a save writes the file here and shows up on refresh.
-- On the live site: asks for `ADMIN_PASSWORD`; a save becomes one commit to GitHub (using `GITHUB_TOKEN`), and Vercel publishes it in about 2 minutes. Both are environment variables on Vercel. Online uploads are limited to about 4 MB (big photos are shrunk in the browser first; upload big videos from the computer).
+- Log in with the fixed username and password (only a hash of the password is in `src/app/api/admin/_auth.ts`).
+- On this computer (`npm run dev`): a save writes the file here and shows up on refresh.
+- On the live site: a save becomes one commit to GitHub (using `GITHUB_TOKEN`, an environment variable on Vercel), and Vercel publishes it in about 2 minutes. Online uploads are limited to about 4 MB (big photos are shrunk in the browser first; upload big videos from the computer).
 
 ## Files
 

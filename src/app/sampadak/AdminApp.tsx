@@ -235,9 +235,9 @@ export function AdminApp() {
           </p>
         ) : null}
         {status === "login" ? <Login onDone={() => void load()} /> : null}
-        {mode === "github" && status === "ready" ? (
+        {status === "ready" ? (
           <p className="adm-note">
-            Live editing: each Save publishes the site again (about 2 minutes).{" "}
+            {mode === "github" ? "Live editing: each Save publishes the site again (about 2 minutes). " : "Editing on this computer. "}
             <button type="button" className="adm-mini" onClick={() => void fetch("/api/admin/login", { method: "DELETE" }).then(() => setStatus("login"))}>
               Log out
             </button>
@@ -387,6 +387,7 @@ async function shrinkForUpload(file: File): Promise<File> {
 }
 
 function Login({ onDone }: { onDone: () => void }) {
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -400,25 +401,37 @@ function Login({ onDone }: { onDone: () => void }) {
         const res = await fetch("/api/admin/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password }),
+          body: JSON.stringify({ username, password }),
         }).catch(() => null);
         setBusy(false);
         if (res?.ok) onDone();
-        else setError(res?.status === 401 ? "Wrong password." : "Could not reach the site. Try again.");
+        else setError(res?.status === 401 ? "Wrong username or password." : "Could not reach the site. Try again.");
       }}
     >
+      <h2 className="adm-login-title">Log in</h2>
+      <label htmlFor="adm-user">Username</label>
+      <input
+        id="adm-user"
+        className="adm-search"
+        type="text"
+        autoComplete="username"
+        autoCapitalize="none"
+        spellCheck={false}
+        autoFocus
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
       <label htmlFor="adm-pw">Password</label>
       <input
         id="adm-pw"
         className="adm-search"
         type="password"
         autoComplete="current-password"
-        autoFocus
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <button type="submit" className="adm-btn adm-save" disabled={!password || busy}>
-        {busy ? "Checking…" : "Open editor"}
+      <button type="submit" className="adm-btn adm-save" disabled={!username || !password || busy}>
+        {busy ? "Checking…" : "Log in"}
       </button>
       {error ? <p className="adm-login-err">{error}</p> : null}
     </form>

@@ -185,3 +185,4 @@
 .adm-login label { font-weight: 600; }
 .adm-login .adm-search { margin: 0; width: 100%; }
 .adm-login-err { color: #a3122a; margin: 0; }
+.adm-login-title { margin: 0 0 4px; font-size: 1.3rem; }
