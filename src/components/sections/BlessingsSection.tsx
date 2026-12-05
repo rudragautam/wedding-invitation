@@ -13,6 +13,7 @@ import { sceneTimeline, wordsIn } from "@/lib/scene";
 import ui from "@/../content/ui/blessings.json";
 import "@/styles/finale.css";
 import "@/styles/blessings-family.css";
+import { ArtFile } from "@/components/ui/ArtFile";
 
 /* art.js ships a few more drawing helpers than its .d.ts declares; they are pure string builders. */
 const AX = ART as typeof ART & {
@@ -81,8 +82,6 @@ const GARLAND = (() => {
 
 const LAMP = AX.lantern(0, 0, 60, 1, "#ffcf6b", 0.8);
 
-/** A gold mandala that turns slowly behind the picture. */
-const MANDALA = `<g transform="translate(500 500)">${ART.mandala(480, "#ffd77a", "")}<g opacity=".7">${ART.mandala(300, "#fff0c2", "")}</g></g>`;
 
 /** Marigold strand wound down a pillar. */
 const PILLAR_STRAND = AX.strand(30, 0, 520, "mari", 9, "rose");
@@ -247,7 +246,7 @@ export function BlessingsSection() {
           <span className="bl-halo-rays" />
         </div>
         <div className="bl-mandala" aria-hidden="true">
-          <svg viewBox="0 0 1000 1000" dangerouslySetInnerHTML={{ __html: MANDALA }} />
+          <svg viewBox="0 0 1000 1000"><ArtFile name="mandala" /></svg>
         </div>
         <div className="bl-petals" aria-hidden="true">
           {PETALS.map((p, i) => (

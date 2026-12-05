@@ -13,6 +13,7 @@ import { fxBurst, registerGsap } from "@/lib/motion";
 import { ENTRY, sceneTimeline, wordsIn } from "@/lib/scene";
 import "@/styles/finale.css";
 import ui from "@/../content/ui/thanks.json";
+import { ArtFile } from "@/components/ui/ArtFile";
 
 /** Replaces {name} placeholders in an editable string. */
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? String(v[k]) : m));
@@ -41,15 +42,7 @@ const onNav = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
   goTo(id);
 };
 
-const GARLAND = (() => {
-  let s = `<rect x="0" y="4" width="1200" height="6" rx="3" fill="url(#gGold)"/>`;
-  for (let i = 0; i < 4; i++) s += AX.swag(i * 300, (i + 1) * 300, 10, 22, 7, "rose") + AX.swag(i * 300, (i + 1) * 300, 12, 46, 10, "mari");
-  return s;
-})();
 const HANG = AX.strand(15, 0, 290, "mari", 9, "rose");
-/** Long marigold strings hanging inside the palace arch (like the reference card). */
-const STRANDS_L = AX.strand(16, 0, 420, "mari", 10, "bell") + AX.strand(42, 0, 300, "mari", 8.5, "rose");
-const STRANDS_R = AX.strand(44, 0, 420, "mari", 10, "bell") + AX.strand(18, 0, 300, "mari", 8.5, "rose");
 
 /** Cusped (multifoil) palace arch: carved wood band with the opening cut out. Stretches to the stage width. */
 const ARCH_IN = "M960 170C960 118 900 72 842 64Q806 38 762 50Q706 18 644 34Q576 4 500 20Q424 4 356 34Q294 18 238 50Q194 38 158 64C100 72 40 118 40 170";
@@ -192,10 +185,10 @@ export function FinaleSection() {
         <circle r="6" fill="#a43a35" stroke="#f8e6a8" strokeWidth="1.5" />
       </svg>
       <div className="fi-strands l" aria-hidden="true">
-        <svg viewBox="0 0 60 440" dangerouslySetInnerHTML={{ __html: STRANDS_L }} />
+        <svg viewBox="0 0 60 440"><ArtFile name="strands-left" /></svg>
       </div>
       <div className="fi-strands r" aria-hidden="true">
-        <svg viewBox="0 0 60 440" dangerouslySetInnerHTML={{ __html: STRANDS_R }} />
+        <svg viewBox="0 0 60 440"><ArtFile name="strands-right" /></svg>
       </div>
       <div className="fi-sparks" aria-hidden="true">
         {SPARKS.map((p, i) => (
@@ -206,7 +199,7 @@ export function FinaleSection() {
         ))}
       </div>
       <div className="orn-garland-wrap" aria-hidden="true">
-        <svg className="orn-garland" viewBox="0 0 1200 80" dangerouslySetInnerHTML={{ __html: GARLAND }} />
+        <svg className="orn-garland" viewBox="0 0 1200 80"><ArtFile name="finale-garland" /></svg>
       </div>
       {LAMPS.map((l, i) => {
         const h = lampH(l);

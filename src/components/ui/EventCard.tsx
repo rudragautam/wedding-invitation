@@ -3,6 +3,7 @@ import { CalendarDays, Clock, MapPin } from "lucide-react";
 import { isPlaceholder } from "@/data/wedding";
 import type { WeddingEvent } from "@/types/wedding";
 import ui from "@/../content/ui/schedule.json";
+import { ArtFile } from "@/components/ui/ArtFile";
 
 /* ------------------------------------------------------------------ *
  * Drawn illustrations (viewBox 0 0 120 120)                            *
@@ -159,29 +160,11 @@ export const Marigold = ({ x, y, r, deep = false }: { x: number; y: number; r: n
   </g>
 );
 
-const SprayLeaf = ({ x, y, r, s = 1, c = "#3f7a2a" }: { x: number; y: number; r: number; s?: number; c?: string }) => (
-  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-    <path d="M0 0Q11-8 26 0Q11 8 0 0Z" fill={c} />
-    <path d="M2 0H23" stroke="#24461a" strokeWidth=".7" opacity=".55" />
-  </g>
-);
-
-/** viewBox 0 0 90 90 — marigolds tucked into the corner, leaves running along both edges. */
+/** viewBox 0 0 90 90 — marigolds tucked into the corner, leaves running along both edges (public/art/marigold-spray.svg). */
 function MarigoldSpray() {
   return (
     <svg viewBox="0 0 90 90" aria-hidden="true">
-      <SprayLeaf x={22} y={10} r={-6} s={1.25} />
-      <SprayLeaf x={34} y={12} r={12} s={1} c="#5e8c44" />
-      <SprayLeaf x={50} y={8} r={-8} s={.9} c="#6b9a4c" />
-      <SprayLeaf x={10} y={22} r={84} s={1.25} />
-      <SprayLeaf x={12} y={36} r={100} s={1} c="#5e8c44" />
-      <SprayLeaf x={8} y={52} r={88} s={.9} c="#6b9a4c" />
-      <SprayLeaf x={18} y={20} r={40} s={1.1} c="#4e7a3a" />
-      <Marigold x={15} y={15} r={12} />
-      <Marigold x={38} y={8} r={7} deep />
-      <Marigold x={8} y={40} r={7} deep />
-      <circle cx="56" cy="10" r="3" fill="#ffc23d" stroke="#d98207" strokeWidth=".6" />
-      <circle cx="9" cy="62" r="3" fill="#ffc23d" stroke="#d98207" strokeWidth=".6" />
+      <ArtFile name="marigold-spray" />
     </svg>
   );
 }

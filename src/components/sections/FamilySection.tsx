@@ -15,6 +15,7 @@ import { sceneTimeline, wordsIn } from "@/lib/scene";
 import ui from "@/../content/ui/family.json";
 import "@/styles/celebrations.css";
 import "@/styles/blessings-family.css";
+import { ArtFile } from "@/components/ui/ArtFile";
 
 /* art.js ships a few more drawing helpers than its .d.ts declares; they are pure string builders. */
 const AX = ART as typeof ART & {
@@ -161,32 +162,9 @@ const GARLAND = (() => {
    overlays fade in and out (opacity — composited, no repaint). */
 type Twinkle = { base: string; a: string; b: string };
 
-/** Two strands of warm string lights sagging across the room. */
-const LIGHTS: Twinkle = (() => {
-  const out = { base: "", a: "", b: "" };
-  const strand = (y0: number, sag: number, n: number, k: number) => {
-    let d = "";
-    for (let i = 0; i <= 60; i++) {
-      const t = i / 60, x = t * 1200, y = y0 + Math.sin(t * Math.PI * 3) ** 2 * sag;
-      d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
-    }
-    out.base += `<path d="${d}" fill="none" stroke="#5a3a1a" stroke-width="1.4" opacity=".85"/>`;
-    for (let i = 0; i < n; i++) {
-      const t = (i + 0.5) / n, x = (t * 1200).toFixed(1), y = y0 + Math.sin(t * Math.PI * 3) ** 2 * sag;
-      const cy = (y + 7).toFixed(1);
-      out.base += `<line x1="${x}" y1="${y.toFixed(1)}" x2="${x}" y2="${(y + 3).toFixed(1)}" stroke="#5a3a1a" stroke-width="2" opacity=".3"/>` +
-        `<ellipse cx="${x}" cy="${cy}" rx="3.2" ry="4.4" fill="#fff1b8" opacity=".3"/>`;
-      const lit = `<circle cx="${x}" cy="${cy}" r="13" fill="url(#fmBulbGlow)"/>` +
-        `<line x1="${x}" y1="${y.toFixed(1)}" x2="${x}" y2="${(y + 3).toFixed(1)}" stroke="#5a3a1a" stroke-width="2"/>` +
-        `<ellipse cx="${x}" cy="${cy}" rx="3.2" ry="4.4" fill="#fff1b8"/>`;
-      if ((i + k) % 2) out.b += lit; else out.a += lit;
-    }
-  };
-  strand(6, 34, 30, 0);
-  strand(2, 58, 24, 1);
-  out.base = `<defs><radialGradient id="fmBulbGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>${out.base}`;
-  return out;
-})();
+/** Two strands of warm string lights sagging across the room: public/art/lights-1.svg (wire, dim bulbs) and
+ *  lights-2 / lights-3 (the two alternating sets of lit bulbs). Their shared glow is defined on the page. */
+const BULB_GLOW = `<radialGradient id="fmBulbGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".35" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>`;
 
 /** Vertical fairy-light curtains down the wall (desktop). */
 const DROPS: Twinkle = (() => {
@@ -361,7 +339,10 @@ export function FamilySection() {
       ))}
       <div className="fr-pelmet" aria-hidden="true" />
       <div className="fm-lights" aria-hidden="true">
-        <TwinkleSvg art={LIGHTS} viewBox="0 0 1200 90" />
+        {/* The bulb glow stays defined here: the wall light curtains (fr-drops) use it too. */}
+        <svg viewBox="0 0 1200 90"><defs dangerouslySetInnerHTML={{ __html: BULB_GLOW }} /><ArtFile name="lights-1" /></svg>
+        <svg className="fm-tw a" viewBox="0 0 1200 90"><ArtFile name="lights-2" /></svg>
+        <svg className="fm-tw b" viewBox="0 0 1200 90"><ArtFile name="lights-3" /></svg>
       </div>
       <div className="fr-garland" aria-hidden="true">
         <svg viewBox="0 0 1200 110" dangerouslySetInnerHTML={{ __html: GARLAND }} />

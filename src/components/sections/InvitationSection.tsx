@@ -12,6 +12,7 @@ import { fxBurst, fxSet, reducedMotion, registerGsap } from "@/lib/motion";
 import { sceneTimeline } from "@/lib/scene";
 import "@/styles/wedding-card.css";
 import ui from "@/../content/ui/wedding.json";
+import { ArtFile } from "@/components/ui/ArtFile";
 
 /** Replaces {name} placeholders in an editable string. */
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? String(v[k]) : m));
@@ -82,18 +83,6 @@ const KALASH_GOLD = `<g fill="none" stroke="#f8e6a8" stroke-width="2.4" stroke-l
   <ellipse cx="0" cy="-30" rx="10.5" ry="12.5"/><path d="M-27 12Q0 21 27 12"/>
   <path d="M-14 -16C-24 -20 -30 -30 -32 -38C-24 -34 -18 -26 -14 -16ZM14 -16C24 -20 30 -30 32 -38C24 -34 18 -26 14 -16Z"/>
   </g><circle cx="0" cy="28" r="4" fill="#f8e6a8"/>`;
-
-/** Mango-leaf + marigold toran for the top edge. viewBox 0 0 1200 90. */
-export const TORAN = (() => {
-  let s = `<rect x="0" y="3" width="1200" height="6" rx="3" fill="url(#gGold)"/>`;
-  for (let x = 10, i = 0; x < 1200; x += 22, i++) {
-    const L = 30 + (i % 3) * 4, a = i % 2 ? 5 : -5;
-    s += `<g transform="translate(${x} 8) rotate(${a})"><path d="M0 0C8 ${r2(L * .3)} 7 ${r2(L * .75)} 0 ${L}C-7 ${r2(L * .75)} -8 ${r2(L * .3)} 0 0Z" fill="${i % 2 ? "#4f8a32" : "#3a6d25"}"/><path d="M0 2V${L - 3}" stroke="#2b5a1c" stroke-width=".9"/></g>`;
-  }
-  for (let i = 0; i < 5; i++) s += AX.swag(i * 240, (i + 1) * 240, 10, 40, 8.5, "mari");
-  for (let i = 0; i <= 5; i++) s += AX.mari(i * 240, 10, 12, ["#e0435a", "#931329"]);
-  return s;
-})();
 
 /** Three banana leaves rising from the bottom-left. viewBox 0 0 120 320. */
 export const BANANA = (() => {
@@ -194,7 +183,7 @@ export function MandapDecor({ toran = true, rangoli = true }: { toran?: boolean;
       ))}
       {toran && (
         <div className="wm-toran">
-          <svg viewBox="0 0 1200 90" dangerouslySetInnerHTML={{ __html: TORAN }} />
+          <svg viewBox="0 0 1200 90"><ArtFile name="toran" /></svg>
         </div>
       )}
     </div>
@@ -202,104 +191,20 @@ export function MandapDecor({ toran = true, rangoli = true }: { toran?: boolean;
 }
 
 /* ------------------------------------------------------------------ *
- * Drawn card ornaments (SVG): marigold swags, roses, gold filigree     *
+ * Card ornaments (pre-drawn files in public/art/)                      *
  * ------------------------------------------------------------------ */
 
-type Pt = [number, number];
-const quad = (a: Pt, c: Pt, b: Pt, t: number): Pt => [
-  (1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0],
-  (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1],
-];
-
-/** A marigold string along a quadratic curve. */
-function Strand({ a, c, b, r = 1.7, n }: { a: Pt; c: Pt; b: Pt; r?: number; n: number }) {
-  return (
-    <g>
-      {Array.from({ length: n }, (_, i) => {
-        const [x, y] = quad(a, c, b, i / (n - 1));
-        return <circle key={i} cx={x} cy={y} r={r} fill={i % 3 === 1 ? "url(#wc-mg2)" : "url(#wc-mg1)"} stroke="#b9530c" strokeWidth=".28" strokeDasharray=".45 .3" />;
-      })}
-    </g>
-  );
-}
-
-/** Stylised red rose (unit radius) with two leaves. */
-function Rose({ x, y, s, rot = 0 }: { x: number; y: number; s: number; rot?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-      <path d="M.55 .45Q1.9 .2 2.35 1.2Q1.3 1.45.55 .45Z" fill="#3f6b2e" />
-      <path d="M-.5 .55Q-1.6 1.6-2.4.9Q-1.6.1-.5.55Z" fill="#4e7a3a" />
-      <circle r="1" fill="#8e0c1f" />
-      <path d="M-.96.15A.97.97 0 0 0 .96.15Q0 .62-.96.15Z" fill="#6a0815" />
-      <circle cx=".04" cy="-.06" r=".74" fill="#b3172b" />
-      <circle cx=".04" cy="-.1" r=".46" fill="#c8243a" />
-      <g fill="none" stroke="#6a0815" strokeWidth=".07" strokeLinecap="round">
-        <path d="M-.66-.05Q0-.8.68-.08" />
-        <path d="M-.48.22Q.02.55.5.18" />
-        <path d="M-.2-.05A.22.22 0 1 1 .12.16A.13.13 0 1 1 .02-.1" />
-      </g>
-      <path d="M-.5-.5Q-.1-.86.42-.6" fill="none" stroke="#ff8a96" strokeWidth=".07" opacity=".55" />
-    </g>
-  );
-}
-
-/** Tiny white jasmine sprinkles. */
-const Breath = ({ pts }: { pts: Pt[] }) => (
-  <g fill="#fffaf0" stroke="#e8dcc0" strokeWidth=".12">
-    {pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 2 ? .55 : .75} />)}
-  </g>
-);
-
-/** Gold corner filigree, drawn for the top-left corner (mirror with transform). */
-const Filigree = () => (
-  <g fill="none" stroke="#b8892e" strokeWidth=".35" strokeLinecap="round">
-    <path d="M7 24Q7 11 14 9Q20 7.5 20 12Q20 15 17 15Q15 15 15.4 13" />
-    <path d="M7 30Q8.5 20 12 17.5Q14 16 15.5 17" />
-    <path d="M11 34Q10.5 27 13.5 23.5" opacity=".7" />
-    <circle cx="15.4" cy="13" r=".55" fill="#b8892e" />
-  </g>
-);
-
-/** Top half of the unfolded card: marigold swags + roses + filigree. viewBox 100 × 83.33. */
+/** Top half of the unfolded card: marigold swags + roses + filigree (public/art/card-top.svg). viewBox 100 × 83.33. */
 const TopArt = () => (
   <svg className="inv-art" viewBox="0 0 100 83.33" aria-hidden="true">
-    <defs>
-      <radialGradient id="wc-mg1"><stop offset="0" stopColor="#ffd45e" /><stop offset=".65" stopColor="#f5a623" /><stop offset="1" stopColor="#e0761a" /></radialGradient>
-      <radialGradient id="wc-mg2"><stop offset="0" stopColor="#ffb347" /><stop offset=".6" stopColor="#ef7d1a" /><stop offset="1" stopColor="#c95510" /></radialGradient>
-    </defs>
-    <g opacity=".9"><Filigree /></g>
-    <g transform="translate(100 0) scale(-1 1)" opacity=".9"><Filigree /></g>
-    <Strand a={[2, 2]} c={[18, 22]} b={[38, 1]} n={17} />
-    <Strand a={[98, 2]} c={[82, 22]} b={[62, 1]} n={17} />
-    <Strand a={[14, 1]} c={[26, 13]} b={[44, -1]} r={1.35} n={14} />
-    <Strand a={[86, 1]} c={[74, 13]} b={[56, -1]} r={1.35} n={14} />
-    <Strand a={[3, 3]} c={[2.4, 30]} b={[3.4, 56]} r={1.55} n={19} />
-    <Strand a={[97, 3]} c={[97.6, 30]} b={[96.6, 56]} r={1.55} n={19} />
-    <Rose x={3.4} y={58.4} s={1.9} rot={10} />
-    <Rose x={96.6} y={58.4} s={1.9} rot={-10} />
-    <Rose x={38} y={1.4} s={1.5} rot={20} />
-    <Rose x={62} y={1.4} s={1.5} rot={-20} />
-    <Breath pts={[[13, 3.5], [16.5, 6], [10, 9], [87, 3.5], [83.5, 6], [90, 9], [21, 4], [79, 4]]} />
-    <Rose x={4.2} y={4.2} s={4.4} rot={-15} />
-    <Rose x={11.5} y={2.4} s={3} rot={30} />
-    <Rose x={95.8} y={4.2} s={4.4} rot={15} />
-    <Rose x={88.5} y={2.4} s={3} rot={-30} />
+    <ArtFile name="card-top" />
   </svg>
 );
 
-/** Bottom half: a kalash on each side + rose corners. viewBox 100 × 83.33. */
+/** Bottom half: a kalash on each side + rose corners (public/art/card-bottom.svg). viewBox 100 × 83.33. */
 const BotArt = () => (
   <svg className="inv-art" viewBox="0 0 100 83.33" aria-hidden="true">
-    <g transform="translate(100 83.33) scale(1 -1)" opacity=".9"><g transform="translate(100 0) scale(-1 1)"><Filigree /></g></g>
-    <g transform="translate(0 83.33) scale(1 -1)" opacity=".9"><Filigree /></g>
-    <g transform="translate(15 72.5) scale(.15)" dangerouslySetInnerHTML={{ __html: KALASH }} />
-    <g transform="translate(85 72.5) scale(.15)" dangerouslySetInnerHTML={{ __html: KALASH }} />
-    <path d="M8 82.5H92" stroke="#b8892e" strokeWidth=".3" />
-    <Breath pts={[[3, 70], [8, 74], [13, 80], [97, 70], [92, 74], [87, 80], [5, 64], [95, 64]]} />
-    <Rose x={4} y={79} s={4.2} rot={10} />
-    <Rose x={2.6} y={70.5} s={2.4} rot={40} />
-    <Rose x={96} y={79} s={4.2} rot={-10} />
-    <Rose x={97.4} y={70.5} s={2.4} rot={-40} />
+    <ArtFile name="card-bottom" />
   </svg>
 );
 
